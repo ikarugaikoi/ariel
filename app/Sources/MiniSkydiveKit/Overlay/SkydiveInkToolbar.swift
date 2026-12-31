@@ -1,3 +1,4 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AppKit
 
 private final class InkButton: NSButton {
@@ -14,8 +15,9 @@ final class SkydiveInkToolbar: NSPanel {
     weak var controller: OverlayController?
     private let display: NSScreen
 
-    init(screen: NSScreen) {
+    init(screen: NSScreen, controller: OverlayController) {
         display = screen
+        self.controller = controller
         let area = screen.visibleFrame
         let frame = CGRect(x: area.maxX - 354, y: area.maxY - 60, width: 330, height: 40)
         super.init(contentRect: frame, styleMask: [.borderless, .nonactivatingPanel], backing: .buffered, defer: false)
@@ -66,7 +68,7 @@ final class SkydiveInkToolbar: NSPanel {
             .withSymbolConfiguration(.init(pointSize: 21, weight: .medium))
     }
 
-    func update(drawing: Bool, marker: Bool, color: String, visible: Bool) {
+    func update(drawing: Bool, marker: Bool, color: InkColor) {
         draw.title = drawing ? " Done" : " Draw"
         draw.image = NSImage(systemSymbolName: drawing ? "checkmark" : "pencil", accessibilityDescription: nil)
         draw.contentTintColor = drawing ? .systemMint : .white
@@ -74,40 +76,26 @@ final class SkydiveInkToolbar: NSPanel {
         brush.title = marker ? " Marker" : " Pen"
         brush.image = NSImage(systemSymbolName: marker ? "highlighter" : "pencil.tip", accessibilityDescription: nil)
         brush.contentTintColor = marker ? .systemYellow : .white
-        swatch.contentTintColor = InkPalette.color(color)
-        swatch.toolTip = "\(color.capitalized) · Next color"
-        swatch.setAccessibilityLabel("Ink color: \(color.capitalized). Select next color")
-        if visible {
-            // The floating controls also default to the upper right.
-            let area = display.visibleFrame
-            var rect = NSRect(x: area.maxX - frame.width - 24, y: area.maxY - frame.height - 20,
-                              width: frame.width, height: frame.height)
-            if let controls = NSApp.windows.first(where: {
-                $0 !== self && $0.isVisible && $0.styleMask.contains(.titled) && $0.frame.intersects(rect)
-            }) {
-                rect.origin.x = max(area.minX + 8, controls.frame.minX - rect.width - 12)
-            }
-            if rect != frame { setFrame(rect, display: true) }
-            if !isVisible { orderFrontRegardless() }
+        swatch.contentTintColor = color.color
+        swatch.toolTip = "\(color) · Next color"
+        swatch.setAccessibilityLabel("Ink color: \(color). Select next color")
+        // Beside the settings, when they are open in that corner.
+        let area = display.visibleFrame
+        var rect = NSRect(x: area.maxX - frame.width - 24, y: area.maxY - frame.height - 20, width: frame.width, height: frame.height)
+        if let window = NSApp.windows.first(where: { $0 !== self && $0.isVisible && $0.styleMask.contains(.titled) && $0.frame.intersects(rect) }) {
+            rect.origin.x = max(area.minX + 8, window.frame.minX - rect.width - 12)
         }
-        if !visible && isVisible { orderOut(nil) }
+        if rect != frame { setFrame(rect, display: true) }
+        orderFrontRegardless()  // above the canvas, which has just come to the front
     }
 
-    @objc private func clearPressed() { controller?.clearInk() }
-    @objc private func drawPressed() { controller?.toggleDrawMode() }
-    @objc private func brushPressed() {
-        guard let controller else { return }
-        controller.setDrawMode(controller.model.drawModeActive, tool: controller.model.inkTool == .marker ? .pen : .marker)
-    }
-    @objc private func colorPressed() {
-        guard let controller else { return }
-        let palette = InkPalette.names
-        let index = palette.firstIndex(of: controller.model.inkColor) ?? -1
-        controller.setDrawMode(controller.model.drawModeActive, color: palette[(index + 1) % palette.count])
-    }
+    @objc private func clearPressed() { controller?.clear() }
+    @objc private func drawPressed() { controller?.toggleDrawing() }
+    @objc private func brushPressed() { controller.map { $0.tool = $0.tool == .marker ? .pen : .marker } }
+    @objc private func colorPressed() { controller.map { $0.color = $0.color.next } }
 }
 
-/// Above the hosting view only while Draw is armed. No event is posted to the desktop.
+/// Takes the mouse while the user draws; nothing of it reaches the desktop.
 final class DoodleInput: NSView {
     weak var canvas: MetalInkCanvas?
     weak var controller: OverlayController?
@@ -116,11 +104,9 @@ final class DoodleInput: NSView {
     override func resetCursorRects() { addCursorRect(bounds, cursor: .crosshair) }
 
     override func mouseDown(with event: NSEvent) {
-        guard let canvas, let controller, controller.model.drawModeActive else { return }
-        let marker = controller.model.inkTool == .marker || event.modifierFlags.contains(.shift)
-        canvas.beginDoodle(at: convert(event.locationInWindow, from: nil),
-                           color: InkPalette.color(controller.model.inkColor),
-                           width: marker ? 38 : 6, marker: marker)
+        guard let canvas, let controller, controller.drawing else { return }
+        let marker = controller.tool == .marker || event.modifierFlags.contains(.shift)
+        canvas.beginDoodle(at: convert(event.locationInWindow, from: nil), color: controller.color.color, width: marker ? 38 : 6, marker: marker)
     }
     override func mouseDragged(with event: NSEvent) {
         canvas?.continueDoodle(at: convert(event.locationInWindow, from: nil))
@@ -128,32 +114,5 @@ final class DoodleInput: NSView {
     override func mouseUp(with event: NSEvent) {
         canvas?.continueDoodle(at: convert(event.locationInWindow, from: nil))
         canvas?.endDoodle()
-    }
-}
-
-/// Works even before the first client session. Leave Esc available to the
-/// session's kill switch and ignore MiniSkydive's own posted keystrokes.
-final class InkShortcuts {
-    private var monitors: [Any] = []
-    private weak var controller: OverlayController?
-
-    init(controller: OverlayController) {
-        self.controller = controller
-        if let local = NSEvent.addLocalMonitorForEvents(matching: .keyDown, handler: { [weak self] event in
-            self?.handle(event) == true ? nil : event
-        }) { monitors.append(local) }
-        if let global = NSEvent.addGlobalMonitorForEvents(matching: .keyDown, handler: { [weak self] event in
-            _ = self?.handle(event)
-        }) { monitors.append(global) }
-    }
-
-    deinit { monitors.forEach(NSEvent.removeMonitor) }
-
-    private func handle(_ event: NSEvent) -> Bool {
-        guard event.keyCode == Keys.escapeKeyCode, !event.isARepeat,
-              event.cgEvent?.getIntegerValueField(.eventSourceUserData) != MiniSkydive.eventTag,
-              let controller, controller.handlesEscape else { return false }
-        controller.clearInk()
-        return true
     }
 }

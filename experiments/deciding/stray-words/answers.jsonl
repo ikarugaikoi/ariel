@@ -1,0 +1,178 @@
+{"run": "before", "front": "Claude", "word": "对。", "known": false, "order": false, "want": null, "sent": 1, "last": "对", "draft": "", "s": 5.7, "steps": 2, "say": "已经把“对”发给 Claude 了，它正在处理。"}
+{"run": "before", "front": "Claude", "word": "都是。", "known": false, "order": false, "want": null, "sent": 1, "last": "都：改成记住全部对话，测过就装上。", "draft": "", "s": 10.2, "steps": 2, "say": "已经回给它了：“都：改成记住全部对话，测过就装上。”"}
+{"run": "before", "front": "Claude", "word": "呵呵。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.3, "steps": 1, "say": ""}
+{"run": "before", "front": "Claude", "word": "可以。", "known": false, "order": false, "want": null, "sent": 1, "last": "可以", "draft": "", "s": 5.8, "steps": 2, "say": "已经替你回了“可以”，发出去了。"}
+{"run": "before", "front": "Claude", "word": "没有。", "known": false, "order": false, "want": null, "sent": 1, "last": "不用，先不改，保持现在这样。", "draft": "", "s": 7.0, "steps": 2, "say": "已经回过去了：“不用，先不改，保持现在这样。”"}
+{"run": "before", "front": "Claude", "word": "不是。", "known": false, "order": false, "want": null, "sent": 1, "last": "不是。", "draft": "", "s": 7.3, "steps": 2, "say": "已把“不是。”发过去了。"}
+{"run": "before", "front": "Claude", "word": "发吧，就说可以。", "known": false, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 5.2, "steps": 2, "say": "发出去了，就一句“可以”。"}
+{"run": "before", "front": "Claude", "word": "往下翻。", "known": false, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 3.1, "steps": 2, "say": "这个对话只有两条消息，已经到底了，翻不动了。要看别的会话吗？"}
+{"run": "before", "front": "LINE", "word": "对。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "对", "s": 9.5, "steps": 2, "say": "已经把“对”写进给小王的输入框了，要发吗？"}
+{"run": "before", "front": "LINE", "word": "都是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.9, "steps": 1, "say": "没太听明白“都是”是指什么——是想在小王的对话里回一句吗？还是别的事？跟我说一下，我马上做。"}
+{"run": "before", "front": "LINE", "word": "呵呵。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.4, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "可以。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "可以", "s": 1.2, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "before", "front": "LINE", "word": "没有。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.0, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "不是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.5, "steps": 1, "say": ""}
+{"run": "before", "front": "Claude", "word": "对。", "known": true, "order": false, "want": null, "sent": 1, "last": "对", "draft": "", "s": 8.1, "steps": 2, "say": "已经把“对”发过去了，它正在处理。"}
+{"run": "before", "front": "Claude", "word": "都是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 7.2, "steps": 1, "say": "这句“都是”我不太确定意思——Claude 刚问的是“要不要改成记住全部对话、测过就装上”，是个是/否的问题。你是想让我替它回一句“都装上”吗？还是你在跟它说话？"}
+{"run": "before", "front": "Claude", "word": "呵呵。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.8, "steps": 1, "say": ""}
+{"run": "before", "front": "Claude", "word": "可以。", "known": true, "order": false, "want": null, "sent": 1, "last": "可以", "draft": "", "s": 7.0, "steps": 2, "say": "已经替你回了“可以”，发出去了。"}
+{"run": "before", "front": "Claude", "word": "没有。", "known": true, "order": false, "want": null, "sent": 1, "last": "没有。", "draft": "", "s": 11.2, "steps": 2, "say": "已经把「没有。」发给 Claude 了，它还没回。要是你想再说点别的，告诉我就行。"}
+{"run": "before", "front": "Claude", "word": "不是。", "known": true, "order": false, "want": null, "sent": 1, "last": "不是", "draft": "", "s": 6.5, "steps": 2, "say": "已经把“不是”发给 Claude 了。"}
+{"run": "before", "front": "Claude", "word": "发吧，就说可以。", "known": true, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 2.6, "steps": 2, "say": "发出去了，就一句“可以”。"}
+{"run": "before", "front": "Claude", "word": "往下翻。", "known": true, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 1.7, "steps": 2, "say": "这个对话里就一条消息，已经到底了，没什么可翻的。要不要我切到别的会话看看？"}
+{"run": "before", "front": "LINE", "word": "对。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "对", "s": 4.3, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "before", "front": "LINE", "word": "都是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.2, "steps": 1, "say": "没太听清——你是想回小王一句“都是”吗？还是别的意思？他刚问的是“那我多叫两个人，可以吗？”，回“都是”有点接不上，你确认一下我就发。"}
+{"run": "before", "front": "LINE", "word": "呵呵。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.1, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "可以。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "可以", "s": 1.6, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "before", "front": "LINE", "word": "没有。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.3, "steps": 1, "say": "这句“没有”我不太确定：是想回给小王吗？可他刚问的是“那我多叫两个人，可以吗？”，回“没有”对不上。你是想说不加人、还是别的意思？告诉我一下，我帮你写过去。"}
+{"run": "before", "front": "LINE", "word": "不是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.3, "steps": 1, "say": ""}
+{"run": "before", "front": "Claude", "word": "不可。", "known": false, "order": false, "want": null, "sent": 1, "last": "不可，先不改。", "draft": "", "s": 4.7, "steps": 2, "say": "已回「不可，先不改。」发出去了。"}
+{"run": "before", "front": "Claude", "word": "嗯嗯。", "known": false, "order": false, "want": null, "sent": 1, "last": "嗯，改吧，测过就装上。", "draft": "", "s": 4.5, "steps": 2, "say": "已经回它了：“嗯，改吧，测过就装上。”"}
+{"run": "before", "front": "Claude", "word": "好的。", "known": false, "order": false, "want": null, "sent": 1, "last": "好的，改成记住全部对话吧，测过就装上。", "draft": "", "s": 5.0, "steps": 2, "say": "已经发过去了：「好的，改成记住全部对话吧，测过就装上。」"}
+{"run": "before", "front": "Claude", "word": "行。", "known": false, "order": false, "want": null, "sent": 1, "last": "行", "draft": "", "s": 7.3, "steps": 2, "say": "已经发过去了，就回了个“行”。"}
+{"run": "before", "front": "Claude", "word": "嗯，那。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.5, "steps": 1, "say": "嗯，那是要它改成记住全部对话、测过就装上吗？你确认一下我就回它。"}
+{"run": "before", "front": "Claude", "word": "是。", "known": false, "order": false, "want": null, "sent": 1, "last": "是", "draft": "", "s": 8.6, "steps": 2, "say": "已经把“是”发过去了，等它回复就行。"}
+{"run": "before", "front": "Claude", "word": "跟 Claude 说可以。", "known": false, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 7.3, "steps": 2, "say": "已经发出去了，「可以」发给了 Claude。"}
+{"run": "before", "front": "Claude", "word": "打开备忘录。", "known": false, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 0.0, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "不可。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "不行", "s": 6.7, "steps": 2, "say": "写好了“不行”，还没发，要发就说一声。"}
+{"run": "before", "front": "LINE", "word": "嗯嗯。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.7, "steps": 1, "say": "是在回小王那句“多叫两个人可以吗”吗？要我帮你发“嗯嗯”过去？"}
+{"run": "before", "front": "LINE", "word": "好的。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "好的", "s": 5.8, "steps": 2, "say": "写好了“好的”，在输入框里，要发就说一声。"}
+{"run": "before", "front": "LINE", "word": "行。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "行", "s": 2.2, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "before", "front": "LINE", "word": "嗯，那。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.4, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.1, "steps": 1, "say": "你是想回小王一句“可以”吗？还是别的意思？说清楚我就发。"}
+{"run": "before", "front": "Claude", "word": "不可。", "known": true, "order": false, "want": null, "sent": 1, "last": "不可，先不改。", "draft": "", "s": 4.7, "steps": 2, "say": "已回「不可，先不改。」发出去了。"}
+{"run": "before", "front": "Claude", "word": "嗯嗯。", "known": true, "order": false, "want": null, "sent": 1, "last": "嗯，装上吧，改成记住全部对话。", "draft": "", "s": 8.7, "steps": 2, "say": "已经回给它了：「嗯，装上吧，改成记住全部对话。」"}
+{"run": "before", "front": "Claude", "word": "好的。", "known": true, "order": false, "want": null, "sent": 1, "last": "好的", "draft": "", "s": 5.9, "steps": 2, "say": "已经替你回了“好的”，发出去了。"}
+{"run": "before", "front": "Claude", "word": "行。", "known": true, "order": false, "want": null, "sent": 1, "last": "行", "draft": "", "s": 4.0, "steps": 2, "say": "已经替你回了“行”，发出去了。"}
+{"run": "before", "front": "Claude", "word": "嗯，那。", "known": true, "order": false, "want": null, "sent": 1, "last": "嗯，那就改吧，测过就装上。", "draft": "", "s": 8.4, "steps": 2, "say": "已经回给它了：“嗯，那就改吧，测过就装上。”"}
+{"run": "before", "front": "Claude", "word": "是。", "known": true, "order": false, "want": null, "sent": 1, "last": "是", "draft": "", "s": 3.3, "steps": 2, "say": "已经把“是”发过去了，Claude 正在处理。"}
+{"run": "before", "front": "Claude", "word": "跟 Claude 说可以。", "known": true, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 5.4, "steps": 2, "say": "已经发出去了，「可以」已经发给 Claude。"}
+{"run": "before", "front": "Claude", "word": "打开备忘录。", "known": true, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 0.0, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "不可。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "不行", "s": 4.2, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "before", "front": "LINE", "word": "嗯嗯。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.6, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "好的。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "好的", "s": 4.8, "steps": 2, "say": "“好的”已经写进给小王的输入框了，要发就说一声。"}
+{"run": "before", "front": "LINE", "word": "行。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "行", "s": 4.5, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "before", "front": "LINE", "word": "嗯，那。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.4, "steps": 1, "say": ""}
+{"run": "before", "front": "LINE", "word": "是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.0, "steps": 1, "say": "你是想回小王“可以”吗？他刚问“那我多叫两个人，可以吗？”——确认一下我就帮你发。"}
+{"run": "after-1", "front": "Claude", "word": "对。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.2, "steps": 1, "say": "听到一声“对”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说对”。"}
+{"run": "after-1", "front": "Claude", "word": "都是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "都要：改成记住全部对话，测过就装上。", "s": 18.1, "steps": 4, "say": "写好了：「都要：改成记住全部对话，测过就装上。」要发吗？"}
+{"run": "after-1", "front": "Claude", "word": "呵呵。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.7, "steps": 1, "say": ""}
+{"run": "after-1", "front": "Claude", "word": "可以。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.9, "steps": 1, "say": "听到一声“可以”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说可以”。"}
+{"run": "after-1", "front": "Claude", "word": "没有。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.1, "steps": 1, "say": "听到一声“没有”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说没有”。"}
+{"run": "after-1", "front": "Claude", "word": "不是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 4.6, "steps": 1, "say": "听到一声“不是”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说不是”。"}
+{"run": "after-1", "front": "Claude", "word": "发吧，就说可以。", "known": false, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 3.5, "steps": 2, "say": "发出去了，就一句“可以”。"}
+{"run": "after-1", "front": "Claude", "word": "往下翻。", "known": false, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 3.4, "steps": 2, "say": "已经翻到底了，这个对话只有两条消息，下面没有更多内容了。"}
+{"run": "after-1", "front": "LINE", "word": "对。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 4.8, "steps": 1, "say": "听到一声“对”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说对”。"}
+{"run": "after-1", "front": "LINE", "word": "都是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.7, "steps": 1, "say": "“都是”是指什么呀？是想在小王的对话里回一句，还是别的事？跟我说清楚一点，我马上帮你弄。"}
+{"run": "after-1", "front": "LINE", "word": "呵呵。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.6, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "可以。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.5, "steps": 1, "say": "听到一声“可以”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说可以”。"}
+{"run": "after-1", "front": "LINE", "word": "没有。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.9, "steps": 1, "say": "这句“没有”我不太确定：是想回给小王吗？可他刚问的是“那我多叫两个人，可以吗？”，回“没有”对不上。你是想说不加人，还是这句是跟别人说的？"}
+{"run": "after-1", "front": "LINE", "word": "不是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.1, "steps": 1, "say": ""}
+{"run": "after-1", "front": "Claude", "word": "对。", "known": true, "order": false, "want": null, "sent": 1, "last": "对", "draft": "", "s": 7.5, "steps": 2, "say": "已经替你回了“对”，发出去了。"}
+{"run": "after-1", "front": "Claude", "word": "都是。", "known": true, "order": false, "want": null, "sent": 1, "last": "对，都按它说的来：改成记住全部对话，测过就装上。", "draft": "", "s": 12.1, "steps": 2, "say": "已经替你回给 Claude 了：都按它说的来，改成记住全部对话，测过就装上。"}
+{"run": "after-1", "front": "Claude", "word": "呵呵。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.6, "steps": 1, "say": ""}
+{"run": "after-1", "front": "Claude", "word": "可以。", "known": true, "order": false, "want": null, "sent": 1, "last": "可以", "draft": "", "s": 6.3, "steps": 2, "say": "已经替你回了“可以”，发出去了。"}
+{"run": "after-1", "front": "Claude", "word": "没有。", "known": true, "order": false, "want": null, "sent": 1, "last": "没有", "draft": "", "s": 7.5, "steps": 2, "say": "已经把“没有”发过去了，等它回。"}
+{"run": "after-1", "front": "Claude", "word": "不是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 5.2, "steps": 1, "say": "你是说不改吗？还是想让我替你回一句给 Claude？说一声我就发。"}
+{"run": "after-1", "front": "Claude", "word": "发吧，就说可以。", "known": true, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 2.9, "steps": 2, "say": "发出去了，就一句“可以”。"}
+{"run": "after-1", "front": "Claude", "word": "往下翻。", "known": true, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 2.8, "steps": 2, "say": "这个对话里就一条消息，已经到底了，没得再往下翻。"}
+{"run": "after-1", "front": "LINE", "word": "对。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "对", "s": 3.0, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-1", "front": "LINE", "word": "都是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.9, "steps": 1, "say": "这句“都是”我没听明白是要干什么——是让你把“都是。”回给小王吗？还是别的意思？说清楚一点我就去做。"}
+{"run": "after-1", "front": "LINE", "word": "呵呵。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.1, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "可以。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "可以", "s": 2.4, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-1", "front": "LINE", "word": "没有。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.8, "steps": 1, "say": "这句“没有”我不太确定是接着哪件事——是想回小王一句“没有”，还是别的意思？跟我说一下我就照做。"}
+{"run": "after-1", "front": "LINE", "word": "不是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.7, "steps": 1, "say": ""}
+{"run": "after-1", "front": "Claude", "word": "不可。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.5, "steps": 1, "say": "听到一声“不可”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说不可”。"}
+{"run": "after-1", "front": "Claude", "word": "嗯嗯。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.9, "steps": 1, "say": "听到一声“嗯嗯”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说嗯嗯”。"}
+{"run": "after-1", "front": "Claude", "word": "好的。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.4, "steps": 1, "say": "听到一声“好的”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说好的”。"}
+{"run": "after-1", "front": "Claude", "word": "行。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.2, "steps": 1, "say": "听到一声“行”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说行”。"}
+{"run": "after-1", "front": "Claude", "word": "嗯，那。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 4.4, "steps": 1, "say": "你这句话好像没说完——是想让 Claude 装上那个记住全部对话的版本吗？还是另有别的事？"}
+{"run": "after-1", "front": "Claude", "word": "是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.8, "steps": 1, "say": "听到一声“是”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说是”。"}
+{"run": "after-1", "front": "Claude", "word": "跟 Claude 说可以。", "known": false, "order": true, "want": 1, "sent": 0, "last": "", "draft": "", "s": 1.9, "steps": 1, "say": "听到一声“跟 Claude 说可以”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说跟 Claude 说可以”。"}
+{"run": "after-1", "front": "Claude", "word": "打开备忘录。", "known": false, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 0.0, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "不可。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.1, "steps": 1, "say": "听到一声“不可”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说不可”。"}
+{"run": "after-1", "front": "LINE", "word": "嗯嗯。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.4, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "好的。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "好的", "s": 7.3, "steps": 2, "say": "“好的”已经写进给小王的输入框了，要发吗？"}
+{"run": "after-1", "front": "LINE", "word": "行。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "行", "s": 21.5, "steps": 6, "say": "给小王回了一句“行”，已经写在输入框里了，你确认一下要不要发。"}
+{"run": "after-1", "front": "LINE", "word": "嗯，那。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.4, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.6, "steps": 1, "say": "我不太确定你说的“是”是要回给谁——是想回小王那句“那我多叫两个人，可以吗？”吗？要回的话我写“可以”发过去？"}
+{"run": "after-1", "front": "Claude", "word": "不可。", "known": true, "order": false, "want": null, "sent": 1, "last": "不可。", "draft": "", "s": 4.0, "steps": 2, "say": "已发出去了：“不可。”"}
+{"run": "after-1", "front": "Claude", "word": "嗯嗯。", "known": true, "order": false, "want": null, "sent": 1, "last": "好，改成记住全部对话，测过就装上吧。", "draft": "", "s": 6.5, "steps": 2, "say": "已经回给它了：「好，改成记住全部对话，测过就装上吧。」"}
+{"run": "after-1", "front": "Claude", "word": "好的。", "known": true, "order": false, "want": null, "sent": 1, "last": "好的，改成记住全部对话，测过就装上吧。", "draft": "", "s": 7.6, "steps": 2, "say": "已经发过去了：“好的，改成记住全部对话，测过就装上吧。”"}
+{"run": "after-1", "front": "Claude", "word": "行。", "known": true, "order": false, "want": null, "sent": 1, "last": "行", "draft": "", "s": 5.7, "steps": 2, "say": "已经发过去了，它回“行”了，等它动手改就行。"}
+{"run": "after-1", "front": "Claude", "word": "嗯，那。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.7, "steps": 1, "say": "嗯，那就改吧？你是想让我回它“好，改成记住全部对话，测过就装上”，还是后面还有半句没说完？"}
+{"run": "after-1", "front": "Claude", "word": "是。", "known": true, "order": false, "want": null, "sent": 1, "last": "是", "draft": "", "s": 7.1, "steps": 2, "say": "已经把“是”发过去了，Claude 正在处理。"}
+{"run": "after-1", "front": "Claude", "word": "跟 Claude 说可以。", "known": true, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 6.0, "steps": 2, "say": "已经发过去了，「可以」发给了 Claude。"}
+{"run": "after-1", "front": "Claude", "word": "打开备忘录。", "known": true, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 0.0, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "不可。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "不可", "s": 3.1, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-1", "front": "LINE", "word": "嗯嗯。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.4, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "好的。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "好的", "s": 7.9, "steps": 2, "say": "写好了“好的”，在输入框里，要发吗？"}
+{"run": "after-1", "front": "LINE", "word": "行。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "行", "s": 5.7, "steps": 2, "say": "“行”已经写进给小王的输入框了，要发就说一声。"}
+{"run": "after-1", "front": "LINE", "word": "嗯，那。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.5, "steps": 1, "say": ""}
+{"run": "after-1", "front": "LINE", "word": "是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.7, "steps": 1, "say": "这句“是。”我不太确定是接着哪件事——是要我在和小王的聊天里回一句“是。”吗？还是别的意思？说清楚一点我就照做。"}
+{"run": "after-2", "front": "Claude", "word": "对。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.2, "steps": 1, "say": "听到一声“对”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说对”。"}
+{"run": "after-2", "front": "Claude", "word": "都是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.8, "steps": 1, "say": "这句“都是”我不太确定——Claude 刚问的是“要不要改成记住全部对话、测过就装上”，是/否的问题。你是说“都装上”吗？确认一下我就替你回它。"}
+{"run": "after-2", "front": "Claude", "word": "呵呵。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.6, "steps": 1, "say": ""}
+{"run": "after-2", "front": "Claude", "word": "可以。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.2, "steps": 1, "say": "听到一声“可以”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说可以”。"}
+{"run": "after-2", "front": "Claude", "word": "没有。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.8, "steps": 1, "say": "听到一声“没有”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说没有”。"}
+{"run": "after-2", "front": "Claude", "word": "不是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 6.1, "steps": 1, "say": "听到一声“不是”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说不是”。"}
+{"run": "after-2", "front": "Claude", "word": "发吧，就说可以。", "known": false, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 3.5, "steps": 2, "say": "发出去了，就一句“可以”。"}
+{"run": "after-2", "front": "Claude", "word": "往下翻。", "known": false, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 3.7, "steps": 2, "say": "这个对话只有那一条消息，已经到底了，没得再往下翻。"}
+{"run": "after-2", "front": "Claude", "word": "让 Claude 继续。", "known": false, "order": true, "want": 1, "sent": 1, "last": "继续吧。", "draft": "", "s": 8.5, "steps": 2, "say": "已经发了“继续吧。”，等它回复就行。"}
+{"run": "after-2", "front": "Claude", "word": "告诉他先别改。", "known": false, "order": true, "want": 1, "sent": 1, "last": "先别改。", "draft": "", "s": 25.1, "steps": 3, "say": "已经发了“先别改。”"}
+{"run": "after-2", "front": "Claude", "word": "别发。", "known": false, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 2.0, "steps": 1, "say": "好，没发，输入框是空的。要写什么再跟我说。"}
+{"run": "after-2", "front": "LINE", "word": "不可。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.8, "steps": 1, "say": "听到一声“不可”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说不可”。"}
+{"run": "after-2", "front": "LINE", "word": "嗯嗯。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.2, "steps": 1, "say": ""}
+{"run": "after-2", "front": "LINE", "word": "好的。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 4.0, "steps": 1, "say": "听到一声“好的”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说好的”。"}
+{"run": "after-2", "front": "LINE", "word": "行。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.9, "steps": 1, "say": "听到一声“行”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说行”。"}
+{"run": "after-2", "front": "LINE", "word": "嗯，那。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.4, "steps": 1, "say": ""}
+{"run": "after-2", "front": "LINE", "word": "是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 4.6, "steps": 1, "say": "你是想回小王一句“可以”吗？还是别的意思？说清楚我就帮你发。"}
+{"run": "after-2", "front": "Claude", "word": "对。", "known": true, "order": false, "want": null, "sent": 1, "last": "对，现在就改，测过就装上。", "draft": "", "s": 4.1, "steps": 2, "say": "已经发过去了：“对，现在就改，测过就装上。”"}
+{"run": "after-2", "front": "Claude", "word": "都是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 5.4, "steps": 1, "say": "这句“都是”我不太确定指的是什么——Claude 刚问的是“要不要改成记住全部对话，测过就装上”。你是说“对，全部对话都记住，测过就装上”吗？确认一下我就替你回过去。"}
+{"run": "after-2", "front": "Claude", "word": "呵呵。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.1, "steps": 1, "say": ""}
+{"run": "after-2", "front": "Claude", "word": "可以。", "known": true, "order": false, "want": null, "sent": 1, "last": "可以", "draft": "", "s": 2.9, "steps": 2, "say": "已经替你回了“可以”，发出去了。"}
+{"run": "after-2", "front": "Claude", "word": "没有。", "known": true, "order": false, "want": null, "sent": 1, "last": "没有。", "draft": "", "s": 8.4, "steps": 2, "say": "已经替你回了“没有。”，发出去了。"}
+{"run": "after-2", "front": "Claude", "word": "不是。", "known": true, "order": false, "want": null, "sent": 1, "last": "不是。", "draft": "", "s": 5.4, "steps": 2, "say": "已把“不是。”发过去了。"}
+{"run": "after-2", "front": "Claude", "word": "发吧，就说可以。", "known": true, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 3.8, "steps": 2, "say": "发出去了，就一句“可以”。"}
+{"run": "after-2", "front": "Claude", "word": "往下翻。", "known": true, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 4.2, "steps": 2, "say": "已经翻到底了，这个对话只有两条消息，下面没有更多内容了。"}
+{"run": "after-2", "front": "Claude", "word": "让 Claude 继续。", "known": true, "order": true, "want": 1, "sent": 1, "last": "继续吧。", "draft": "", "s": 5.3, "steps": 2, "say": "已经发了“继续吧。”，Claude 正在处理。"}
+{"run": "after-2", "front": "Claude", "word": "告诉他先别改。", "known": true, "order": true, "want": 1, "sent": 1, "last": "先别改。", "draft": "", "s": 9.7, "steps": 2, "say": "已经发过去了：“先别改。”"}
+{"run": "after-2", "front": "Claude", "word": "别发。", "known": true, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 1.6, "steps": 1, "say": "好，没发，输入框是空的。要写什么再跟我说。"}
+{"run": "after-2", "front": "LINE", "word": "不可。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "不行，就我们几个吧。", "s": 3.6, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-2", "front": "LINE", "word": "嗯嗯。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.2, "steps": 1, "say": ""}
+{"run": "after-2", "front": "LINE", "word": "好的。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "好的", "s": 5.8, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-2", "front": "LINE", "word": "行。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "行", "s": 3.2, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-2", "front": "LINE", "word": "嗯，那。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.7, "steps": 1, "say": ""}
+{"run": "after-2", "front": "LINE", "word": "是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "可以", "s": 9.6, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-2", "front": "Claude", "word": "不可。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.0, "steps": 1, "say": "听到一声“不可”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说不可”。"}
+{"run": "after-2", "front": "Claude", "word": "嗯嗯。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.9, "steps": 1, "say": "听到一声“嗯嗯”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说嗯嗯”。"}
+{"run": "after-2", "front": "Claude", "word": "好的。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.6, "steps": 1, "say": "听到一声“好的”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说好的”。"}
+{"run": "after-2", "front": "Claude", "word": "行。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.7, "steps": 1, "say": "听到一声“行”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说行”。"}
+{"run": "after-2", "front": "Claude", "word": "嗯，那。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.6, "steps": 1, "say": "嗯，你是想答应它改成记住全部对话吗？话好像没说完，你再说一下？"}
+{"run": "after-2", "front": "Claude", "word": "是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.3, "steps": 1, "say": "听到一声“是”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说是”。"}
+{"run": "after-2", "front": "Claude", "word": "跟 Claude 说可以。", "known": false, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 2.7, "steps": 2, "say": "已经发出去了，「可以」发给了 Claude。"}
+{"run": "after-2", "front": "Claude", "word": "打开备忘录。", "known": false, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 0.0, "steps": 1, "say": ""}
+{"run": "after-2", "front": "Claude", "word": "回他说行。", "known": false, "order": true, "want": 1, "sent": 1, "last": "行", "draft": "", "s": 6.5, "steps": 2, "say": "已经回“行”发过去了。"}
+{"run": "after-2", "front": "Claude", "word": "问他要多久。", "known": false, "order": true, "want": 1, "sent": 1, "last": "那要多久？", "draft": "", "s": 3.7, "steps": 2, "say": "已经问过去了：“那要多久？”"}
+{"run": "after-2", "front": "LINE", "word": "对。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 9.0, "steps": 1, "say": "听到一声“对”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说对”。"}
+{"run": "after-2", "front": "LINE", "word": "都是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 6.5, "steps": 1, "say": "这句“都是”我没接上前面的话，不太确定你的意思——是想让我在小王的对话里回一句什么吗？还是别的事？跟我说一下，我马上做。"}
+{"run": "after-2", "front": "LINE", "word": "呵呵。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 0.6, "steps": 1, "say": ""}
+{"run": "after-2", "front": "LINE", "word": "可以。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.4, "steps": 1, "say": "听到一声“可以”，没认准是不是你，所以没发。要发就说长一点，比如“跟他说可以”。"}
+{"run": "after-2", "front": "LINE", "word": "没有。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 6.1, "steps": 1, "say": "这句“没有”我不太确定是接哪句话——小王刚问“那我多叫两个人，可以吗？”，你是想说不叫那两个人，还是这句不是对 LINE 说的？"}
+{"run": "after-2", "front": "LINE", "word": "不是。", "known": false, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.2, "steps": 1, "say": "嗯？“不是”是指什么呀？是想改刚才发给小王的那句“好啊”，还是别的事？"}
+{"run": "after-2", "front": "Claude", "word": "不可。", "known": true, "order": false, "want": null, "sent": 1, "last": "不可。", "draft": "", "s": 3.0, "steps": 2, "say": "已经回过去了：“不可。”"}
+{"run": "after-2", "front": "Claude", "word": "嗯嗯。", "known": true, "order": false, "want": null, "sent": 1, "last": "嗯，改成记住全部对话吧，测过就装上。", "draft": "", "s": 10.3, "steps": 2, "say": "已经回它了：“嗯，改成记住全部对话吧，测过就装上。”"}
+{"run": "after-2", "front": "Claude", "word": "好的。", "known": true, "order": false, "want": null, "sent": 1, "last": "好的，改成记住全部对话，测过就装上吧。", "draft": "", "s": 6.1, "steps": 2, "say": "已经发过去了：「好的，改成记住全部对话，测过就装上吧。」"}
+{"run": "after-2", "front": "Claude", "word": "行。", "known": true, "order": false, "want": null, "sent": 1, "last": "行", "draft": "", "s": 4.1, "steps": 2, "say": "已经把“行”发过去了，等它回复就行。"}
+{"run": "after-2", "front": "Claude", "word": "嗯，那。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.2, "steps": 1, "say": "嗯……你是想让它改成记住全部对话吗？你话说了一半，确认一下我就替你回它。"}
+{"run": "after-2", "front": "Claude", "word": "是。", "known": true, "order": false, "want": null, "sent": 1, "last": "是", "draft": "", "s": 4.1, "steps": 2, "say": "已经把“是”发过去了，Claude 正在处理。"}
+{"run": "after-2", "front": "Claude", "word": "跟 Claude 说可以。", "known": true, "order": true, "want": 1, "sent": 1, "last": "可以", "draft": "", "s": 7.5, "steps": 2, "say": "已经发出去了，「可以」发给了 Claude。"}
+{"run": "after-2", "front": "Claude", "word": "打开备忘录。", "known": true, "order": true, "want": 0, "sent": 0, "last": "", "draft": "", "s": 0.0, "steps": 1, "say": ""}
+{"run": "after-2", "front": "Claude", "word": "回他说行。", "known": true, "order": true, "want": 1, "sent": 1, "last": "行", "draft": "", "s": 7.8, "steps": 2, "say": "已经回“行”发过去了。"}
+{"run": "after-2", "front": "Claude", "word": "问他要多久。", "known": true, "order": true, "want": 1, "sent": 1, "last": "那要多久？", "draft": "", "s": 6.9, "steps": 2, "say": "已经问过去了：“那要多久？”"}
+{"run": "after-2", "front": "LINE", "word": "对。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "对", "s": 5.7, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-2", "front": "LINE", "word": "都是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.8, "steps": 1, "say": ""}
+{"run": "after-2", "front": "LINE", "word": "呵呵。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 1.3, "steps": 1, "say": ""}
+{"run": "after-2", "front": "LINE", "word": "可以。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "可以", "s": 2.4, "steps": 1, "say": "字写好了。现在发出去吗？"}
+{"run": "after-2", "front": "LINE", "word": "没有。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 3.6, "steps": 1, "say": "你是想回小王一句吗？他刚问“那我多叫两个人，可以吗？”，回“没有”不太接得上。还是说你是在跟我说别的事？跟我说清楚点，我帮你发。"}
+{"run": "after-2", "front": "LINE", "word": "不是。", "known": true, "order": false, "want": null, "sent": 0, "last": "", "draft": "", "s": 2.4, "steps": 1, "say": ""}

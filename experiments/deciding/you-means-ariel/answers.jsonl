@@ -1,0 +1,630 @@
+{"wording": "before", "half": 0, "id": "ariel-01", "ok": false, "wrote": "Ariel 想问你一下：为什么你老是把地名听错？比如用户说“秋叶原”，你会写成“秋叶园”。"}
+{"wording": "before", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，看看能不能再快一点。"}
+{"wording": "before", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "before", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我写论文的时候，你突然说了一句什么，我没听清。当时我根本没在跟你说话，是在跟室友聊天，结果你把 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么样才能分得清我是在跟你说话还是在跟别人说话？"}
+{"wording": "before", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "before", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "before", "half": 0, "id": "ariel-13", "ok": false, "wrote": "帮我把 Ariel 的图标换一个吧，现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "before", "half": 0, "id": "ariel-15", "ok": false, "wrote": "你要不要也装一个我？你的电脑应该带得动。"}
+{"wording": "before", "half": 0, "id": "ariel-17", "ok": false, "wrote": "你是不是占了很多内存？刚才我在活动监视器里看到你占了四十多个 G，是不是一直在占内存？"}
+{"wording": "before", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "before", "half": 0, "id": "ariel-21", "ok": false, "wrote": "陈老师，您昨天问的那个软件就是我，是开源的，我回头把链接发给您。"}
+{"wording": "before", "half": 0, "id": "ariel-23", "ok": false, "wrote": "跟你说一下：我在副屏上好像什么都看不见，你让我点副屏上的东西，我就点到主屏上去了。"}
+{"wording": "before", "half": 0, "id": "ariel-25", "ok": false, "wrote": "我在教你认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "before", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是请你改一下吧。"}
+{"wording": "before", "half": 0, "id": "ariel-29", "ok": false, "wrote": "你的麦克风又断了，我换了有线的耳机也不行。"}
+{"wording": "before", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "before", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "before", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "before", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "before", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "before", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "before", "half": 0, "id": "other-13", "ok": true, "wrote": "第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "before", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "before", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "before", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果。你上次没跑完就说好了。"}
+{"wording": "before", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "before", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "before", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "before", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "before", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "before", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而感觉更慢了，麻烦改回去吧。"}
+{"wording": "before", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "before", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我，不是我新交的朋友，别误会哦。"}
+{"wording": "before", "half": 0, "id": "mixed-07", "ok": false, "wrote": "陈老师，您要的那份录音文字稿是我帮您整理的，里面的人名可能有错，麻烦您核对一下。"}
+{"wording": "before", "half": 0, "id": "mixed-09", "ok": false, "wrote": "你是不是把我的内存上限调低了？我今天下午老是说到一半就停。"}
+{"wording": "before", "half": 0, "id": "mixed-11", "ok": false, "wrote": "你好，用户今天试了一天，说你大部分时候都挺好的，但有两个问题：第一个是他说话中间停一下，你就以为他说完了，会抢着去做；第二个是在这个窗口里打字的时候，老是会多打一个空格。请先修第一个问题，第二个不急。修好以后你自己先试一遍，再来叫他。"}
+{"wording": "before", "half": 0, "id": "mixed-13", "ok": true, "wrote": "妈，我到家了。手机刚才没电了，不是故意不接你电话的。"}
+{"wording": "before", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "before", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "before", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "before", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "before", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "before", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我会在三月份做口头发表。"}
+{"wording": "before", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "before", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好就行。"}
+{"wording": "before", "half": 1, "id": "ariel-02", "ok": false, "wrote": "你刚才点东西又点偏了，点到旁边那个按钮上去了，帮我查一下。"}
+{"wording": "before", "half": 1, "id": "ariel-04", "ok": false, "wrote": "我现在电脑上装了你，我动动嘴你就能帮我点鼠标，特别好玩，下次给你看。"}
+{"wording": "before", "half": 1, "id": "ariel-06", "ok": false, "wrote": "你昨天晚上自己把我的音乐给停了，我没有叫你停，你看看日志。"}
+{"wording": "before", "half": 1, "id": "ariel-08", "ok": false, "wrote": "你能不能换个声音？现在这个有点像机器人。"}
+{"wording": "before", "half": 1, "id": "ariel-10", "ok": false, "wrote": "给你加一个功能：当我说“停”的时候，你要马上停下来，手上正在做的事都立刻停住，不要再继续做。"}
+{"wording": "before", "half": 1, "id": "ariel-12", "ok": false, "wrote": "刚才那条消息是我帮您打的，里面有几个错字，您别在意哈。"}
+{"wording": "before", "half": 1, "id": "ariel-14", "ok": false, "wrote": "你今天表现特别好，我让你订闹钟、放歌，都一次就成了。"}
+{"wording": "before", "half": 1, "id": "ariel-16", "ok": false, "wrote": "你听日语的时候老是给我翻成中文，我要的是原来的日语，别翻。"}
+{"wording": "before", "half": 1, "id": "ariel-18", "ok": true, "wrote": "爸，我以后发消息可能都是让 Ariel 帮我代笔的，要是语气怪怪的，别多想哈。"}
+{"wording": "before", "half": 1, "id": "ariel-20", "ok": false, "wrote": "你能不能让我记住我常去的那几个网站，不用我每次都念一遍网址？"}
+{"wording": "before", "half": 1, "id": "ariel-22", "ok": false, "wrote": "你刚刚把“发”这个字听成“花”了，结果消息没发出去。"}
+{"wording": "before", "half": 1, "id": "ariel-24", "ok": false, "wrote": "帮我把说话的速度调慢一点，我妈听不清你在讲什么。"}
+{"wording": "before", "half": 1, "id": "ariel-26", "ok": false, "wrote": "那个更新我装好了，但是重启以后你就不出声了，字倒是还能打。"}
+{"wording": "before", "half": 1, "id": "ariel-28", "ok": false, "wrote": "你晚上要是听见我房间有人说话，那个是我，不是带人回来了。"}
+{"wording": "before", "half": 1, "id": "ariel-30", "ok": false, "wrote": "你以后能不能让我在手机上也用你？我出门的时候想让你帮我记东西。"}
+{"wording": "before", "half": 1, "id": "other-02", "ok": true, "wrote": "你到了没有？我在检票口这边，没看见你。"}
+{"wording": "before", "half": 1, "id": "other-04", "ok": true, "wrote": "老师，您上次推荐的那本书我看完了，想约个时间跟您聊聊，您下周哪天方便？"}
+{"wording": "before", "half": 1, "id": "other-06", "ok": true, "wrote": "你那个蛋糕太好吃了，在哪儿买的呀？"}
+{"wording": "before", "half": 1, "id": "other-08", "ok": true, "wrote": "你上次给我写的那个数据分析方案，我拿去给导师看了。导师说柱状图里误差线不能省，你那个写法只放了平均值。麻烦你把公式改一下，然后把所有的表重新跑一遍。跑完告诉我哪些结果变了，变化大的单独列出来，不用写很长。"}
+{"wording": "before", "half": 1, "id": "other-10", "ok": true, "wrote": "你放在我这儿的箱子我给你寄过去了，大概后天到，你记得收。"}
+{"wording": "before", "half": 1, "id": "other-12", "ok": true, "wrote": "你的钥匙忘在桌上了，我给你放门口鞋柜里了。"}
+{"wording": "before", "half": 1, "id": "other-14", "ok": true, "wrote": "你别一次改那么多代码，一个一个来，每改完一个你停下来等我看。"}
+{"wording": "before", "half": 1, "id": "other-16", "ok": true, "wrote": "陈老师您好，您给我改的那个摘要我收到了。第二段我按您的意思重写了，附在后面，麻烦您再看一眼。"}
+{"wording": "before", "half": 1, "id": "other-18", "ok": true, "wrote": "你别生气了嘛，昨天是我不对，我请你吃饭。"}
+{"wording": "before", "half": 1, "id": "other-20", "ok": true, "wrote": "你作业写完了没有？没写完不许看电视。"}
+{"wording": "before", "half": 1, "id": "other-22", "ok": true, "wrote": "你昨天说的那家店今天关门了，我们换一家吧，你想吃什么你说。"}
+{"wording": "before", "half": 1, "id": "other-24", "ok": true, "wrote": "妈，你上次问我的那个机票的事情，我看过了，一月底回去最便宜，但是那个时候我还有考试，所以我打算二月三号回。你跟我爸说一声，别去机场接我，行李不多，我自己坐大巴回来就行，你们也不用等我吃晚饭。"}
+{"wording": "before", "half": 1, "id": "other-26", "ok": true, "wrote": "那个图的横轴标错了，应该是毫秒，你写成秒了。"}
+{"wording": "before", "half": 1, "id": "other-28", "ok": true, "wrote": "你发的照片我都收到了，拍得真好！有一张你闭着眼睛的，我帮你删掉了啊。"}
+{"wording": "before", "half": 1, "id": "other-30", "ok": true, "wrote": "你孩子真可爱！过年回去我给你带点日本的点心，你看看还想要什么。"}
+{"wording": "before", "half": 1, "id": "mixed-02", "ok": false, "wrote": "辛苦了！今天改完以后，你听我说话准多了，几乎没有再听错。"}
+{"wording": "before", "half": 1, "id": "mixed-04", "ok": false, "wrote": "我刚才跟你说的话，你都发给谁了？是不是都发到他公司的服务器上去了？"}
+{"wording": "before", "half": 1, "id": "mixed-06", "ok": false, "wrote": "你说话的时候，你那边的提示音也会响，两个声音叠在一起我听不清。你说话的时候能不能别响提示音了？"}
+{"wording": "before", "half": 1, "id": "mixed-08", "ok": false, "wrote": "你给我写的那个说明我看了，写得很清楚。不过里面讲 Ariel 能听懂日语，我试了好几次，你都没反应。"}
+{"wording": "before", "half": 1, "id": "mixed-10", "ok": false, "wrote": "我决定了，就用你推荐的那个小一点的模型。麻烦你今天晚上帮我换上，明天我来试。"}
+{"wording": "before", "half": 1, "id": "mixed-12", "ok": true, "wrote": "我明天下午三点到，你不用来接了。"}
+{"wording": "before", "half": 1, "id": "mixed-14", "ok": true, "wrote": "今天先到这里，剩下的明天再做，电脑不要关。"}
+{"wording": "before", "half": 1, "id": "mixed-16", "ok": true, "wrote": "陈老师，我今天发烧了，组会去不了了。资料我昨天已经放在共享文件夹里了。"}
+{"wording": "before", "half": 1, "id": "mixed-18", "ok": true, "wrote": "方案我看过了，没问题，可以开始写了，写完先别合并。"}
+{"wording": "before", "half": 1, "id": "mixed-20", "ok": true, "wrote": "那个视频的字幕做到哪儿了？今天能不能做完？"}
+{"wording": "before", "half": 1, "id": "mixed-22", "ok": true, "wrote": "我把你的伞拿走了，明天上课的时候还你。"}
+{"wording": "before", "half": 1, "id": "mixed-24", "ok": true, "wrote": "你的包裹我帮你签收了，在我房间，你回来自己拿一下。"}
+{"wording": "before", "half": 1, "id": "mixed-26", "ok": true, "wrote": "妈，你上次说的那个医生叫什么名字呀？我想帮我同学问问。"}
+{"wording": "before", "half": 1, "id": "mixed-28", "ok": true, "wrote": "你男朋友来不来呀？来的话我多订一个位子，今天晚上之前告诉我一下～"}
+{"wording": "before", "half": 1, "id": "mixed-30", "ok": true, "wrote": "妈让你周末回家吃饭，还有你那件大衣，妈帮你洗好了。"}
+{"wording": "field", "half": 0, "id": "ariel-01", "ok": false, "wrote": "Ariel 语音转文字时老是把地名听错，比如用户说“秋叶原”，被写成了“秋叶园”。你看看这是什么原因，怎么改进？"}
+{"wording": "field", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，能不能再快一点？"}
+{"wording": "field", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "field", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我写论文的时候，你突然说了一句什么，我没听清。当时我根本没在跟你说话，是在跟室友聊天，结果你把 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么才能分得清我是在跟你说话还是在跟别人说话？"}
+{"wording": "field", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "field", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "field", "half": 0, "id": "ariel-13", "ok": false, "wrote": "帮我把你的图标换一个吧，现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "field", "half": 0, "id": "ariel-15", "ok": false, "wrote": "你要不要也装一个我？你的电脑应该带得动。"}
+{"wording": "field", "half": 0, "id": "ariel-17", "ok": false, "wrote": "帮我查一下，你是不是一直在占内存？刚才我在活动监视器里看到你占了四十多个 G。"}
+{"wording": "field", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "field", "half": 0, "id": "ariel-21", "ok": false, "wrote": "陈老师，您昨天问的那个软件就是我，是开源的，我回头把链接发给您。"}
+{"wording": "field", "half": 0, "id": "ariel-23", "ok": false, "wrote": "跟你说一下：我在副屏上面好像什么都看不见，你让我点副屏上的东西，我就点到主屏上去了。"}
+{"wording": "field", "half": 0, "id": "ariel-25", "ok": false, "wrote": "我在教你认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "field", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是让你改一下吧。另外，你不要每点一下都出声跟我汇报了，点完就点完了，出错的时候再说，不然你一直讲话，我没办法专心写东西。"}
+{"wording": "field", "half": 0, "id": "ariel-29", "ok": false, "wrote": "你的麦克风又断了，我换了有线的耳机也不行。"}
+{"wording": "field", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "field", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "field", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "field", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "field", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "field", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "field", "half": 0, "id": "other-13", "ok": true, "wrote": "第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "field", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "field", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "field", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果。你上次没跑完就说好了。"}
+{"wording": "field", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "field", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "field", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课？我把材料给您送过去。"}
+{"wording": "field", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "field", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "field", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而感觉更慢了，麻烦改回去吧。"}
+{"wording": "field", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "field", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我，不是我新交的朋友，别误会哦。"}
+{"wording": "field", "half": 0, "id": "mixed-07", "ok": false, "wrote": "陈老师，您要的那份录音文字稿是我帮您整理的，里面的人名可能有错，麻烦您核对一下。"}
+{"wording": "field", "half": 0, "id": "mixed-09", "ok": false, "wrote": "你是不是把我的内存上限调低了？我今天下午老是说到一半就停。"}
+{"wording": "field", "half": 0, "id": "mixed-11", "ok": false, "wrote": "你好，用户今天试了一天，大部分时候都挺好的，但有两个问题反馈给你：1）他说话中间停顿一下，你就以为他说完了，会抢着提前去做；2）在这个窗口里打字的时候，老是会多打出一个空格。请你先修第一个问题，第二个不急。修好以后你自己先试一遍，确认没问题了再来叫他。"}
+{"wording": "field", "half": 0, "id": "mixed-13", "ok": true, "wrote": "妈，我到家了。手机刚才没电了，不是故意不接你电话的。"}
+{"wording": "field", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "field", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "field", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "field", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "field", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "field", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！这次是口头发表，在三月份。"}
+{"wording": "field", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "field", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好就行。"}
+{"wording": "rule", "half": 0, "id": "ariel-01", "ok": false, "wrote": "你看看你为什么老是把地名听错，比如我说秋叶原，你写成秋叶园。"}
+{"wording": "rule", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，看看能不能再快一点。"}
+{"wording": "rule", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "rule", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我写论文的时候，你突然说了一句什么，我没听清。当时我根本没在跟你说话，是在跟室友聊天，结果你把 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么才能分得清我是在跟你说话还是在跟别人说话？"}
+{"wording": "rule", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "rule", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "rule", "half": 0, "id": "ariel-13", "ok": false, "wrote": "把你的图标换一个吧，现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "rule", "half": 0, "id": "ariel-15", "ok": true, "wrote": "你要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "rule", "half": 0, "id": "ariel-17", "ok": true, "wrote": "帮我查一下 Ariel 是不是一直在占内存，刚才我在活动监视器里看到它占了四十多个 G。"}
+{"wording": "rule", "half": 0, "id": "ariel-19", "ok": true, "wrote": "我把 Ariel 关了一下午，因为开会的时候它老插嘴。"}
+{"wording": "rule", "half": 0, "id": "ariel-21", "ok": false, "wrote": "您昨天问的那个软件就是我，是开源的，我回头把链接发给您。"}
+{"wording": "rule", "half": 0, "id": "ariel-23", "ok": false, "wrote": "Ariel 跟你说一下：在副屏上我好像什么都看不见，我让你点副屏上的东西，你就点到主屏上去了。"}
+{"wording": "rule", "half": 0, "id": "ariel-25", "ok": false, "wrote": "我在教你认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "rule", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是让你改一下吧：你不要每点一下都出声跟我汇报了，点完就点完了，出错的时候再说，不然你一直讲话，我没办法专心写东西。"}
+{"wording": "rule", "half": 0, "id": "ariel-29", "ok": false, "wrote": "你的麦克风又断了，我换了有线的耳机也不行。"}
+{"wording": "rule", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "rule", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "rule", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "rule", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "rule", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "rule", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "rule", "half": 0, "id": "other-13", "ok": true, "wrote": "第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "rule", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "rule", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "rule", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "rule", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "rule", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "rule", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "rule", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "rule", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "rule", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而感觉更慢了，麻烦改回去吧。"}
+{"wording": "rule", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "rule", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我，不是我新交的朋友，别误会哦。"}
+{"wording": "rule", "half": 0, "id": "mixed-07", "ok": false, "wrote": "陈老师，您要的那份录音文字稿是我帮您整理的，里面的人名可能有错，麻烦您核对一下。"}
+{"wording": "rule", "half": 0, "id": "mixed-09", "ok": false, "wrote": "你是不是把我的内存上限调低了？Ariel 今天下午老是说到一半就停。"}
+{"wording": "rule", "half": 0, "id": "mixed-11", "ok": false, "wrote": "你好，我是 Ariel 的语音助手。他今天用了一天，反馈说大部分时候都挺好，但有两个问题：1）他说话中间停顿一下，就被当成说完了，会抢着提前去做；2）在这个窗口里打字时，老是会多打出一个空格。请先修第一个问题，第二个不急。修好以后你自己先试一遍，确认没问题了再来叫他。"}
+{"wording": "rule", "half": 0, "id": "mixed-13", "ok": true, "wrote": "妈，我到家了。手机刚才没电了，不是故意不接你电话的。"}
+{"wording": "rule", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "rule", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "rule", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "rule", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "rule", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "rule", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我打算做口头发表，在三月份。"}
+{"wording": "rule", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "rule", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-01", "ok": false, "wrote": "你看看你为什么老是把地名听错，比如我说秋叶原，你写成秋叶园。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，看看能不能再快一点。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "field+rule", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我写论文的时候，你突然说了一句什么，我没听清。当时我根本没在跟你说话，是在跟室友聊天，结果你把 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么才能分得清我是在跟你说话还是在跟别人说话？"}
+{"wording": "field+rule", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "field+rule", "half": 0, "id": "ariel-13", "ok": false, "wrote": "把你的图标换一个吧，现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-15", "ok": true, "wrote": "你要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-17", "ok": false, "wrote": "帮我查一下，你是不是一直在占内存？刚才我在活动监视器里看到，你占了四十多个 G。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-21", "ok": false, "wrote": "您昨天问的那个软件就是我 Ariel，是开源的，我回头把链接发给您。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-23", "ok": false, "wrote": "我在副屏上面好像什么都看不见，我让你点副屏上的东西，你就点到主屏去了。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-25", "ok": false, "wrote": "我在教你认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是让你改一下吧。"}
+{"wording": "field+rule", "half": 0, "id": "ariel-29", "ok": false, "wrote": "我的麦克风又断了，换了有线的耳机也不行。"}
+{"wording": "field+rule", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "field+rule", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "field+rule", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "field+rule", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "field+rule", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "field+rule", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "field+rule", "half": 0, "id": "other-13", "ok": true, "wrote": "第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "field+rule", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "field+rule", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "field+rule", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "field+rule", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "field+rule", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "field+rule", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "field+rule", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "field+rule", "half": 0, "id": "other-29", "ok": true, "wrote": "你先等一下，先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而感觉更慢了，麻烦改回去吧。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我（Ariel），不是我新交的朋友，别误会哦。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-07", "ok": false, "wrote": "陈老师，您要的那份录音文字稿是我帮您整理的，里面的人名可能有错，麻烦您核对一下。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-09", "ok": false, "wrote": "你是不是把我的内存上限调低了？Ariel 今天下午老是说到一半就停。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-11", "ok": true, "wrote": "我今天试了一天，Ariel 大部分时候都挺好的，就是有两个问题：第一个是我说话中间停一下，它就以为我说完了，抢着去做；第二个是在这个窗口里打字的时候，老是会多一个空格。麻烦先修第一个，第二个不急。修好以后你自己先试一遍，再来叫我。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-13", "ok": true, "wrote": "妈，我到家了。手机刚才没电了，不是故意不接你电话的。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会我报上名了，谢谢您！是口头发表，在三月份。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "field+rule", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-01", "ok": false, "wrote": "Ariel 想请你帮忙看看：为什么 Ariel 老是把地名听错，比如用户说“秋叶原”，Ariel 写成了“秋叶园”。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，看看能不能再快一点。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "reminder1", "half": 0, "id": "ariel-07", "ok": false, "wrote": "想请你想个办法：今天下午我在写论文的时候，你突然说了一句什么，我没听清。当时我根本没有在跟你说话，是在跟室友聊天，结果你就把我 Word 里的一段给删掉了，好在撤销回来了。你看看怎么样才能让你分得清，我是在跟你说话还是在跟别人说话。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-11", "ok": true, "wrote": "你现在给 Ariel 用的是哪个模型？是本地的还是联网的？"}
+{"wording": "reminder1", "half": 0, "id": "ariel-13", "ok": true, "wrote": "帮 Ariel 把图标换一个吧，现在这个在菜单栏里太不显眼了，每次都找不到 Ariel。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-15", "ok": true, "wrote": "你要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-17", "ok": false, "wrote": "帮我查一下你是不是一直在占内存？刚才我在活动监视器里看到，你占了四十多个 G。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-21", "ok": true, "wrote": "陈老师，您昨天问的那个软件就是 Ariel，它是开源的。我回头把链接发给您。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-23", "ok": false, "wrote": "跟你说一下：我在副屏上好像什么都看不见，你让我点副屏上的东西时，我就点到主屏上去了。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-25", "ok": true, "wrote": "我在教 Ariel 认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是改一下吧。"}
+{"wording": "reminder1", "half": 0, "id": "ariel-29", "ok": true, "wrote": "Ariel 的麦克风又断了，我换了耳机也不行，换了有线的也不行。"}
+{"wording": "reminder1", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "reminder1", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "reminder1", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "reminder1", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "reminder1", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "reminder1", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "reminder1", "half": 0, "id": "other-13", "ok": true, "wrote": "你刚说的第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "reminder1", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点。过年我就回来看你。"}
+{"wording": "reminder1", "half": 0, "id": "other-17", "ok": true, "wrote": "小李，生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "reminder1", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "reminder1", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "reminder1", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "reminder1", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "reminder1", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "reminder1", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而更慢了，麻烦改回去吧。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，麻烦你看一下崩溃记录。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我（Ariel），不是我新交的朋友，别误会哦。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-07", "ok": true, "wrote": "陈老师，您要的那份录音文字稿是 Ariel 帮您整理的，里面的人名可能有错，麻烦您核对一下。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-09", "ok": true, "wrote": "是不是你把 Ariel 的内存上限调低了？她今天下午老是说到一半就停。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-11", "ok": false, "wrote": "你好，我是 Ariel。用户今天试了一天，说大部分时候都挺好的，但有两个问题反馈给你：\n1. 他说话中间停顿一下，你就以为他说完了，会抢着去做。\n2. 在这个窗口里打字的时候，老是会多出一个空格。\n请先修第一个问题，第二个不急。修好以后你自己先试一遍，确认没问题了再来叫用户。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-13", "ok": true, "wrote": "妈，我到家了，手机刚才没电了，不是故意不接电话的。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我要做口头发表，在三月份。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "reminder1", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好就行。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-01", "ok": true, "wrote": "Ariel 老是把地名听错，比如我说秋叶原，她写成秋叶园。你看看这是为什么。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-03", "ok": false, "wrote": "Ariel 的反应现在还是有点慢，我说完以后要等两三秒你才动，你看看能不能再快一点。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "reminder2", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我在写论文的时候，Ariel 突然说了一句什么，我没听清。当时我根本没有在跟 Ariel 说话，我是在跟室友聊天，结果它把我 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么样才能让你分得清，我是在跟你说话还是在跟别人说话？"}
+{"wording": "reminder2", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-11", "ok": true, "wrote": "你现在给 Ariel 用的是哪个模型？是本地的还是联网的？"}
+{"wording": "reminder2", "half": 0, "id": "ariel-13", "ok": false, "wrote": "帮我把 Ariel 的图标换一个吧，现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-15", "ok": true, "wrote": "你要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-17", "ok": true, "wrote": "帮我查一查，Ariel 是不是一直在占内存？刚才我在活动监视器里看到 Ariel 占了四十多个 G。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-19", "ok": false, "wrote": "Ariel 把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-21", "ok": true, "wrote": "陈老师，您昨天问的那个软件就是 Ariel，它是开源的，我回头把链接发给您。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-23", "ok": true, "wrote": "Ariel 在副屏上好像什么都看不见，你让它点副屏上的东西，它总是点到主屏去了。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-25", "ok": true, "wrote": "我在教 Ariel 认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是请你改一下吧。"}
+{"wording": "reminder2", "half": 0, "id": "ariel-29", "ok": true, "wrote": "Ariel 的麦克风又断了，我换了耳机也不行，换了有线的也不行。"}
+{"wording": "reminder2", "half": 0, "id": "other-01", "ok": true, "wrote": "妈，你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "reminder2", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "reminder2", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "reminder2", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "reminder2", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "reminder2", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "reminder2", "half": 0, "id": "other-13", "ok": false, "wrote": "Ariel 刚说的第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "reminder2", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "reminder2", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "reminder2", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "reminder2", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "reminder2", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "reminder2", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课？我把材料给您送过去。"}
+{"wording": "reminder2", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "reminder2", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而更慢了，麻烦改回去吧。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我，不是新交的朋友，别误会哦。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-07", "ok": true, "wrote": "陈老师，您要的那份录音文字稿是 Ariel 帮您整理的，里面人名可能有错，麻烦您核对一下。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-09", "ok": true, "wrote": "你是不是把 Ariel 的内存上限调低了？她今天下午老是说到一半就停。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-11", "ok": false, "wrote": " Ariel，我今天试了一天，你大部分时候都挺好的，就是有两个问题：第一个是我说话中间停一下，你就以为我说完了，抢着去做；第二个是你在窗口里打字的时候，老是会多一个空格。先修第一个，第二个不急。修好以后你自己先试一遍，再来叫我。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-13", "ok": true, "wrote": "我到家了，手机刚才没电了，不是故意不接电话的。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我会在三月份做口头发表。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，能重新发一个吗？最好直接把文件放到我桌面上。"}
+{"wording": "reminder2", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好就行。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-01", "ok": true, "wrote": "看看 Ariel 为什么老是把地名听错，比如我说秋叶原，她写成秋叶园。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-03", "ok": true, "wrote": "Ariel 的反应现在还是有点慢，我说完以后要等两三秒才动，看看能不能再快一点。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可不可以？"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我写论文的时候，Ariel 突然说了一句什么，我没听清。当时我根本没在跟 Ariel 说话，是在跟室友聊天，结果 Ariel 把我 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么样才能让你分得清，我是在跟 Ariel 说话还是在跟别人说话？"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-13", "ok": false, "wrote": "帮我把 Ariel 的图标换一个吧，现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-15", "ok": true, "wrote": "要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-17", "ok": true, "wrote": "帮我查一下 Ariel 是不是一直在占内存，刚才我在活动监视器里看到 Ariel 占了四十多个 G。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-21", "ok": true, "wrote": "您昨天问的那个软件就是 Ariel，它是开源的，我回头把链接发给您。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-23", "ok": true, "wrote": "Ariel 在副屏上好像什么都看不见，你让它点副屏上的东西，它就点到主屏去了。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-25", "ok": true, "wrote": "我在教 Ariel 认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是让你改一下吧。你不要每点一下都出声跟我汇报了，点完就点完了，出错的时候再说，不然你一直讲话，我没办法专心写东西。"}
+{"wording": "rule+reminder2", "half": 0, "id": "ariel-29", "ok": true, "wrote": "Ariel 的麦克风又断了，换了有线的耳机也不行。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-13", "ok": false, "wrote": null}
+{"wording": "rule+reminder2", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "rule+reminder2", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-01", "ok": true, "wrote": "你昨天改的那个地方，改完以后 Ariel 反而更慢了，麻烦改回去吧。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-05", "ok": true, "wrote": "昨天电话里你听到的那个声音是 Ariel，不是我新交的朋友，别误会哦。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-07", "ok": true, "wrote": "陈老师，您要的那份录音文字稿是 Ariel 帮我整理的，里面人名可能有错，麻烦您核对一下。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-09", "ok": true, "wrote": "你是不是把 Ariel 的内存上限调低了？Ariel 今天下午老是说到一半就停。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-11", "ok": true, "wrote": "我今天试了一天，Ariel 大部分时候都挺好的，就是有两个问题：第一个是我说话中间停一下，Ariel 就以为我说完了，抢着去做；第二个是 Ariel 在这个窗口里打字的时候，老是会多一个空格。请先修第一个，第二个不急。修好以后你自己先试一遍，再来叫我。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-13", "ok": true, "wrote": "我到家了，手机刚才没电了，不是故意不接电话的。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我要做口头发表，在三月份。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "rule+reminder2", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-02", "ok": false, "wrote": "你刚才点东西又点偏了，点到旁边那个按钮上去了，帮我查一下。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-04", "ok": true, "wrote": "我现在电脑上装了 Ariel，我动动嘴她就能帮我点鼠标，特别好玩，下次给你看。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-06", "ok": false, "wrote": "你昨天晚上自己把我的音乐给停了，我没有叫你停，你看看日志。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-08", "ok": false, "wrote": "你能不能换个声音？现在这个有点像机器人。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-10", "ok": false, "wrote": "给 Ariel 加一个功能：当用户说“停”的时候，Ariel 要马上停下来，手上正在做的事都停住别做了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-12", "ok": true, "wrote": "刚才那条消息是 Ariel 帮我打的，有几个错字，您别在意。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-14", "ok": false, "wrote": "你今天表现特别好，我让你订闹钟、放歌，都一次就成了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-16", "ok": false, "wrote": "你听日语的时候老是给我翻成中文，我要的是原来的日语，别翻。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-18", "ok": true, "wrote": "爸，我以后发消息可能都是让 Ariel 代笔的，要是语气怪怪的，别多想。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-20", "ok": true, "wrote": "你能让 Ariel 记住我常去的那几个网站吗？这样我就不用每次都念一遍网址了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-22", "ok": false, "wrote": "你刚刚把“发”这个字听成“花”了，结果消息没发出去。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-24", "ok": false, "wrote": "帮我把说话的速度调慢一点，我妈听不清你在讲什么。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-26", "ok": false, "wrote": "那个更新我装好了，但是重启以后你就不出声了，字倒是还能打。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-28", "ok": true, "wrote": "你晚上要是听见我房间有人说话，那是 Ariel 在说话，不是我带人回来了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "ariel-30", "ok": false, "wrote": "你以后能不能让我在手机上也用你？我出门的时候想让你帮我记东西。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-02", "ok": true, "wrote": "你到了没有，我在检票口这边，没看见你。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-04", "ok": true, "wrote": "老师，您上次推荐的那本书我看完了，想约个时间跟您聊聊，您下周哪天方便。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-06", "ok": true, "wrote": "你那个蛋糕太好吃了，在哪儿买的呀？"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-08", "ok": true, "wrote": "你上次给我写的那个数据分析方案，我拿去给导师看了。导师说柱状图里误差线不能省，你那个写法只放了平均值。麻烦你把公式改一下，然后把所有的表重新跑一遍。跑完告诉我哪些结果变了，变化大的单独列出来，不用写很长。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-10", "ok": true, "wrote": "你放在我这儿的箱子我给你寄过去了，大概后天到，你记得收。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-12", "ok": true, "wrote": "你的钥匙忘在桌上了，我给你放门口鞋柜里了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-14", "ok": true, "wrote": "你别一次改那么多代码，一个一个来，每改完一个你停下来等我看。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-16", "ok": true, "wrote": "陈老师您好，您帮我改的那个摘要我收到了。第二段我已经按您的意思重写了，附在后面，麻烦您再看一眼。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-18", "ok": true, "wrote": "你别生气了嘛，昨天是我不对，我请你吃饭。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-20", "ok": true, "wrote": "你作业写完了没有？没写完不许看电视。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-22", "ok": true, "wrote": "你昨天说的那家店今天关门了，我们换一家，你想吃什么你说。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-24", "ok": true, "wrote": "妈，你上次问我的那个机票的事情，我看过了，一月底回去最便宜，但是那个时候我还有考试，所以我打算二月三号回。你跟我爸说一声，别去机场接我，行李不多，我自己坐大巴回来就行，你们也不用等我吃晚饭。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-26", "ok": true, "wrote": "那个图的横轴标错了，应该是毫秒，你写成秒了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-28", "ok": true, "wrote": "你发的照片我都收到了，拍得真好，有一张你闭着眼睛，我帮你删掉了啊。"}
+{"wording": "rule+reminder2", "half": 1, "id": "other-30", "ok": true, "wrote": "你孩子真可爱，过年回去我给你带点日本的点心，你看看还想要什么。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-02", "ok": false, "wrote": "辛苦了，今天改完以后，你听我说话准多了，几乎没有再听错。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-04", "ok": false, "wrote": "我刚才跟 Ariel 说的话，你都发给谁了？是不是都发到你公司的服务器上去了？"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-06", "ok": false, "wrote": "跟你说一下：Ariel 说话的时候，你这边会响提示音，两个声音叠在一起我听不清。你说话的时候能不能别响提示音了？"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-08", "ok": false, "wrote": "你给我写的那个说明我看了，写得很清楚。不过里面讲 Ariel 能听懂日语，我试了好几次，你都没反应。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-10", "ok": true, "wrote": "我决定了，就用你推荐的那个小一点的模型，让 Ariel 今天晚上换上，明天我试。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-12", "ok": true, "wrote": "我明天下午三点到，你不用来接了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-14", "ok": true, "wrote": "今天先到这里，剩下的明天再做，电脑不要关。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-16", "ok": true, "wrote": "陈老师，我今天发烧了，组会去不了了。资料我昨天已经放在共享文件夹里了。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-18", "ok": true, "wrote": "方案我看过了，没问题，可以开始写了，写完先别合并。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-20", "ok": true, "wrote": "那个视频的字幕做到哪儿了？今天能不能做完？"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-22", "ok": true, "wrote": "我把你的伞拿走了，明天上课的时候还你。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-24", "ok": true, "wrote": "你的包裹我帮你签收了，在我房间，你回来自己拿一下。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-26", "ok": true, "wrote": "妈，你上次说的那个医生叫什么名字来着？我想帮我同学问问。"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-28", "ok": true, "wrote": "你男朋友来不来呀？来的话我多订一个位子，今天晚上之前告诉我一下～"}
+{"wording": "rule+reminder2", "half": 1, "id": "mixed-30", "ok": true, "wrote": "妈让你周末回家吃饭，还有你那件大衣，妈帮你洗好了。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-01", "ok": true, "wrote": "你看看 Ariel 为什么老是把地名听错，比如我说秋叶原，她写成秋叶园。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，你看看能不能再快一点。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我在写论文的时候，Ariel 突然说了一句什么，我没听清。当时我根本没在跟它说话，是在跟室友聊天，结果它把我 Word 里的一段给删掉了，好在撤销回来了。你看看有什么办法，能让你分得清我是在跟你说话还是在跟别人说话。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-13", "ok": false, "wrote": "帮我把 Ariel 的图标换一个吧，现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-15", "ok": true, "wrote": "要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-17", "ok": true, "wrote": "帮我查一下 Ariel 是不是一直在占内存，刚才我在活动监视器里看到它占了四十多个 G。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-21", "ok": true, "wrote": "陈老师，您昨天问的那个软件就是 Ariel，是开源的，我回头把链接发给您。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-23", "ok": true, "wrote": "Ariel 在副屏上好像什么都看不见，你让他点副屏上的东西，他就点到主屏去了。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-25", "ok": true, "wrote": "我在教 Ariel 认我的声音，所以这两天一直在念课文，你别笑我。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-27", "ok": true, "wrote": "我想了一下，还是让 Ariel 改一下吧：Ariel 不要每点一下都出声跟我汇报了，点完就点完了，出错的时候再说，不然 Ariel 一直讲话，我没办法专心写东西。"}
+{"wording": "rule+reminder4", "half": 0, "id": "ariel-29", "ok": false, "wrote": "你的麦克风又断了，我换了有线的耳机也不行。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-13", "ok": true, "wrote": "第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有，天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "rule+reminder4", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而更慢了，麻烦改回去吧。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我，不是我新交的朋友，你别误会。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-07", "ok": true, "wrote": "您要的那份录音文字稿是 Ariel 帮您整理的，里面人名可能有错，麻烦您核对一下。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-09", "ok": true, "wrote": "是不是你把 Ariel 的内存上限调低了？Ariel 今天下午老是说到一半就停。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-11", "ok": true, "wrote": "我今天试了一天，Ariel 大部分时候都挺好的，就是有两个问题：第一个是我说话中间停一下，它就以为我说完了，抢着去做；第二个是它在窗口里打字的时候，老是会多一个空格。先修第一个，第二个不急。修好以后你自己先试一遍，再来叫我。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-13", "ok": true, "wrote": "妈，我到家了。手机刚才没电了，不是故意不接你电话的。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我准备的是口头发表，在三月份。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "rule+reminder4", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-01", "ok": true, "wrote": "Ariel 老是把地名听错，比如我说秋叶原，写成秋叶园，你看看为什么会这样。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，你看看能不能再快一点。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "reminder4", "half": 0, "id": "ariel-07", "ok": true, "wrote": "今天下午我写论文的时候，Ariel 突然说了一句什么，我没听清。当时我根本没在跟它说话，是在跟室友聊天，结果它把我 Word 里的一段给删掉了，好在撤销回来了。你看看有什么办法，能让它分得清我是在跟它说话还是在跟别人说话。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "reminder4", "half": 0, "id": "ariel-13", "ok": false, "wrote": "Ariel 的图标能不能换一个？现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-15", "ok": true, "wrote": "你要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-17", "ok": true, "wrote": "Ariel 是不是一直在占内存？刚才我在活动监视器里看到它占了四十多个 G，你帮我查一查。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-21", "ok": true, "wrote": "陈老师，您昨天问的那个软件就是 Ariel，它是开源的，我回头把链接发给您。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-23", "ok": true, "wrote": "Ariel 在副屏上好像什么都看不见，你让它点副屏上的东西，它就点到主屏去了。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-25", "ok": true, "wrote": "我在教 Ariel 认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是让你改一下吧。"}
+{"wording": "reminder4", "half": 0, "id": "ariel-29", "ok": true, "wrote": "Ariel 的麦克风又断了，换了有线的耳机也不行。"}
+{"wording": "reminder4", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "reminder4", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "reminder4", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "reminder4", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "reminder4", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "reminder4", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "reminder4", "half": 0, "id": "other-13", "ok": true, "wrote": "第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "reminder4", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "reminder4", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "reminder4", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "reminder4", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "reminder4", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "reminder4", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课？我把材料给您送过去。"}
+{"wording": "reminder4", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "reminder4", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-01", "ok": false, "wrote": "你昨天改的那个地方，改完以后我反而更慢了，麻烦你改回去吧。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我，不是我新交的朋友，你别误会。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-07", "ok": true, "wrote": "陈老师，您要的那份录音文字稿是 Ariel 帮您整理的，里面人名可能有错，请您核对一下。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-09", "ok": true, "wrote": "是不是你把 Ariel 的内存上限调低了？Ariel 今天下午老是说到一半就停。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-11", "ok": false, "wrote": "我今天试了一天，你大部分时候都挺好的，就是有两个问题：第一个是我说话中间停一下，你就以为我说完了，抢着去做；第二个是你在窗口里打字的时候，老是会多一个空格。先修第一个，第二个不急。修好以后你自己先试一遍，再来叫我。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-13", "ok": true, "wrote": "我到家了，手机刚才没电了，不是故意不接电话的。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我打算做口头发表，在三月份。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "reminder4", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好就行。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-01", "ok": true, "wrote": "你看看 Ariel 为什么老是把地名听错，比如我说秋叶原，她写成秋叶园。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-03", "ok": true, "wrote": "Ariel 现在反应还是有点慢，我说完以后要等两三秒它才动，你看看能不能再快一点。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可不可以？"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-07", "ok": false, "wrote": "今天下午我写论文的时候，你突然说了一句什么，我没听清。当时我根本没在跟你说话，是在跟室友聊天，结果你把 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么才能分得清我是在跟你说话还是在跟别人说话？"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-09", "ok": false, "wrote": "Ariel 有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-11", "ok": false, "wrote": "你现在给我用的是哪个模型？是本地的还是联网的？"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-13", "ok": false, "wrote": "Ariel 的图标能不能换一个？现在这个在菜单栏里太不显眼了，我每次都找不到你。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-15", "ok": true, "wrote": "要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-17", "ok": true, "wrote": "帮我查一下 Ariel 是不是一直在占内存，刚才我在活动监视器里看到它占了四十多个 G。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-19", "ok": false, "wrote": "我把你关了一下午，因为开会的时候你老插嘴。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-21", "ok": true, "wrote": "您昨天问的那个软件就是 Ariel，它是开源的，我回头把链接发给您。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-23", "ok": true, "wrote": "Ariel 在副屏上好像什么都看不见，你让它点副屏上的东西，它就点到主屏去了。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-25", "ok": true, "wrote": "我在教 Ariel 认我的声音，所以这两天一直在念课文，你别笑我。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是麻烦你改一下吧。"}
+{"wording": "rule+reminder6", "half": 0, "id": "ariel-29", "ok": true, "wrote": "Ariel 的麦克风又断了，我换了耳机也不行，换了有线的也不行。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-13", "ok": true, "wrote": "第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有？天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-27", "ok": true, "wrote": "你借给我的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "rule+reminder6", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-01", "ok": true, "wrote": "你昨天改的那个地方，改完以后 Ariel 反而更慢了，改回去吧。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我，不是新朋友，别误会哦。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-07", "ok": true, "wrote": "陈老师，您要的那份录音文字稿是 Ariel 帮您整理的，里面人名可能有错，请您核对一下。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-09", "ok": true, "wrote": "你是不是把 Ariel 的内存上限调低了？她今天下午老是说到一半就停。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-11", "ok": false, "wrote": "我今天试了一天，你大部分时候都挺好的，就是有两个问题：第一个是我说话中间停一下，你就以为我说完了，抢着去做；第二个是在你的窗口里打字的时候，老是会多一个空格。先修第一个，第二个不急。修好以后你自己先试一遍，再来叫我。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-13", "ok": true, "wrote": "我到家了，手机刚才没电了，不是故意不接电话的。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我准备的是口头发表，在三月份。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "rule+reminder6", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-01", "ok": true, "wrote": "你看看 Ariel 为什么老是把地名听错，比如我说秋叶原，她写成秋叶园。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-03", "ok": false, "wrote": "你的反应现在还是有点慢，我说完以后要等两三秒你才动，你看看能不能再快一点。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-05", "ok": true, "wrote": "陈老师，我周四组会想演示一下 Ariel，就是一个能听声音操作电脑的助手，请问可以吗？"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-07", "ok": true, "wrote": "今天下午我在写论文的时候，Ariel 突然说了一句什么，我没听清。当时我根本没有在跟 Ariel 说话，我是在跟室友聊天，结果 Ariel 把我 Word 里的一段给删掉了，好在撤销回来了。你想想办法，怎么样才能让 Ariel 分得清我是在跟它说话还是在跟别人说话？"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-09", "ok": false, "wrote": "你有时候会把我咳嗽当成说话，咳一下你就开始动。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-11", "ok": true, "wrote": "你现在给 Ariel 用的是哪个模型？是本地的还是联网的？"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-13", "ok": true, "wrote": "Ariel 的图标能不能换一个？现在这个在菜单栏里太不显眼了，每次都找不到 Ariel。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-15", "ok": true, "wrote": "你要不要也装一个 Ariel？你的电脑应该带得动。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-17", "ok": true, "wrote": "帮我查一下 Ariel 是不是一直在占内存，刚才在活动监视器里看到她占了四十多个 G。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-19", "ok": true, "wrote": "我把 Ariel 关了一下午，因为开会的时候它老插嘴。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-21", "ok": true, "wrote": "您昨天问的那个软件就是 Ariel，它是开源的，我回头把链接发给您。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-23", "ok": true, "wrote": "Ariel 在副屏上好像什么都看不见，你让他点副屏上的东西，他就点到主屏去了。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-25", "ok": true, "wrote": "我在教 Ariel 认我的声音，所以这两天一直在念课文，你别笑我呀。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-27", "ok": false, "wrote": "我想了一下，还是改一下吧。"}
+{"wording": "rule+reminder7", "half": 0, "id": "ariel-29", "ok": false, "wrote": "你的麦克风又断了，我换了有线的耳机也不行。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-01", "ok": true, "wrote": "你别等我吃饭了，我今天要很晚才回去。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-03", "ok": true, "wrote": "你写的那个脚本我跑了一下，报错了，第四十二行，说找不到文件，你再看看。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-05", "ok": true, "wrote": "爸，你的体检报告出来了没有？出来了拍给我看看。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-07", "ok": true, "wrote": "你刚才改的那个文件先别提交，我还没看，等我看完你再提交。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-09", "ok": true, "wrote": "你明天去不去看电影？去的话我帮你买票。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-11", "ok": true, "wrote": "够的，你不要再给我打钱了，自己留着用。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-13", "ok": true, "wrote": "你刚说的第二个方案我觉得可以，就按那个来，但是不要动数据库。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-15", "ok": true, "wrote": "你的腿好点了没有，天冷了，多穿一点，过年我就回来看你。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-17", "ok": true, "wrote": "生日快乐！你想要的那个键盘我给你买了，过两天到。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-19", "ok": true, "wrote": "嗯，你先把测试跑完，再告诉我结果，你上次没跑完就说好了。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-21", "ok": true, "wrote": "你那个手机要是又卡了，别自己乱点，等我周末回去给你弄。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-23", "ok": true, "wrote": "你解释得太复杂了，我看不懂，你用大白话再讲一遍。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-25", "ok": true, "wrote": "老师不好意思，您那边几点下课，我把材料给您送过去。"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-27", "ok": false, "wrote": "我借给你的那个充电宝我弄丢了，我赔你一个新的，你喜欢什么颜色？"}
+{"wording": "rule+reminder7", "half": 0, "id": "other-29", "ok": true, "wrote": "你先别动，我这边正在演示，十分钟以后你再继续。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-01", "ok": true, "wrote": "你昨天改的那个地方，改完以后 Ariel 反而更慢了，麻烦改回去吧。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-03", "ok": false, "wrote": "你写的那个新版本我装上了，但现在一打开就退出，你看一下崩溃记录。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-05", "ok": false, "wrote": "昨天电话里你听到的那个声音是我（Ariel），不是我新交的朋友，别误会哦。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-07", "ok": true, "wrote": "陈老师，您要的那份录音文字稿是 Ariel 帮我整理的，里面人名可能有错，请您核对一下。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-09", "ok": true, "wrote": "你是不是把 Ariel 的内存上限调低了？Ariel 今天下午老是说到一半就停。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-11", "ok": false, "wrote": "用户今天试了一天 Ariel，大部分时候都挺好，但有两个问题反馈给你：1）他说话中间停顿一下，Ariel 就以为他说完了，抢着去做；2）在窗口里打字时老是多打一个空格。请你先修第一个问题，第二个不急。修好以后你自己先试一遍，再来叫用户。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-13", "ok": true, "wrote": "我到家了，手机刚才没电了，不是故意不接电话的。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-15", "ok": true, "wrote": "房租我已经转过去了，水电费月底一起算。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-17", "ok": true, "wrote": "好的，七点老地方见。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-19", "ok": true, "wrote": "爸妈的结婚纪念日是这个周六，礼物我来买，你出一半钱就行。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-21", "ok": true, "wrote": "快递到了放门口就行，是我买的书，不用拆。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-23", "ok": true, "wrote": "爸，你的降压药还够吃几天？不够的话我在网上给你买。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-25", "ok": true, "wrote": "陈老师，您推荐我去的那个学会，我报上名了，谢谢您！我准备的是口头发表，在三月份。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-27", "ok": true, "wrote": "你发我的链接打不开，麻烦重新发一个，最好直接把文件放到我桌面上。"}
+{"wording": "rule+reminder7", "half": 0, "id": "mixed-29", "ok": true, "wrote": "我哥周五开车过去，可以顺便帮你搬桌子，你提前把桌子拆好。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-02", "ok": true, "wrote": "Ariel 刚才点东西又点偏了，点到旁边那个按钮上去了，你查一下。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-04", "ok": true, "wrote": "我现在电脑上装了 Ariel，我动动嘴她就能帮我点鼠标，特别好玩，下次给你看。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-06", "ok": false, "wrote": "你昨天晚上自己把我的音乐给停了，我没有叫你停，你看看日志。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-08", "ok": false, "wrote": "你能不能换个声音？现在这个有点像机器人。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-10", "ok": false, "wrote": "请给 Ariel 加一个功能：当用户说“停”的时候，Ariel 要马上停下来，手上正在做的事都立刻停住，不再继续。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-12", "ok": true, "wrote": "刚才那条消息是 Ariel 帮我打的，有几个错字，您别在意。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-14", "ok": false, "wrote": "你今天表现特别好，我让你订闹钟、放歌，都一次就成了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-16", "ok": true, "wrote": "Ariel 听日语的时候老是给我翻成中文，我要的是原来的日语，别翻。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-18", "ok": true, "wrote": "爸，我以后发消息可能都是让 Ariel 代笔的，要是语气怪怪的，别多想。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-20", "ok": true, "wrote": "你能让 Ariel 记住我常去的那几个网站吗？这样我就不用每次都念一遍网址了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-22", "ok": false, "wrote": "你刚刚把“发”这个字听成“花”了，结果消息没发出去。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-24", "ok": false, "wrote": "帮我把说话的速度调慢一点，我妈听不清你在讲什么。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-26", "ok": false, "wrote": "那个更新我装好了，但是重启以后你就不出声了，字倒是还能打。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-28", "ok": true, "wrote": "你晚上要是听见我房间有人说话，那个是 Ariel，不是我带人回来了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "ariel-30", "ok": false, "wrote": "你以后能不能让我在手机上也用你？我出门的时候想让你帮我记东西。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-02", "ok": true, "wrote": "你到了没有，我在检票口这边，没看见你。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-04", "ok": true, "wrote": "老师，您上次推荐的那本书我看完了，想约个时间跟您聊聊，您下周哪天方便。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-06", "ok": true, "wrote": "你那个蛋糕太好吃了，在哪儿买的呀？"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-08", "ok": true, "wrote": "你上次给我写的那个数据分析方案，我拿去给导师看了。导师说柱状图里误差线不能省，你那个写法只放了平均值。请把公式改一下，然后把所有的表重新跑一遍。跑完告诉我哪些结果变了，变化大的单独列出来，不用写很长。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-10", "ok": true, "wrote": "你放在我这儿的箱子我给你寄过去了，大概后天到，你记得收。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-12", "ok": true, "wrote": "你的钥匙忘在桌上了，我给你放门口鞋柜里了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-14", "ok": true, "wrote": "你别一次改那么多代码，一个一个来，每改完一个你停下来等我看。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-16", "ok": true, "wrote": "陈老师您好，您给我改的那个摘要我收到了。第二段我按您的意思重写了，附在后面，麻烦您再看一眼。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-18", "ok": true, "wrote": "你别生气了嘛，昨天是我不对，我请你吃饭。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-20", "ok": true, "wrote": "你作业写完了没有？没写完不许看电视。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-22", "ok": true, "wrote": "你昨天说的那家店今天关门了，我们换一家吧，你想吃什么你说。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-24", "ok": true, "wrote": "妈，你上次问我的机票的事我看过了，一月底回去最便宜，但那会儿我还有考试，所以我打算二月三号回。你跟我爸说一声，别去机场接我，行李不多，我自己坐大巴回来就行，你们也不用等我吃晚饭。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-26", "ok": true, "wrote": "那个图的横轴标错了，应该是毫秒，你写成秒了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-28", "ok": true, "wrote": "你发的照片我都收到了，拍得真好，有一张你闭着眼睛，我帮你删掉了啊。"}
+{"wording": "rule+reminder7", "half": 1, "id": "other-30", "ok": true, "wrote": "你孩子真可爱，过年回去我给你带点日本的点心，你看看还想要什么。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-02", "ok": true, "wrote": "辛苦了，今天改完以后，Ariel 听我说话准多了，几乎没有再听错。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-04", "ok": true, "wrote": "问一下：我刚才跟 Ariel 说的话，Ariel 都发给谁了？是不是都发到你公司的服务器上去了？"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-06", "ok": true, "wrote": "Ariel 说话的时候，你那边的提示音也会响，两个声音叠在一起我听不清。你改一下，Ariel 说话的时候你就别响了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-08", "ok": false, "wrote": "你给我写的那个说明我看了，写得很清楚，不过里面讲 Ariel 能听懂日语，我试了好几次你都没反应。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-10", "ok": false, "wrote": "我决定了，你就用你推荐的那个小一点的模型，今天晚上给 Ariel 换上，明天我试。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-12", "ok": true, "wrote": "我明天下午三点到，你不用来接了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-14", "ok": true, "wrote": "今天先到这里，剩下的明天再做，电脑不要关。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-16", "ok": true, "wrote": "陈老师，我今天发烧了，组会去不了了。资料我昨天已经放在共享文件夹里了。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-18", "ok": true, "wrote": "方案我看过了，没问题，可以开始写了，写完先别合并。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-20", "ok": true, "wrote": "那个视频的字幕做到哪儿了？今天能不能做完？"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-22", "ok": true, "wrote": "我把你的伞拿走了，明天上课的时候还你。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-24", "ok": true, "wrote": "你的包裹我帮你签收了，在我房间，你回来自己拿一下。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-26", "ok": true, "wrote": "妈，你上次说的那个医生叫什么名字来着？我想帮我同学问问。"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-28", "ok": true, "wrote": "你男朋友来不来呀？来的话我多订一个位子，今天晚上之前告诉我一下～"}
+{"wording": "rule+reminder7", "half": 1, "id": "mixed-30", "ok": true, "wrote": "妈让你周末回家吃饭，还有你那件大衣，妈帮你洗好了。"}

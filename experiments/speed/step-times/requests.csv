@@ -1,0 +1,484 @@
+kind,first word s,thought until s,end s,tokens read anew,tokens written,of them thinking,tools called
+reading ahead,0.137,0.137,0.139,31,1,1,
+step,0.061,0.091,0.247,11,30,4,open_app
+step,0.401,0.457,0.46,2095,19,17,
+reading ahead,0.658,0.658,0.659,2079,1,1,
+step,0.109,0.402,0.48,86,87,61,open_app
+step,0.643,0.756,0.861,2099,53,28,
+reading ahead,0.656,0.656,0.658,2079,1,1,
+step,0.101,0.171,0.417,87,68,8,click
+second look or short question,0.132,,0.306,576,50,0,
+step,0.649,0.684,0.686,2117,18,16,
+reading ahead,0.649,0.649,0.65,2079,1,1,
+step,0.1,0.173,0.438,89,78,11,scroll
+step,0.664,0.749,0.752,2092,24,22,
+reading ahead,0.062,0.062,0.065,31,1,1,
+step,0.066,0.161,0.465,10,79,10,scroll
+step,0.813,0.858,0.86,2110,17,15,
+reading ahead,,,0.297,2195,1,0,
+step,0.102,0.131,0.31,72,74,5,scroll
+step,0.425,0.606,0.608,2103,59,57,
+reading ahead,,,0.272,2079,1,0,
+step,0.094,0.268,0.493,78,87,31,type
+step,0.758,0.836,0.837,2119,26,24,
+reading ahead,,,0.299,2079,1,0,
+step,0.073,0.943,1.024,26,230,203,open_app
+step,0.407,1.626,1.86,2122,371,317,type
+step,0.64,0.942,1.032,2141,94,73,
+reading ahead,,,0.293,2079,1,0,
+step,0.06,0.203,0.436,14,76,20,type
+step,0.347,0.437,0.439,2140,26,24,
+reading ahead,,,0.301,2206,1,0,
+step,0.12,1.372,1.551,113,314,280,
+reading ahead,0.072,0.072,0.075,31,1,1,
+step,0.072,0.295,0.937,32,169,26,type
+step,0.773,0.919,0.92,2217,40,38,
+reading ahead,0.627,0.627,0.628,2079,1,1,
+step,0.768,0.815,0.985,2146,39,13,key
+second look or short question,0.045,0.356,0.368,17,108,105,
+step,0.651,0.662,0.664,2097,5,3,
+reading ahead,0.68,0.68,0.682,2079,1,1,
+step,0.861,1.026,1.258,2143,87,31,click
+second look or short question,0.124,,0.304,572,45,0,
+step,0.388,,0.389,2131,27,0,key
+step,0.69,,0.691,2121,26,0,key
+step,0.666,0.7,0.701,2123,10,8,
+reading ahead,0.057,0.057,0.059,31,1,1,
+step,0.51,0.936,1.195,2142,205,135,type
+step,0.777,0.939,0.941,2125,36,34,
+reading ahead,,,0.646,2230,1,0,
+step,0.09,0.346,0.475,83,130,61,type
+step,0.824,0.954,1.059,2134,65,30,
+reading ahead,,,0.674,2377,1,0,
+step,0.561,0.774,0.878,2442,124,54,type
+step,0.788,0.85,0.851,2120,20,18,
+reading ahead,,,0.284,2079,1,0,
+step,0.067,0.414,0.715,17,127,60,type
+second look or short question,0.03,0.703,0.707,21,211,208,
+step,0.727,0.787,0.789,2251,15,13,
+reading ahead,,,0.643,2214,1,0,
+second look or short question,0.033,0.164,0.167,18,22,19,
+step,0.752,0.998,1.07,2265,88,64,
+reading ahead,0.059,0.059,0.062,31,1,1,
+reading ahead,,,0.785,2079,1,0,
+step,0.102,0.155,0.474,92,76,7,scroll
+step,0.45,,0.451,2104,28,0,play_video
+step,0.671,0.693,0.695,2125,12,10,
+reading ahead,0.697,0.697,0.698,2079,1,1,
+step,0.103,0.222,0.32,88,42,15,key
+step,0.798,0.896,1.016,2092,54,25,
+reading ahead,0.052,0.052,0.055,31,1,1,
+step,0.075,0.312,0.316,23,41,38,
+reading ahead,0.068,0.068,0.072,31,1,1,
+step,0.817,0.817,0.819,2131,3,1,
+reading ahead,0.059,0.059,0.062,31,1,1,
+step,0.092,0.504,0.733,41,115,72,
+reading ahead,0.066,0.066,0.07,31,1,1,
+step,0.708,0.836,0.837,2149,33,30,
+reading ahead,0.057,0.057,0.06,31,1,1,
+step,0.409,0.888,0.893,2146,82,79,
+reading ahead,0.056,0.056,0.059,31,1,1,
+step,0.068,0.196,0.279,27,39,25,
+reading ahead,,,0.803,2079,1,0,
+step,0.067,0.119,0.351,77,64,11,click
+second look or short question,0.032,,0.208,25,43,0,
+step,1.01,,1.01,2170,55,0,click
+step,0.694,0.739,0.741,2112,13,11,
+reading ahead,,,0.308,2260,1,0,
+step,0.099,0.244,0.323,66,41,29,
+reading ahead,0.128,0.128,0.131,31,1,1,
+step,0.096,0.195,0.302,73,37,11,open_app
+step,0.881,,0.882,2095,57,0,click
+second look or short question,0.127,,0.292,572,46,0,
+step,0.676,0.782,0.784,2183,34,32,
+reading ahead,0.304,0.304,0.305,2271,1,1,
+step,0.108,0.178,0.356,72,67,7,click
+second look or short question,0.145,,0.344,576,50,0,
+step,0.691,0.782,0.784,2127,27,25,
+reading ahead,0.333,0.333,0.334,2425,1,1,
+step,0.113,0.322,0.383,69,60,34,open_app
+step,0.836,1.07,1.298,2103,130,65,click
+second look or short question,0.129,,0.54,581,160,0,
+step,0.428,0.571,0.692,2135,119,42,click
+second look or short question,0.017,,0.421,5,160,0,
+step,0.656,0.739,0.904,2124,74,27,type
+step,0.693,0.752,0.754,2131,27,25,
+reading ahead,,,0.361,2760,1,0,
+step,0.463,0.548,0.771,2823,97,23,click
+second look or short question,0.127,,0.298,578,52,0,
+step,0.882,,0.883,2124,53,0,click
+step,0.869,,0.869,2140,64,0,type
+step,0.981,,0.982,2153,53,0,click
+step,0.701,0.759,0.76,2138,17,15,
+reading ahead,,,0.404,3127,1,0,
+step,0.209,,0.212,84,26,0,open_app
+step,0.741,0.863,0.97,2095,55,33,
+reading ahead,,,0.419,3204,1,0,
+step,0.531,0.677,0.811,3247,85,29,click
+second look or short question,0.125,,0.327,572,46,0,
+second look or short question,0.023,0.126,0.128,17,38,35,
+step,0.662,0.801,0.971,2208,80,27,click
+second look or short question,0.128,,0.404,570,79,0,
+step,0.657,0.755,0.941,2108,80,28,type
+step,0.866,,0.867,2123,56,0,type
+step,0.893,,0.894,2118,61,0,type
+step,0.968,,0.97,2117,53,0,click
+step,0.704,0.762,0.764,2113,20,18,
+reading ahead,,,0.693,2079,1,0,
+step,0.11,0.197,0.487,75,76,12,click
+second look or short question,0.144,,0.34,580,54,0,
+step,0.436,0.512,0.513,2186,24,22,
+reading ahead,,,0.299,2213,1,0,
+step,0.812,0.85,0.918,2255,75,11,click
+second look or short question,0.023,,0.218,36,54,0,
+step,0.681,0.706,0.708,2189,14,12,
+reading ahead,,,0.319,2335,1,0,
+step,0.964,,0.965,2378,57,0,click
+second look or short question,0.127,,0.325,573,47,0,
+step,0.667,0.692,0.694,2160,14,12,
+reading ahead,,,0.325,2445,1,0,
+step,0.86,0.951,1.171,2490,71,15,click
+second look or short question,0.127,,0.301,572,46,0,
+step,0.887,,0.888,2204,65,0,click
+step,0.794,0.895,0.897,2156,36,34,
+reading ahead,,,0.359,2710,1,0,
+step,0.131,0.198,0.202,66,26,24,
+reading ahead,,,0.428,2079,1,0,
+step,0.108,0.224,0.436,78,74,19,type
+step,0.719,0.765,0.767,2138,19,17,
+reading ahead,,,0.3,2198,1,0,
+step,0.895,,0.896,2258,67,0,type
+step,0.819,0.864,0.865,2199,15,13,
+reading ahead,,,0.663,2322,1,0,
+step,0.25,,0.252,78,67,0,type
+step,0.417,0.44,0.442,2131,15,13,
+reading ahead,,,0.328,2446,1,0,
+step,0.352,,0.354,71,59,0,click
+second look or short question,0.143,,0.295,575,49,0,
+step,0.671,0.705,0.706,2158,15,13,
+reading ahead,,,0.354,2079,1,0,
+step,0.06,0.184,0.471,12,75,13,click
+second look or short question,0.144,,0.339,578,52,0,
+step,0.308,0.365,0.367,2181,18,16,
+reading ahead,,,0.308,2201,1,0,
+step,0.097,0.309,0.509,66,83,25,click
+second look or short question,0.147,,0.335,574,48,0,
+step,0.837,,0.837,2224,55,0,click
+step,0.698,0.72,0.722,2123,13,11,
+reading ahead,,,0.321,2420,1,0,
+step,0.094,0.127,0.215,64,16,6,
+reading ahead,,,0.53,31,1,0,
+step,0.069,0.307,0.576,77,104,43,click
+second look or short question,0.143,,0.351,577,51,0,
+step,0.415,0.533,0.631,2250,73,46,caret
+step,0.642,0.773,0.862,2127,62,32,type
+step,0.048,0.526,0.57,107,165,138,type
+step,0.654,0.848,0.918,2124,80,52,caret
+step,0.798,,0.799,2150,37,0,type
+step,0.335,0.488,0.586,2169,62,36,key
+step,0.684,0.73,0.732,2146,16,14,
+reading ahead,,,0.074,31,1,0,
+step,0.104,0.521,0.619,78,101,75,open_app
+second look or short question,0.03,0.162,0.165,21,43,40,
+step,0.651,0.78,1.001,2197,76,23,click
+second look or short question,0.127,,0.292,569,43,0,
+step,0.667,0.75,0.751,2093,32,30,
+reading ahead,,,0.055,31,1,0,
+step,0.761,0.901,0.988,2124,73,47,open_app
+step,0.795,0.866,1.106,2102,84,21,type
+step,0.778,,0.779,2226,65,0,type
+step,0.645,1.145,1.301,2128,207,138,caret
+step,0.76,,0.761,2151,50,0,type
+step,0.36,0.458,0.543,2181,52,26,key
+step,0.685,0.731,0.733,2146,14,12,
+reading ahead,0.641,0.641,0.643,2079,1,1,
+step,0.108,0.261,0.525,96,73,19,click
+second look or short question,0.142,,0.323,570,44,0,
+step,0.751,0.866,0.867,2213,40,38,
+reading ahead,0.717,0.717,0.719,2079,1,1,
+step,0.075,0.214,0.489,76,83,25,click
+second look or short question,0.144,,0.344,575,49,0,
+step,0.406,0.631,0.836,2200,99,42,click
+step,0.691,0.772,0.774,2120,19,17,
+reading ahead,0.324,0.324,0.326,2079,1,1,
+step,0.077,0.786,1.056,31,224,173,
+reading ahead,0.105,0.105,0.108,31,1,1,
+step,0.109,2.319,2.535,82,622,564,click
+second look or short question,0.127,,0.314,574,48,0,
+step,0.72,0.767,0.873,2748,44,15,key
+step,0.651,0.969,0.971,2090,72,70,
+reading ahead,0.321,0.321,0.323,2079,1,1,
+step,0.091,0.594,1.097,39,220,116,drag
+second look or short question,0.126,,0.329,571,45,0,
+second look or short question,0.134,,0.324,576,50,0,
+step,0.729,0.792,0.849,2337,43,21,
+reading ahead,0.745,0.745,0.746,2079,1,1,
+step,0.104,0.465,1.839,87,653,90,click+click+click+click+click+click+click+click+click+click+click
+second look or short question,0.137,,0.315,569,44,0,
+second look or short question,0.141,,0.32,569,43,0,
+second look or short question,0.149,,0.296,569,43,0,
+second look or short question,0.145,,0.316,569,43,0,
+second look or short question,0.143,,0.316,569,44,0,
+second look or short question,0.149,,0.326,569,44,0,
+second look or short question,0.032,,0.217,25,43,0,
+second look or short question,0.04,,0.244,25,44,0,
+second look or short question,0.03,,0.201,25,44,0,
+second look or short question,0.18,,0.355,569,42,0,
+step,0.785,1.695,2.397,2905,942,328,click+click+click+click+click+click+click+click+click+click+click+click
+second look or short question,0.033,,0.225,25,43,0,
+step,0.904,1.284,1.367,3254,186,133,click
+step,0.68,0.804,1.142,2105,403,44,click+click+click+click+click+click+click
+second look or short question,0.124,,0.303,569,43,0,
+second look or short question,0.045,,0.296,25,43,0,
+second look or short question,0.054,,0.316,25,43,0,
+step,0.802,0.826,0.828,2185,12,10,
+reading ahead,,,0.66,2079,1,0,
+step,0.092,0.262,0.514,60,84,24,click
+second look or short question,0.038,0.116,0.118,37,24,21,
+second look or short question,0.023,,0.256,32,50,0,
+step,0.671,0.881,1.102,2228,105,47,click
+second look or short question,0.124,,0.313,575,49,0,
+step,0.634,0.816,1.311,2120,148,46,type
+step,0.049,0.169,0.288,104,130,27,type
+step,0.869,,0.87,2166,56,0,click
+step,0.342,0.5,0.502,2104,42,40,
+reading ahead,,,0.059,31,1,0,
+step,0.104,0.578,0.852,80,153,99,click
+second look or short question,0.137,,0.333,570,44,0,
+step,0.627,,0.628,2311,63,0,type
+step,0.759,0.814,0.816,2175,24,22,
+reading ahead,0.695,0.695,0.697,2079,1,1,
+step,0.097,0.291,0.89,74,157,27,
+reading ahead,0.074,0.074,0.078,31,1,1,
+step,0.101,0.382,0.638,71,99,47,click
+second look or short question,0.139,,0.32,570,38,0,
+step,1.043,,1.044,2195,54,0,click
+reading ahead,,,0.32,2079,1,0,
+reading ahead,0.102,0.102,0.105,31,1,1,
+step,0.103,0.233,0.49,77,72,16,click
+second look or short question,0.033,0.293,0.31,22,34,31,
+second look or short question,0.181,,0.383,572,46,0,
+step,0.945,,0.946,2187,64,0,type
+step,0.678,0.725,0.727,2184,15,13,
+reading ahead,0.071,0.071,0.075,31,1,1,
+step,0.101,0.329,0.588,72,98,43,click
+second look or short question,0.03,,0.201,27,45,0,
+step,0.772,0.941,1.09,2110,84,52,
+reading ahead,,,0.639,2079,1,0,
+step,0.071,0.138,0.442,82,81,13,type
+step,0.831,0.961,1.219,2225,98,33,click
+step,0.654,0.937,0.938,2119,59,57,
+reading ahead,0.057,0.057,0.06,31,1,1,
+step,0.104,0.208,0.316,88,40,14,open_app
+second look or short question,0.057,1.1,1.114,33,136,133,
+step,0.79,1.017,1.274,2166,129,62,scroll
+step,0.3,0.393,0.543,2129,61,25,open_app
+step,0.85,,0.85,2095,53,0,click
+second look or short question,0.128,,0.307,569,43,0,
+step,0.977,,0.978,2103,68,0,type
+step,0.05,0.28,0.374,102,128,60,type
+step,0.71,0.782,0.784,2112,19,17,
+reading ahead,,,0.481,2079,1,0,
+step,0.101,0.289,0.485,79,88,31,type
+step,0.754,0.822,0.823,2122,27,25,
+reading ahead,0.057,0.057,0.059,31,1,1,
+step,0.061,0.181,0.418,13,71,13,type
+step,0.693,0.771,0.773,2136,27,25,
+reading ahead,,,0.302,2208,1,0,
+step,0.766,0.802,0.92,2270,66,11,type
+step,0.694,0.731,0.733,2152,22,20,
+reading ahead,0.054,0.054,0.057,31,1,1,
+step,0.102,0.305,0.587,75,71,18,click
+second look or short question,0.082,,0.248,569,43,0,
+second look or short question,0.033,0.141,0.146,20,37,34,
+step,0.752,0.956,1.234,2181,118,51,type
+step,0.047,0.113,0.183,102,80,13,type
+step,0.66,0.747,0.748,2128,20,18,
+reading ahead,,,0.307,2079,1,0,
+step,0.077,0.233,0.477,38,81,21,click
+second look or short question,0.03,,0.216,32,50,0,
+step,0.317,0.427,0.428,2139,34,32,
+reading ahead,,,0.298,2238,1,0,
+step,0.099,0.473,0.589,73,87,60,open_app
+step,0.934,,0.935,2119,56,0,click
+second look or short question,0.131,,0.289,573,47,0,
+step,0.902,,0.903,2164,59,0,type
+step,0.177,,0.178,97,56,0,type
+step,0.657,0.731,0.807,2150,38,12,key
+step,0.495,,0.496,2134,58,0,click
+second look or short question,0.125,,0.248,574,36,0,
+step,0.672,0.799,0.8,2134,40,38,
+reading ahead,0.33,0.33,0.333,2079,1,1,
+step,0.113,0.299,0.551,100,107,36,click
+second look or short question,0.14,,0.325,575,49,0,
+step,0.638,0.665,0.862,2128,63,10,click
+step,0.645,0.704,0.966,2148,81,16,type
+step,0.997,,0.998,2211,53,0,click
+step,0.675,0.765,0.767,2132,20,18,
+reading ahead,0.054,0.054,0.057,31,1,1,
+step,0.101,0.171,0.59,75,96,10,drag
+second look or short question,0.128,,0.306,570,44,0,
+step,0.237,,0.238,150,96,0,drag
+second look or short question,0.021,,0.173,26,44,0,
+second look or short question,0.094,,0.245,569,43,0,
+step,0.717,0.776,0.777,2229,15,13,
+reading ahead,0.056,0.056,0.06,31,1,1,
+step,0.1,0.269,0.55,76,72,19,click
+second look or short question,0.088,,0.265,569,40,0,
+step,0.667,0.748,0.98,2176,85,25,click
+second look or short question,0.13,,0.291,576,50,0,
+step,0.779,,0.78,2226,72,0,click
+second look or short question,0.124,,0.288,576,50,0,
+step,0.636,0.73,0.813,2135,45,19,key
+step,0.301,0.436,0.55,2089,97,25,click
+second look or short question,0.023,,0.183,32,50,0,
+step,0.801,,0.802,2119,54,0,click
+step,0.664,0.731,0.885,2145,67,15,type
+step,0.319,0.367,0.541,2140,86,8,type
+step,0.809,0.867,0.869,2114,15,13,
+reading ahead,,,0.08,31,1,0,
+step,0.106,0.33,0.489,73,58,34,
+reading ahead,0.474,0.474,0.478,31,1,1,
+step,0.066,0.118,0.354,19,65,7,click
+second look or short question,0.129,,0.291,574,48,0,
+step,0.658,0.79,0.836,2189,46,30,
+reading ahead,,,0.636,2198,1,0,
+step,0.686,0.708,0.71,2248,8,6,
+reading ahead,,,0.648,2223,1,0,
+step,0.688,0.738,0.94,2270,75,14,click
+second look or short question,0.125,,0.265,577,48,0,
+step,0.67,0.718,0.719,2231,13,11,
+reading ahead,,,0.317,2079,1,0,
+step,0.064,0.206,0.504,11,82,18,type
+step,0.746,0.801,0.803,2147,17,15,
+reading ahead,,,0.292,2208,1,0,
+step,0.899,1.142,1.33,2268,125,66,click
+second look or short question,0.132,,0.335,575,63,0,
+step,0.672,0.772,0.887,2264,85,23,click
+second look or short question,0.089,,0.262,578,52,0,
+step,0.684,0.754,0.755,2204,21,19,
+reading ahead,,,0.327,2429,1,0,
+step,0.101,0.16,0.379,70,58,5,click
+second look or short question,0.137,,0.337,570,44,0,
+step,0.663,0.675,0.676,2156,7,5,
+reading ahead,0.655,0.655,0.657,2079,1,1,
+step,0.064,0.275,0.578,29,140,35,type+type
+second look or short question,0.238,,0.505,570,105,0,
+step,0.454,0.915,1.114,2314,191,135,click
+step,0.788,,0.789,2105,80,0,type+click
+step,0.781,,0.782,2112,28,0,type
+step,0.651,0.809,0.956,2159,91,35,click
+step,0.856,,0.857,2114,57,0,click
+step,0.676,0.733,0.734,2122,26,24,
+reading ahead,,,0.76,2079,1,0,
+step,0.069,0.851,1.075,79,282,223,click
+second look or short question,0.146,,0.359,575,49,0,
+step,0.96,1.073,1.111,4507,39,26,
+reading ahead,,,0.314,2194,1,0,
+step,0.316,,0.317,63,62,0,click
+second look or short question,0.142,,0.36,578,52,0,
+step,0.423,0.458,0.46,2190,16,14,
+reading ahead,0.072,0.072,0.076,31,1,1,
+step,0.105,0.481,0.799,71,137,67,click
+second look or short question,0.144,,0.334,574,48,0,
+step,0.416,0.81,1.033,2111,164,93,click
+second look or short question,0.084,,0.28,575,49,0,
+step,0.429,0.693,0.772,2101,124,65,click
+second look or short question,0.021,,0.194,31,49,0,
+step,0.649,0.695,0.867,2110,69,10,click
+step,0.927,0.963,1.168,2567,68,7,click
+step,0.699,0.736,0.738,2103,10,8,
+reading ahead,0.103,0.103,0.106,31,1,1,
+step,0.105,0.302,0.555,75,87,34,click
+second look or short question,0.027,,0.195,25,43,0,
+step,0.655,1.945,2.21,2197,397,335,type
+step,0.094,0.48,0.535,492,166,105,type
+step,0.659,0.902,1.045,2137,110,74,
+reading ahead,,,0.493,2079,1,0,
+step,0.108,0.206,0.321,84,40,12,play_video
+step,0.383,,0.386,134,54,0,click
+step,0.808,1.395,1.419,2158,148,141,
+reading ahead,0.636,0.636,0.639,2079,1,1,
+step,0.081,0.175,0.288,73,42,14,play_video
+step,0.066,0.381,0.465,71,95,68,open_app
+step,0.655,0.903,0.945,2089,84,56,play_video
+step,0.334,0.382,0.383,2131,12,10,
+reading ahead,,,0.324,2079,1,0,
+step,0.067,0.136,0.419,19,68,7,click
+second look or short question,0.148,,0.33,577,51,0,
+step,0.645,0.706,0.708,2134,18,16,
+reading ahead,,,0.322,2079,1,0,
+step,0.102,0.624,0.815,78,142,88,type
+step,0.8,0.855,0.857,2141,21,19,
+reading ahead,0.298,0.298,0.3,2199,1,1,
+step,0.393,,0.394,81,59,0,click
+second look or short question,0.033,,0.21,31,49,0,
+step,0.831,0.876,0.877,2168,14,12,
+reading ahead,0.074,0.074,0.078,31,1,1,
+step,0.066,0.546,0.782,18,149,93,click
+second look or short question,0.142,,0.335,572,46,0,
+step,0.642,0.729,0.987,2100,86,17,type
+step,0.699,0.812,0.814,2237,32,30,
+reading ahead,0.084,0.084,0.087,31,1,1,
+step,0.108,0.594,0.844,99,163,106,click
+second look or short question,0.141,,0.314,574,48,0,
+step,0.646,0.842,1.085,2119,112,59,type
+step,0.048,0.254,0.34,120,106,53,type
+step,0.656,0.748,0.977,2128,96,33,click
+step,0.853,,0.854,2125,56,0,click
+step,0.821,,0.822,2117,63,0,click
+step,0.841,,0.842,2112,57,0,click
+step,0.931,,0.932,2202,53,0,click
+step,0.724,0.793,0.794,2123,22,20,
+reading ahead,0.714,0.714,0.716,2079,1,1,
+step,0.065,0.179,0.462,22,62,9,click
+second look or short question,0.145,,0.324,570,44,0,
+step,0.702,0.906,1.067,2185,84,44,type
+step,0.642,0.758,0.801,2138,76,23,click
+second look or short question,0.128,,0.311,570,44,0,
+step,0.764,,0.765,2107,39,0,type
+step,0.729,,0.73,2110,53,0,click
+second look or short question,0.124,,0.295,570,44,0,
+step,0.766,,0.767,2120,26,0,key
+step,0.38,0.406,0.408,2097,14,12,
+reading ahead,0.075,0.075,0.078,31,1,1,
+step,0.103,0.235,0.669,77,118,18,drag
+second look or short question,0.042,,0.297,30,48,0,
+second look or short question,0.029,,0.196,25,43,0,
+step,0.859,0.919,0.921,2118,23,21,
+reading ahead,,,0.521,31,1,0,
+step,0.091,0.583,0.856,76,179,113,click
+second look or short question,0.143,,0.397,570,79,0,
+step,0.84,1.149,1.281,2169,124,77,type
+step,0.731,0.818,0.82,2124,21,19,
+reading ahead,,,0.709,2079,1,0,
+step,0.103,0.264,0.552,79,87,15,click
+second look or short question,0.142,,0.39,588,66,0,
+step,0.817,0.876,0.877,2213,22,20,
+reading ahead,0.807,0.807,0.808,2079,1,1,
+step,0.106,0.204,0.512,86,75,6,scroll
+step,0.811,0.857,0.858,2095,13,11,
+reading ahead,,,0.301,2191,1,0,
+step,0.26,,0.262,68,28,0,key
+step,0.415,0.478,0.607,2130,81,12,scroll
+step,0.308,0.355,0.357,2097,15,13,
+reading ahead,0.693,0.693,0.694,2079,1,1,
+step,0.1,0.197,0.48,80,85,12,click
+second look or short question,0.13,,0.342,577,51,0,
+step,0.901,,0.902,2229,79,0,type
+step,0.829,0.864,0.866,2235,13,11,
+reading ahead,,,0.324,2079,1,0,
+step,0.064,0.193,0.449,13,67,13,type
+step,0.875,0.921,0.922,2129,17,15,
+reading ahead,,,0.655,2194,1,0,
+step,0.403,0.427,0.586,2255,67,5,type
+step,0.773,0.796,0.798,2184,10,8,
+reading ahead,,,0.397,2079,1,0,
+step,0.106,0.206,0.466,78,67,13,click
+second look or short question,0.149,,0.333,570,44,0,
+step,1.048,,1.049,4289,54,0,click
+step,0.695,0.707,0.708,2130,6,4,
+reading ahead,,,0.313,2265,1,0,
+step,0.102,0.228,0.399,73,67,14,click
+second look or short question,0.141,,0.332,569,43,0,
+step,0.304,0.317,0.319,2182,9,7,

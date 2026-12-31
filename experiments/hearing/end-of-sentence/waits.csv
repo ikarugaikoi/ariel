@@ -1,0 +1,128 @@
+kind,words,extra_wait_ms
+plain step,双击收件箱,0
+plain step,点一下下载记录,0
+plain step,打开日历,0
+plain step,把页面放大一点,0
+plain step,切换到 Safari,0
+plain step,请点击左侧个人资料,0
+plain step,往下滚动一点,0
+plain step,向上滑动,0
+plain step,Click the overview tab,0
+plain step,点一下搜索框,0
+plain step,展开更多选项,0
+plain step,按一下播放,0
+plain step,点开蓝牙设置,0
+plain step,打开系统设置,0
+plain step,返回上一页,0
+plain step,点一下 Improve this page,0
+"step with consequences, or text to write",按一下发送,780
+"step with consequences, or text to write",点确认按钮,780
+"step with consequences, or text to write",把这条留言删掉,780
+"step with consequences, or text to write",删除上一个段落,780
+"step with consequences, or text to write",同意,780
+"step with consequences, or text to write",提交申请,780
+"step with consequences, or text to write",请输入明早见,360
+"step with consequences, or text to write",键入 Berlin,360
+"step with consequences, or text to write",回车,780
+"step with consequences, or text to write",可以,0
+"step with consequences, or text to write",搜索明天的天气,360
+"step with consequences, or text to write",在消息框里输入好的，先别发,360
+question or free wish,你能看懂这张图吗,30
+question or free wish,我想知道检查结果,90
+question or free wish,把表格内容按日期排好,90
+question or free wish,请概括下这段文字,90
+question or free wish,这里显示了什么,30
+question or free wish,帮我读一下右边这条消息,90
+unfinished,把这个,1140
+unfinished,呃…,1140
+unfinished,帮我在搜索框里输入,1140
+unfinished,然后,1140
+unfinished,在刚才那个对话框里面,1140
+unfinished,我想让你帮我,1140
+unfinished,把左边那一行,1140
+unfinished,你先,1140
+unfinished,请在地址栏里,1140
+unfinished,点一下那个,1140
+unfinished,你给我打开,1140
+unfinished,帮我把选中的内容复制到,1140
+unfinished,先选中然后,1140
+unfinished,第一个不是,1140
+unfinished,我说的是,1140
+unfinished,点击右边的,1140
+unfinished,切换到,1140
+unfinished,嗯就是,1140
+unfinished,不是这个，我是说,1140
+unfinished,我我我,1140
+unfinished,帮我帮我,1140
+unfinished,那个那个,1140
+unfinished,请点击一下,1140
+unfinished,打开一下那个,1140
+unfinished,帮我帮我就是,1140
+unfinished,现在把这段文字,1140
+unfinished,你你你,1140
+unfinished,写一句,1140
+unfinished,你把那个文件先,1140
+unfinished,在备忘录里写上,1140
+unfinished,搜一下,1140
+unfinished,输一下,1140
+unfinished,点击……然后呢,1140
+unfinished,我要把,1140
+unfinished,把这段呃,1140
+unfinished,这个位置的那个,1140
+unfinished,输入冒号,1140
+unfinished,再帮我看看这个,1140
+unfinished,click on the,1140
+unfinished,could you please,1140
+unfinished,switch to,1140
+unfinished,and then,1140
+unfinished,type in the,1140
+unfinished,uh,1140
+unfinished,我想问一下,1140
+unfinished,点击第三个，呃,1140
+unfinished,但是我希望你,1140
+unfinished,就是那个,1140
+unfinished,请先不要,1140
+unfinished,我我想,1140
+"looks finished, may go on",点击工具栏,0
+"looks finished, may go on",打开文件,0
+"looks finished, may go on",向下滑,0
+"looks finished, may go on",点击发送,780
+"looks finished, may go on",把这句删掉,780
+"looks finished, may go on",输入你好,360
+"looks finished, may go on",切换到浏览器,0
+"looks finished, may go on",点一下收藏,0
+"looks finished, may go on",你能看到吗,30
+"looks finished, may go on",我想要三份,670
+whole sentence,把这个文件拖到下载文件夹里,90
+whole sentence,在淘宝上找一下机械键盘,90
+whole sentence,打开系统设置里的蓝牙,0
+whole sentence,把窗口移到右边的屏幕,90
+whole sentence,(left out),30
+whole sentence,用 VS Code 打开这个项目,90
+whole sentence,在 Notion 里新建一个页面,90
+whole sentence,(left out),360
+whole sentence,切到 Spotify，放一首安静的歌,670
+whole sentence,(left out),360
+whole sentence,回复他说我周四下午有空,360
+whole sentence,把第二段删掉，重新写一遍,780
+whole sentence,卡夫卡的变形记是哪一年出版的,270
+whole sentence,帮我看看这个 codebase 的结构,90
+whole sentence,把文件传到 cloud 上,90
+whole sentence,这个绘画的标题叫什么,30
+whole sentence,他是用什么 codecs 压缩的,270
+whole sentence,女王 Queen 的歌,270
+whole sentence,我想学绘画,670
+whole sentence,查一下 cloud code 是什么意思,30
+whole sentence,请把文档再往下翻一页,90
+whole sentence,这段报错是什么意思,30
+whole sentence,帮我看看上面的消息,90
+whole sentence,点一下那个新建标签页,0
+whole sentence,点开工具栏里面那个齿轮,0
+whole sentence,把这句话翻译成英文,90
+whole sentence,现在有几个标签页,270
+whole sentence,这个按钮是做什么用的,270
+whole sentence,你能把这个界面放大一点吗,30
+whole sentence,切换到刚才的窗口,0
+whole sentence,给我读一下第一行,90
+whole sentence,展开最右边的通知,0
+whole sentence,可以,0

@@ -1,0 +1,6 @@
+# Copy this to my_commands.txt (or use 我的命令… in Ariel's menu). What it does = command, one in a line; counts at once.
+# Say plainly what it does; there is no need to list all the ways to ask for it. （先问）: only after your yes.
+# （直接）: when you say it in just these words, it is run at once, without asking the model.
+看这台 Mac 的硬盘还剩多少 = df -h /System/Volumes/Data | tail -1
+让屏幕睡觉（直接） = pmset displaysleepnow
+清空废纸篓（先问） = osascript -e 'tell application "Finder" to empty trash'

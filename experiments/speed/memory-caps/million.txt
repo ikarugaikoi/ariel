@@ -1,0 +1,8 @@
+What million.py printed on 30 December with --max-memory 32 GiB:
+
+1M: first word after 152.0 s, 978,212 tokens, none cached; the answer names both numbers (48213 and 90517)
+splash Footprint: 32 GB
+System-wide memory free percentage: 48 %
+short one after it: first word after 0.025 s, 26 tokens
+
+The footprint before the limit, after days of use: 57 GB. Just after loading: 20 GB (from our notes).

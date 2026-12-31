@@ -1,3 +1,4 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AppKit
 import Carbon.HIToolbox
 import Foundation
@@ -6,32 +7,38 @@ import Testing
 
 @Suite("macOS floating bar controls")
 struct FloatingBarControlsTests {
-    @Test func restoreBarOnSecondaryDisplay() {
-        let primary = CGRect(x: 0, y: 0, width: 1440, height: 900)
-        let secondary = CGRect(x: -1280, y: 0, width: 1280, height: 800)
-        let size = CGSize(width: 596, height: 86)
-        let saved = CGPoint(x: -950, y: 170)
-        #expect(FloatingBarPlacement.origin(for: saved, size: size, primary: primary, displays: [primary, secondary]) == saved)
-        #expect(FloatingBarPlacement.origin(for: saved, size: size, primary: primary, displays: [primary]) == CGPoint(x: 422, y: 18))
+    // A main display with a portrait one to its right and another below it, as on the user's desk.
+    private static let desk = [
+        CGRect(x: 0, y: 0, width: 1920, height: 1080), CGRect(x: 1920, y: -562, width: 1080, height: 1920), CGRect(x: 565, y: -720, width: 960, height: 720),
+    ]
+
+    @Test func ballStaysWhereItWasDroppedOnEveryDisplay() {
+        for spot in [CGPoint(x: 300, y: 500), CGPoint(x: 2500, y: -300), CGPoint(x: 2100, y: 1300), CGPoint(x: 1000, y: -400)] {
+            let place = BallPlacement(wanted: spot, displays: Self.desk, main: Self.desk[0])
+            #expect(place.center == spot)
+            #expect(CGPoint(x: place.smallFrame.midX, y: place.smallFrame.midY) == spot && place.windowFrame.contains(place.smallFrame))
+        }
     }
 
-    @Test func clampPartiallyVisibleBar() {
-        let display = CGRect(x: 0, y: 0, width: 1440, height: 900)
-        let origin = FloatingBarPlacement.origin(
-            for: CGPoint(x: 1200, y: 880), size: CGSize(width: 596, height: 86),
-            primary: display, displays: [display]
-        )
-        #expect(origin == CGPoint(x: 844, y: 814))
+    @Test func ballIsPulledBackFromEdgesAndMissingDisplays() {
+        let half = BallPlacement.ball / 2 + 4
+        let edge = BallPlacement(wanted: CGPoint(x: -10, y: 1075), displays: Self.desk, main: Self.desk[0])
+        #expect(edge.center == CGPoint(x: half, y: 1080 - half))
+        let gone = BallPlacement(wanted: CGPoint(x: 2500, y: -300), displays: [Self.desk[0]], main: Self.desk[0])
+        #expect(gone.center == CGPoint(x: 1920 - 48, y: 64))
+        #expect(BallPlacement(wanted: nil, displays: Self.desk, main: Self.desk[0]).center == gone.center)
     }
 
-    @Test func expandingDrawerStaysOnBarsDisplay() {
-        let lower = CGRect(x: 0, y: 0, width: 1440, height: 900)
-        let upper = CGRect(x: 0, y: 900, width: 1440, height: 900)
-        let origin = FloatingBarPlacement.origin(
-            for: CGPoint(x: 600, y: 800), size: CGSize(width: 596, height: 350),
-            primary: lower, displays: [lower, upper], anchorSize: CGSize(width: 596, height: 86)
-        )
-        #expect(origin == CGPoint(x: 600, y: 550))
+    @Test func textOpensTowardsTheMiddleOfItsDisplay() {
+        for screen in Self.desk {
+            for (fx, fy) in [(0.03, 0.03), (0.97, 0.03), (0.03, 0.97), (0.97, 0.97)] {
+                let spot = CGPoint(x: screen.minX + screen.width * fx, y: screen.minY + screen.height * fy)
+                let place = BallPlacement(wanted: spot, displays: Self.desk, main: Self.desk[0])
+                #expect(place.opensLeft == (fx > 0.5) && place.opensDown == (fy > 0.5))
+                // all of the canvas except the shadow margin stays on the ball's own display
+                #expect(screen.insetBy(dx: -BallPlacement.margin, dy: -BallPlacement.margin).contains(place.windowFrame))
+            }
+        }
     }
 
     @Test func recordAndPersistModifiedShortcut() throws {

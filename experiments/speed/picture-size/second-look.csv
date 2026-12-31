@@ -1,0 +1,337 @@
+way,page,target,hit,seconds
+first guess on 1280,1,0-1,1,2.924
+first guess on 1280,1,0-2,1,1.279
+first guess on 1280,1,0-3,1,1.29
+first guess on 1280,1,0-4,1,0.316
+first guess on 1280,1,0-5,1,0.312
+first guess on 1280,1,0-6,1,0.312
+first guess on 1280,4,0-7,1,0.34
+first guess on 1280,4,0-8,1,0.327
+first guess on 1280,4,0-9,1,0.326
+first guess on 1280,4,0-10,0,0.351
+first guess on 1280,4,0-11,1,0.317
+first guess on 1280,5,0-12,1,0.327
+first guess on 1280,5,0-13,0,0.352
+first guess on 1280,5,0-14,1,0.335
+first guess on 1280,5,0-15,1,0.313
+first guess on 1280,5,0-16,1,0.327
+first guess on 1280,5,0-17,1,0.331
+first guess on 1280,2,0-18,0,0.339
+first guess on 1280,2,0-19,0,0.334
+first guess on 1280,2,0-20,0,0.316
+first guess on 1280,2,0-21,0,0.332
+first guess on 1280,2,0-22,0,0.324
+first guess on 1280,2,0-23,0,0.311
+first guess on 1280,3,0-24,1,0.332
+first guess on 1280,3,0-25,1,0.301
+first guess on 1280,3,0-26,1,0.317
+first guess on 1280,3,0-27,0,0.309
+first guess on 1280,3,0-28,1,0.333
+asked again on 1280,1,0-1,1,0.293
+asked again on 1280,1,0-2,1,0.318
+asked again on 1280,1,0-3,1,0.294
+asked again on 1280,1,0-4,1,0.191
+asked again on 1280,1,0-5,1,0.313
+asked again on 1280,1,0-6,1,0.237
+asked again on 1280,4,0-7,0,0.403
+asked again on 1280,4,0-8,1,0.251
+asked again on 1280,4,0-9,1,0.284
+asked again on 1280,4,0-10,1,0.327
+asked again on 1280,4,0-11,1,0.271
+asked again on 1280,5,0-12,1,0.294
+asked again on 1280,5,0-13,0,0.314
+asked again on 1280,5,0-14,1,0.315
+asked again on 1280,5,0-15,1,0.314
+asked again on 1280,5,0-16,1,0.275
+asked again on 1280,5,0-17,1,0.347
+asked again on 1280,2,0-18,1,0.277
+asked again on 1280,2,0-19,0,0.32
+asked again on 1280,2,0-20,0,0.274
+asked again on 1280,2,0-21,0,0
+asked again on 1280,2,0-22,0,0.328
+asked again on 1280,2,0-23,0,0.305
+asked again on 1280,3,0-24,1,0.236
+asked again on 1280,3,0-25,0,0.374
+asked again on 1280,3,0-26,1,0.279
+asked again on 1280,3,0-27,1,0.294
+asked again on 1280,3,0-28,0,0.397
+asked again on 1280 inside the conversation,1,0-1,0,0.201
+asked again on 1280 inside the conversation,1,0-2,1,0.157
+asked again on 1280 inside the conversation,1,0-3,1,0.171
+asked again on 1280 inside the conversation,1,0-4,1,0.187
+asked again on 1280 inside the conversation,1,0-5,1,0.143
+asked again on 1280 inside the conversation,1,0-6,1,0.164
+asked again on 1280 inside the conversation,4,0-7,0,0.271
+asked again on 1280 inside the conversation,4,0-8,1,0.164
+asked again on 1280 inside the conversation,4,0-9,1,0.164
+asked again on 1280 inside the conversation,4,0-10,1,0.283
+asked again on 1280 inside the conversation,4,0-11,1,0.238
+asked again on 1280 inside the conversation,5,0-12,1,0.178
+asked again on 1280 inside the conversation,5,0-13,0,0.173
+asked again on 1280 inside the conversation,5,0-14,1,0.206
+asked again on 1280 inside the conversation,5,0-15,1,0.171
+asked again on 1280 inside the conversation,5,0-16,1,0.192
+asked again on 1280 inside the conversation,5,0-17,1,0.245
+asked again on 1280 inside the conversation,2,0-18,0,0.158
+asked again on 1280 inside the conversation,2,0-19,0,0.185
+asked again on 1280 inside the conversation,2,0-20,0,0.188
+asked again on 1280 inside the conversation,2,0-21,0,0
+asked again on 1280 inside the conversation,2,0-22,0,0.156
+asked again on 1280 inside the conversation,2,0-23,0,0.157
+asked again on 1280 inside the conversation,3,0-24,1,0.164
+asked again on 1280 inside the conversation,3,0-25,1,0.167
+asked again on 1280 inside the conversation,3,0-26,1,0.203
+asked again on 1280 inside the conversation,3,0-27,0,0.23
+asked again on 1280 inside the conversation,3,0-28,1,0.178
+asked again on a 960x540 piece,1,0-1,1,0.315
+asked again on a 960x540 piece,1,0-2,1,0.311
+asked again on a 960x540 piece,1,0-3,1,0.304
+asked again on a 960x540 piece,1,0-4,1,0.32
+asked again on a 960x540 piece,1,0-5,1,0.314
+asked again on a 960x540 piece,1,0-6,1,0.301
+asked again on a 960x540 piece,4,0-7,1,0.316
+asked again on a 960x540 piece,4,0-8,1,0.3
+asked again on a 960x540 piece,4,0-9,1,0.318
+asked again on a 960x540 piece,4,0-10,1,0.314
+asked again on a 960x540 piece,4,0-11,1,0.295
+asked again on a 960x540 piece,5,0-12,1,0.308
+asked again on a 960x540 piece,5,0-13,0,0.352
+asked again on a 960x540 piece,5,0-14,1,0.312
+asked again on a 960x540 piece,5,0-15,1,0.291
+asked again on a 960x540 piece,5,0-16,1,0.326
+asked again on a 960x540 piece,5,0-17,1,0.346
+asked again on a 960x540 piece,2,0-18,1,0.301
+asked again on a 960x540 piece,2,0-19,1,0.325
+asked again on a 960x540 piece,2,0-20,1,0.331
+asked again on a 960x540 piece,2,0-21,0,0
+asked again on a 960x540 piece,2,0-22,1,0.26
+asked again on a 960x540 piece,2,0-23,1,0.306
+asked again on a 960x540 piece,3,0-24,1,0.339
+asked again on a 960x540 piece,3,0-25,1,0.317
+asked again on a 960x540 piece,3,0-26,1,0.268
+asked again on a 960x540 piece,3,0-27,1,0.315
+asked again on a 960x540 piece,3,0-28,1,0.257
+asked again on a 1280x720 piece,1,0-1,1,0.319
+asked again on a 1280x720 piece,1,0-2,1,0.401
+asked again on a 1280x720 piece,1,0-3,1,0.294
+asked again on a 1280x720 piece,1,0-4,1,0.398
+asked again on a 1280x720 piece,1,0-5,1,0.298
+asked again on a 1280x720 piece,1,0-6,1,0.377
+asked again on a 1280x720 piece,4,0-7,1,0.361
+asked again on a 1280x720 piece,4,0-8,1,0.359
+asked again on a 1280x720 piece,4,0-9,1,0.396
+asked again on a 1280x720 piece,4,0-10,1,0.427
+asked again on a 1280x720 piece,4,0-11,1,0.368
+asked again on a 1280x720 piece,5,0-12,1,0.4
+asked again on a 1280x720 piece,5,0-13,0,0.428
+asked again on a 1280x720 piece,5,0-14,1,0.412
+asked again on a 1280x720 piece,5,0-15,1,0.375
+asked again on a 1280x720 piece,5,0-16,1,0.383
+asked again on a 1280x720 piece,5,0-17,1,0.393
+asked again on a 1280x720 piece,2,0-18,1,0.38
+asked again on a 1280x720 piece,2,0-19,1,0.445
+asked again on a 1280x720 piece,2,0-20,1,0.388
+asked again on a 1280x720 piece,2,0-21,0,0
+asked again on a 1280x720 piece,2,0-22,1,0.409
+asked again on a 1280x720 piece,2,0-23,1,0.416
+asked again on a 1280x720 piece,3,0-24,1,0.398
+asked again on a 1280x720 piece,3,0-25,1,0.345
+asked again on a 1280x720 piece,3,0-26,1,0.372
+asked again on a 1280x720 piece,3,0-27,0,0.456
+asked again on a 1280x720 piece,3,0-28,0,0.315
+asked again on 1920,1,0-1,1,0.819
+asked again on 1920,1,0-2,1,0.781
+asked again on 1920,1,0-3,1,0.802
+asked again on 1920,1,0-4,1,0.679
+asked again on 1920,1,0-5,1,0.775
+asked again on 1920,1,0-6,1,0.669
+asked again on 1920,4,0-7,1,0.806
+asked again on 1920,4,0-8,1,0.786
+asked again on 1920,4,0-9,1,0.75
+asked again on 1920,4,0-10,1,0.69
+asked again on 1920,4,0-11,1,0.786
+asked again on 1920,5,0-12,1,0.662
+asked again on 1920,5,0-13,0,0.822
+asked again on 1920,5,0-14,1,0.797
+asked again on 1920,5,0-15,1,0.763
+asked again on 1920,5,0-16,1,0.772
+asked again on 1920,5,0-17,1,0.793
+asked again on 1920,2,0-18,1,0.798
+asked again on 1920,2,0-19,1,0.804
+asked again on 1920,2,0-20,0,0.7
+asked again on 1920,2,0-21,0,0
+asked again on 1920,2,0-22,0,0.878
+asked again on 1920,2,0-23,1,0.798
+asked again on 1920,3,0-24,1,0.767
+asked again on 1920,3,0-25,1,0.805
+asked again on 1920,3,0-26,0,0.868
+asked again on 1920,3,0-27,1,0.781
+asked again on 1920,3,0-28,1,0.737
+first guess on 1280,1,1-1,1,0.476
+first guess on 1280,1,1-2,1,0.339
+first guess on 1280,1,1-3,1,0.304
+first guess on 1280,1,1-4,1,0.308
+first guess on 1280,1,1-5,1,0.327
+first guess on 1280,4,1-6,1,0.35
+first guess on 1280,4,1-7,1,0.36
+first guess on 1280,4,1-8,1,0.32
+first guess on 1280,4,1-9,1,0.328
+first guess on 1280,4,1-10,1,0.309
+first guess on 1280,4,1-11,0,0.338
+first guess on 1280,5,1-12,1,0.355
+first guess on 1280,5,1-13,1,0.334
+first guess on 1280,5,1-14,0,0.355
+first guess on 1280,5,1-15,0,0.419
+first guess on 1280,5,1-16,0,0.351
+first guess on 1280,2,1-17,0,0.333
+first guess on 1280,2,1-18,0,0.327
+first guess on 1280,2,1-19,0,0.322
+first guess on 1280,2,1-20,0,0.32
+first guess on 1280,2,1-21,0,0.332
+first guess on 1280,2,1-22,0,0.323
+first guess on 1280,3,1-23,1,0.334
+first guess on 1280,3,1-24,1,0.302
+first guess on 1280,3,1-25,1,0.324
+first guess on 1280,3,1-26,1,0.305
+first guess on 1280,3,1-27,1,0.318
+first guess on 1280,3,1-28,1,0.318
+asked again on 1280,1,1-1,1,0.314
+asked again on 1280,1,1-2,1,0.357
+asked again on 1280,1,1-3,1,0.314
+asked again on 1280,1,1-4,1,0.292
+asked again on 1280,1,1-5,1,0.308
+asked again on 1280,4,1-6,0,0.334
+asked again on 1280,4,1-7,1,0.303
+asked again on 1280,4,1-8,1,0.287
+asked again on 1280,4,1-9,1,0.334
+asked again on 1280,4,1-10,1,0.293
+asked again on 1280,4,1-11,1,0.31
+asked again on 1280,5,1-12,1,0.331
+asked again on 1280,5,1-13,1,0.325
+asked again on 1280,5,1-14,1,0.332
+asked again on 1280,5,1-15,1,0.316
+asked again on 1280,5,1-16,1,0.336
+asked again on 1280,2,1-17,1,0.269
+asked again on 1280,2,1-18,0,0
+asked again on 1280,2,1-19,0,0.232
+asked again on 1280,2,1-20,0,0.279
+asked again on 1280,2,1-21,0,0.261
+asked again on 1280,2,1-22,1,0.31
+asked again on 1280,3,1-23,1,0.312
+asked again on 1280,3,1-24,1,0.272
+asked again on 1280,3,1-25,0,0.298
+asked again on 1280,3,1-26,1,0.273
+asked again on 1280,3,1-27,1,0.275
+asked again on 1280,3,1-28,1,0.271
+asked again on 1280 inside the conversation,1,1-1,1,0.163
+asked again on 1280 inside the conversation,1,1-2,1,0.186
+asked again on 1280 inside the conversation,1,1-3,1,0.211
+asked again on 1280 inside the conversation,1,1-4,1,0.176
+asked again on 1280 inside the conversation,1,1-5,1,0.161
+asked again on 1280 inside the conversation,4,1-6,1,0.192
+asked again on 1280 inside the conversation,4,1-7,1,0.254
+asked again on 1280 inside the conversation,4,1-8,1,0.258
+asked again on 1280 inside the conversation,4,1-9,0,0.293
+asked again on 1280 inside the conversation,4,1-10,1,0.219
+asked again on 1280 inside the conversation,4,1-11,0,0.214
+asked again on 1280 inside the conversation,5,1-12,1,0.176
+asked again on 1280 inside the conversation,5,1-13,0,0.145
+asked again on 1280 inside the conversation,5,1-14,1,0.248
+asked again on 1280 inside the conversation,5,1-15,1,0.175
+asked again on 1280 inside the conversation,5,1-16,1,0.172
+asked again on 1280 inside the conversation,2,1-17,0,0.182
+asked again on 1280 inside the conversation,2,1-18,0,0
+asked again on 1280 inside the conversation,2,1-19,0,0.17
+asked again on 1280 inside the conversation,2,1-20,0,0.158
+asked again on 1280 inside the conversation,2,1-21,0,0.156
+asked again on 1280 inside the conversation,2,1-22,0,0.161
+asked again on 1280 inside the conversation,3,1-23,1,0.21
+asked again on 1280 inside the conversation,3,1-24,1,0.217
+asked again on 1280 inside the conversation,3,1-25,1,0.206
+asked again on 1280 inside the conversation,3,1-26,0,0.206
+asked again on 1280 inside the conversation,3,1-27,1,0.139
+asked again on 1280 inside the conversation,3,1-28,1,0.136
+asked again on a 960x540 piece,1,1-1,1,0.34
+asked again on a 960x540 piece,1,1-2,1,0.377
+asked again on a 960x540 piece,1,1-3,1,0.27
+asked again on a 960x540 piece,1,1-4,1,0.33
+asked again on a 960x540 piece,1,1-5,1,0.305
+asked again on a 960x540 piece,4,1-6,1,0.199
+asked again on a 960x540 piece,4,1-7,1,0.297
+asked again on a 960x540 piece,4,1-8,1,0.263
+asked again on a 960x540 piece,4,1-9,1,0.28
+asked again on a 960x540 piece,4,1-10,1,0.238
+asked again on a 960x540 piece,4,1-11,1,0.323
+asked again on a 960x540 piece,5,1-12,1,0.348
+asked again on a 960x540 piece,5,1-13,1,0.328
+asked again on a 960x540 piece,5,1-14,1,0.338
+asked again on a 960x540 piece,5,1-15,1,0.327
+asked again on a 960x540 piece,5,1-16,1,0.365
+asked again on a 960x540 piece,2,1-17,1,0.317
+asked again on a 960x540 piece,2,1-18,0,0
+asked again on a 960x540 piece,2,1-19,1,0.318
+asked again on a 960x540 piece,2,1-20,0,0.305
+asked again on a 960x540 piece,2,1-21,1,0.315
+asked again on a 960x540 piece,2,1-22,0,0.299
+asked again on a 960x540 piece,3,1-23,1,0.295
+asked again on a 960x540 piece,3,1-24,1,0.252
+asked again on a 960x540 piece,3,1-25,1,0.25
+asked again on a 960x540 piece,3,1-26,1,0.33
+asked again on a 960x540 piece,3,1-27,1,0.307
+asked again on a 960x540 piece,3,1-28,1,0.316
+asked again on a 1280x720 piece,1,1-1,1,0.187
+asked again on a 1280x720 piece,1,1-2,1,0.417
+asked again on a 1280x720 piece,1,1-3,1,0.294
+asked again on a 1280x720 piece,1,1-4,1,0.402
+asked again on a 1280x720 piece,1,1-5,1,0.287
+asked again on a 1280x720 piece,4,1-6,1,0.383
+asked again on a 1280x720 piece,4,1-7,1,0.286
+asked again on a 1280x720 piece,4,1-8,1,0.332
+asked again on a 1280x720 piece,4,1-9,1,0.388
+asked again on a 1280x720 piece,4,1-10,1,0.288
+asked again on a 1280x720 piece,4,1-11,1,0.29
+asked again on a 1280x720 piece,5,1-12,1,0.446
+asked again on a 1280x720 piece,5,1-13,1,0.428
+asked again on a 1280x720 piece,5,1-14,1,0.438
+asked again on a 1280x720 piece,5,1-15,0,0.413
+asked again on a 1280x720 piece,5,1-16,1,0.445
+asked again on a 1280x720 piece,2,1-17,1,0.28
+asked again on a 1280x720 piece,2,1-18,0,0
+asked again on a 1280x720 piece,2,1-19,1,0.413
+asked again on a 1280x720 piece,2,1-20,0,0.294
+asked again on a 1280x720 piece,2,1-21,0,0.41
+asked again on a 1280x720 piece,2,1-22,1,0.29
+asked again on a 1280x720 piece,3,1-23,1,0.221
+asked again on a 1280x720 piece,3,1-24,1,0.334
+asked again on a 1280x720 piece,3,1-25,1,0.288
+asked again on a 1280x720 piece,3,1-26,1,0.345
+asked again on a 1280x720 piece,3,1-27,1,0.247
+asked again on a 1280x720 piece,3,1-28,1,0.39
+asked again on 1920,1,1-1,1,0.75
+asked again on 1920,1,1-2,1,0.81
+asked again on 1920,1,1-3,1,0.781
+asked again on 1920,1,1-4,1,0.809
+asked again on 1920,1,1-5,1,0.684
+asked again on 1920,4,1-6,1,0.799
+asked again on 1920,4,1-7,1,0.833
+asked again on 1920,4,1-8,1,0.797
+asked again on 1920,4,1-9,1,0.694
+asked again on 1920,4,1-10,1,0.821
+asked again on 1920,4,1-11,1,0.694
+asked again on 1920,5,1-12,1,0.845
+asked again on 1920,5,1-13,1,0.806
+asked again on 1920,5,1-14,1,0.847
+asked again on 1920,5,1-15,1,0.793
+asked again on 1920,5,1-16,1,0.795
+asked again on 1920,2,1-17,1,0.771
+asked again on 1920,2,1-18,0,0
+asked again on 1920,2,1-19,1,0.667
+asked again on 1920,2,1-20,0,0.744
+asked again on 1920,2,1-21,0,0.711
+asked again on 1920,2,1-22,1,0.67
+asked again on 1920,3,1-23,1,0.797
+asked again on 1920,3,1-24,1,0.766
+asked again on 1920,3,1-25,1,0.673
+asked again on 1920,3,1-26,0,0.919
+asked again on 1920,3,1-27,1,0.773
+asked again on 1920,3,1-28,1,0.764

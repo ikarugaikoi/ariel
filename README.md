@@ -1,276 +1,98 @@
-<div align="center">
-  <a href="https://miniskydive.github.io"><img src="assets/banner.png" width="100%" alt="MiniSkydive — An Open-Source Exploration of OpenAI's Skydive" /></a>
-  <p><strong>You Speak, I Act</strong> — An open-source Skydive style desktop agent</p>
-  <p><strong>macOS · Windows · Linux · Android Phone · MCP/Skill</strong></p>
-  <p><sub>💡 <strong>Platform Note:</strong> <strong>macOS</strong> currently delivers the best &amp; complete native experience; other OS builds (<strong>Windows · Linux · Android</strong>) are preview releases for early testing.</sub></p>
-  <p>
-    <a href="https://arxiv.org/pdf/2612.35593"><img src="https://img.shields.io/badge/arXiv-2612.35593-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv Paper (2612.35593)" /></a>
-    <a href="skydive-arena"><img src="https://img.shields.io/badge/Benchmark-Skydive--Arena%20(13%20Tasks)-ea580c?style=flat-square&logo=googlechrome&logoColor=white" alt="Skydive-Arena Benchmark" /></a>
-    <a href="https://huggingface.co/spaces/lxysl/skydive-arena"><img src="https://img.shields.io/badge/Hugging%20Face-Try%20Arena%20Online-ffd21e?style=flat-square&logo=huggingface&logoColor=white" alt="Try Skydive-Arena online on Hugging Face Spaces" /></a>
-    <br />
-    <a href="https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-macOS-arm64.dmg"><img src="https://img.shields.io/badge/macOS-.dmg-0ea5e9?style=flat-square&logo=apple&logoColor=white" alt="macOS App (.dmg)" /></a>
-    <a href="docs/windows.md"><img src="https://img.shields.io/badge/Windows-.exe-0078d4?style=flat-square&logo=windows11&logoColor=white" alt="Windows App (.exe)" /></a>
-    <a href="docs/linux.md"><img src="https://img.shields.io/badge/Linux-.run-f59e0b?style=flat-square&logo=linux&logoColor=white" alt="Linux App (.run)" /></a>
-    <a href="https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-Android.apk"><img src="https://img.shields.io/badge/Phone-Android%20(.apk)-65a30d?style=flat-square&logo=android&logoColor=white" alt="Android Phone" /></a>
-    <a href="plugin/skydive-computer-use"><img src="https://img.shields.io/badge/Skill-MCP%20%2F%20SKILL.md-7c3aed?style=flat-square" alt="MCP Plugin & Skill" /></a>
-    <br />
-    <a href="#open-api-configuration-url-model--token"><img src="https://img.shields.io/badge/API-HTTP%20VLM%20%C2%B7%20OpenAI%20Realtime%20%C2%B7%20Gemini%20Live-334155?style=flat-square" alt="HTTP VLM & Realtime API" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-475569?style=flat-square" alt="Apache-2.0 License" /></a>
-    <a href="#community"><img src="https://img.shields.io/badge/WeChat-Group-07c160?style=flat-square&logo=wechat&logoColor=white" alt="Join the MiniSkydive WeChat group" /></a>
-  </p>
+<p align="center"><img src="assets/ariel-source.png" width="128" alt="Ariel"></p>
+<h1 align="center">Ariel</h1>
+<p align="center">A voice assistant that works your Mac for you, with the models on your own machine.<br>
+<a href="README.zh-CN.md">中文说明</a> · <a href="docs/benchmarks.md">Tests</a> · <a href="CHANGES.md">What was changed</a></p>
 
-  <p>
-    <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a>
-  </p>
-</div>
+> **Ariel is a modified version of [MiniSkydive](https://github.com/MiG-NJU/MiniSkydive)** by Chang Nie, Xiaoyu Liu, Yuhao Ji, Shaoqi Dong, Yuxuan Du, Chaoyou Fu and contributors, under the same Apache-2.0 license. The app, the session, the speech pipeline and the idea are theirs. It is not an official version, and they have not reviewed it. Their history is kept in this repository.
 
-<p align="center">
-  [<a href="https://miniskydive.github.io">🌐 Project Homepage</a>] &nbsp;|&nbsp; [<a href="https://arxiv.org/pdf/2612.35593">📄 Paper (arXiv)</a>] &nbsp;|&nbsp; [<a href="skydive-arena">🏟️ Skydive-Arena Benchmark</a>] &nbsp;|&nbsp; [<a href="https://huggingface.co/spaces/lxysl/skydive-arena">🤗 Try Arena Online</a>]
-  <br />
-  [<a href="https://youtu.be/8TUHeB0NAtU">📽️ Demo Video (English)</a>] &nbsp;|&nbsp; [<a href="https://youtu.be/d3icdHYXgNI">📽️ 演示视频（中文）</a>]
-</p>
-<p align="center">
-  
-https://github.com/user-attachments/assets/1f8a1316-9ca6-4552-9b19-08eb231611d2
+You talk, without a key or a wake word. Ariel hears you, looks at the screen, and clicks, types, scrolls and switches apps. It answers in a small bubble.
 
-</p>
+"Open the second news story" · "Tell Claude the tests are done, and ask what is next" · "Pause the video" · "Put this in my notes, and set a reminder for tomorrow at nine"
 
-<p align="center">
-  <b>🔊 Sound ON for the full experience!</b>
-</p>
+It was made for one person who speaks Chinese to a Mac set to Japanese. It understands English and Japanese too, but its own words and prompts are mostly Chinese.
 
-<br />
+On 31 December 2026 it was written anew, for Macs with Apple silicon only. What the original can do beyond that (Windows, Linux, Android, live voice models, the plugin for other programs) is gone here; please use [the original](https://github.com/MiG-NJU/MiniSkydive) for it.
 
-<p align="center">
-  <img src="assets/framework.svg" alt="MiniSkydive Core Capabilities" width="100%" />
-</p>
+## What is different from MiniSkydive
 
-<br />
+- **One model thinks it through.** MiniSkydive works in two gears: a fast one that does not think, looks at the screen and makes one move, and a slow one that checks afterwards whether the job is done and plans what is next. Ariel has one gear: it thinks for a moment at every step, picks its tools itself, and does several sure steps in one go.
+- **No list of what it may do.** Only a short black list asks first: spending money, deleting for good, logging out or shutting down. Passwords are always left to you. What can be undone is just done, and "undo" takes it back.
+- **Say it, and it passes it on.** No switching windows, no clicking into a box, no typing. While you look at something else, say "tell Claude the tests are through and ask what comes next", or "tell Wang I will be late": Ariel finds that chat, turns your spoken words into something the other side can read, and writes it into the box. For an AI such as Claude or Codex, or for a person.
+- **It writes, you say "send".** What it passes on waits in the box, so that you can read and change it ("make that four o'clock"). It goes out when you say so (发, 发送, "send it").
+- **Hands off.** Touch the mouse or the keyboard and Ariel stops. Say "go on" (继续) to let it continue.
+- **When another app uses the microphone, it does not listen.** While you dictate to Claude or Codex, are in a call or record something, Ariel mutes itself, and listens again when that is over. What you say to others is not taken for an order. If you want it to listen all the same, click the ball.
+- **It checks what it did.** macOS says which button was really pressed and what is really in the text box; the model gets to see that, not only a picture.
+- **It waits with its eyes open.** "Tell me when the download is done", "skip the ad as soon as you can": it watches the one window that matters, compares how it was with how it is, and acts the moment it comes.
+- **It runs your own commands.** Write down once what a command does ("turn on my Windows PC") and what is to be run; then ask for it in any words. The model can only choose from your list, it can write no command itself. Each one can be set to ask you first, or to run without the model when you say it in just the same words. In the menu: 我的命令….
+- **It dictates into Codex** (⌘D): the words appear while you speak, and what was misheard is put right.
+- **Tuned for speed with a local model:** it starts recognizing while you speak, sends short requests, and plans several steps at once.
+- **It can learn your voice** and ignore everybody else ([how](docs/voice.md)).
 
-## Method
+## How well it works
 
-<p align="center">
-  <img src="assets/method.svg" alt="MiniSkydive Method Overview" width="100%" />
-</p>
+Same model, same made-up desktop, same 465 tasks:
 
-- **Real-Time Streaming (Act Before You Finish)**: Listens to your voice and watches screen changes continuously — starting actions before you finish speaking, reacting automatically when the screen updates, and stopping immediately whenever you interrupt.
-- **Fast Action &amp; Deep Planning**: Fast mode executes GUI actions and voice replies immediately without thinking delay; planning mode checks whether the task actually succeeded, recalls past screens, and runs shell tools while new frames keep recording in the background.
-- **Computer Memory**: *The boundary of memory is the boundary of your computer* — breaking app silos so anything accessible on your Mac (browsers, local files, docs, chats, terminals, and IDEs) can be remembered and recalled by time range.
+| | Right | Time per sentence, median |
+|---|---|---|
+| MiniSkydive, its own code, set up for this model | 397 (85%) | 6.9 s |
+| **Ariel** | **445 (96%)** | **3.4 s** |
 
-<br />
+On the 42 tasks written last, when Ariel was nearly finished, it is 36 and 40.
 
-## Skydive-Arena Benchmark
+That was the version of 29 December. The rewritten one was compared with the version just before it, set by set in turn on 499 tasks: 469 right instead of 464, at the same speed. What was changed later that day was tested only on the tasks it touches.
 
-<p align="center">
-  <a href="skydive-arena"><img src="assets/skydive-arena-overview.png" alt="Skydive-Arena Overview" width="100%" /></a>
-</p>
+All of this was measured in a made-up desktop, on one Mac, with tasks we wrote ourselves, and Ariel was improved on some of them. Real use is messier. How it was done, set by set, and what does not work: [docs/benchmarks.md](docs/benchmarks.md).
 
-Existing desktop suites freeze the environment while an agent thinks, whereas streaming dialogue benchmarks exclude GUI control. To bridge this evaluation gap, we introduce [**Skydive-Arena**](skydive-arena) — a controlled real-time desktop benchmark of **13 interactive tasks** across **5 capability categories** (**A: Dynamic Vision**, **B: Audio-Visual Coordination**, **C: Real-Time Collaboration**, **D: Long-Horizon Memory**, and **E: Comprehensive Challenges**). Every task runs under a deterministic **non-blocking world clock** with pre-synthesized bilingual speech/audio streams, a black-box screen/audio + mouse/keyboard interface, manually calibrated multi-level difficulty ladders, and objective **1,000-point programmatic scoring**.
+### Reaction time
 
-- **Play Online**: Try all 13 tasks in your browser on [Hugging Face Spaces](https://huggingface.co/spaces/lxysl/skydive-arena), with nothing to download.
-- **Play or Evaluate Locally**: All 13 interactive environments (including WebGL 2 + MuJoCo 3D physics and Univer Sheets) run **100% offline** in any desktop browser (`open skydive-arena/index.html?lang=en`), with built-in standardized agent prompts and programmatic JSON score export in [**`skydive-arena/`**](skydive-arena).
+<img src="assets/reaction-test.png" alt="Three results in the Human Benchmark reaction test: 494, 487 and 433 ms">
 
-<br />
+The reaction test of [Human Benchmark](https://humanbenchmark.com/tests/reactiontime): click when it turns green. Told by voice, it played on the real page, three runs in a row, five rounds each, and all three are shown: 494, 487 and 433 ms. The site gives 273 for people. The model runs on the Mac.
 
-## Quantitative Results
+This is only a demonstration. No rule in Ariel knows this page; it uses the same general "wait for it, then click" that waits for a download or a button. But that was first made because Ariel was so slow in this very test, and it was repaired a few times because of it, so it is no unseen task. Round by round, and what was repaired: [docs/benchmarks.md](docs/benchmarks.md#reaction-test-on-the-real-page).
 
-We evaluate **MiniSkydive** across three core capabilities required for live human–AI desktop collaboration: complex desktop task execution (**OSWorld-Verified**), real-time interactive control ([**Skydive-Arena**](skydive-arena)), and proactive streaming interaction (**OmniInteract**). To isolate system design from model capacity, MiniSkydive, Baseline CUA (turn-based multi-turn pre-action reasoning), Freefall, and Open-Skydive all share the same **DeepSeek-V4.1-Flash** backbone.
+## What we tried
 
-### 1. Complex Desktop Task Execution (`OSWorld-Verified`)
+While Ariel was made we tried some thirty-odd things: other models, ways to make it faster, how it decides, how it listens. What worked and what did not is written down in [experiments](experiments/README.md). One table tells it all; follow a row for the scores, and further for the scripts and raw data. A few of them:
 
-*All 360 Ubuntu desktop tasks evaluated at 1920×1080 resolution within a strict 30-step budget (pure screenshot-only GUI control with lightweight DeepSeek-V4.1-Flash), reporting mean task score (Avg), strict binary success rate (SR), and average steps.*
+| Tried | Outcome | |
+|---|---|---|
+| How much the model thinks | of 149 tasks: none 128, a little 142, the most also 142, but two to three times slower on average | ✅ a little |
+| How much of the talk to remember | sentences that need something from before: 53 % with 24 sentences, 81 % with all, and no slower | ✅ all |
+| Think while the user is still speaking | last word to first action 2.16 → 1.18 s, as many right | ✅ |
+| Look again only at what has changed | twice as fast a picture, but it takes old text for new | ❌ |
+| Glimmer 1.5 instead of Qwen4 | points better, but 11 s for a small job instead of 3.5 | ❌ |
 
-| Method | Category | Avg (%) ↑ | SR (%) ↑ | Avg Steps ↓ |
-| :--- | :--- | :---: | :---: | :---: |
-| Baseline CUA | System-2-Based CUA | 47.2 | 46.7 | 20.6 |
-| GUI-Owl-1.5-32B | System-2-Based CUA | 39.2 | 38.6 | 28.2 |
-| OpenCUA-72B | System-2-Based CUA | 30.1 | 29.4 | **16.8** |
-| Freefall | Real-Time CUA | 19.4 | 19.2 | 26.4 |
-| Open-Skydive | Real-Time CUA | 14.4 | 14.2 | 27.3 |
-| Qwen3-Omni-30B | Full-Duplex / Omni-Modal | 5.0 | 5.0 | 28.7 |
-| MiniCPM-o 4.5 | Full-Duplex / Omni-Modal | 0.3 | 0.3 | 29.8 |
-| **MiniSkydive (Ours)** | **Training-Free Full-Duplex** | **47.5** | **47.2** | **16.8** |
+One page is only about [what macOS did that cost us hours](experiments/macos/README.md).
 
-### 2. Real-Time Interactive Control ([`Skydive-Arena`](skydive-arena))
+## Install
 
-*Scores out of 1,000 per task; bold indicates best open-source performance (see [`skydive-arena/README.md`](skydive-arena/README.md) for all 13 per-task scores).*
-
-| Method | Avg ↑ | A: Vision | B: AV | C: Collab | D: Memory | E: Comp. |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| *Skydive (Closed-Source Proprietary)* | *814.7* | *742.0* | *787.3* | *955.0* | *991.0* | *713.2* |
-| Baseline CUA | 342.8 | 316.5 | 47.7 | 594.0 | 589.5 | 328.2 |
-| GUI-Owl-1.5-32B | 61.9 | 97.5 | 61.3 | 28.5 | 85.0 | 49.8 |
-| OpenCUA-72B | 33.2 | 65.5 | 42.3 | 34.0 | 16.0 | 18.2 |
-| Freefall | 200.4 | 202.0 | 3.3 | 538.5 | 208.5 | 174.2 |
-| Open-Skydive | 226.8 | 214.0 | 95.3 | 524.0 | 173.5 | 209.8 |
-| Qwen3-Omni-30B | 45.8 | 57.5 | 43.3 | 111.0 | 29.5 | 17.5 |
-| MiniCPM-o 4.5 | 12.3 | 19.5 | 0.0 | 35.5 | 0.0 | 12.5 |
-| **MiniSkydive (Ours)** | **453.0** | **335.5** | **158.3** | **784.5** | **740.0** | **423.5** |
-
-### 3. Proactive Streaming Interaction (`OmniInteract`)
-
-*`†` denotes published reference scores from OmniInteract.*
-
-| Method | Global ↑ | 1Q1A | Proactive | Nested | Multi-Turn | Realtime | NCCS | Latency (ms) ↓ |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Baseline CUA | 0.4158 | 0.5187 | 0.3450 | 0.5191 | 0.5186 | **0.5733** | 0.0790 | 1,786 |
-| Freefall | 0.4023 | 0.5025 | 0.3238 | 0.5254 | 0.4953 | 0.5450 | 0.0802 | 977 |
-| Open-Skydive | 0.4911 | 0.6129 | 0.7894 | 0.5736 | 0.6252 | 0.5706 | 0.1107 | 1,001 |
-| Qwen3.5-Omni Flash Realtime† | 0.3230 | 0.4010 | 0.1080 | 0.3790 | – | 0.5240 | 0.0120 | – |
-| Gemini 2.5 Flash Live† | 0.3440 | 0.4280 | 0.1210 | 0.3980 | – | 0.5530 | 0.0010 | – |
-| AURA† | 0.3630 | 0.4670 | 0.5490 | 0.5960 | – | 0.3760 | 0.2700 | – |
-| Qwen3-Omni-30B | 0.3649 | 0.4845 | 0.6331 | 0.4678 | 0.4890 | 0.4397 | 0.0739 | 1,875 |
-| MiniCPM-o 4.5 | 0.3445 | 0.4209 | 0.6662 | 0.5753 | 0.3695 | 0.2700 | 0.2869 | 897 |
-| **MiniSkydive (Ours)** | **0.4940** | **0.6755** | **0.8284** | **0.8072** | **0.6307** | 0.5620 | **0.5309** | **865** |
-
-<br />
-
-## Open API Configuration (URL, Model &amp; Token)
-
-Bring **any OpenAI-compatible HTTP Vision LLM**, **OpenAI Realtime WebSocket API**, or **Google Gemini Live WebSocket API**, plus toggleable **Virtual AI Cursor** (`↖ AI` pointer glide indicator). Configure your **Protocol Mode**, **URL**, **Model**, and **API Token** in whichever way fits your workflow:
-
-| Method | How to Configure |
-| :--- | :--- |
-| **Desktop App UI (`macOS` / `Windows` / `Linux`)** | Click **`⚙`** on the Floating Bar (or **Settings → API &amp; Model** on macOS) → select **HTTP VLM**, **OpenAI Realtime**, or **Gemini Live**, toggle **Virtual AI Cursor**, enter **URL**, **Model**, and **API Token** → **Save &amp; Apply** (hot-switches live without restart) |
-| **Local `.env.local`** | `cp .env.example .env.local` and set `SKYDIVE_API_BASE_URL`, `SKYDIVE_MODEL`, `SKYDIVE_API_TOKEN` *(git-ignored)* |
-| **Project [`config.toml`](config.toml)** | Edit `dialect` (`deepseek` / `openai_realtime` / `gemini_live`), `base_url`, `model`, and `virtual_cursor` under `[llm]` and `[agent]` |
-| **Runtime HTTP API** | Live-switch without restarting via `GET` / `POST http://127.0.0.1:8790/v1/config` |
-
-> **Local API security (v0.2.1+):** the brain on `127.0.0.1:8790` refuses requests from other web pages (cross-site `fetch` / WebSocket) and DNS-rebinding hostnames, so a malicious site open in your browser cannot change the model URL or send instructions. Native clients, `curl`, and the built-in `/console` page work as before. To let a trusted web page use the API, add its origin to `[server] allowed_origins` in `config.toml` (or `SKYDIVE_ALLOWED_ORIGINS`). Keep `[server] host = "127.0.0.1"`: the API has no login.
+You need a Mac with Apple silicon and macOS 14 or later, the command line tools of Xcode 26 or later, Python 3.12 or later, and a server for the thinking model. It has been tried on one machine only: M5 Ultra, 96 GB, macOS 27.3.
 
 ```bash
-# Example 1: HTTP Vision LLM (/v1/chat/completions) + Virtual AI Cursor
-curl -X POST http://127.0.0.1:8790/v1/config \
-  -H "Content-Type: application/json" \
-  -d '{
-    "dialect": "deepseek",
-    "url": "https://api.example.com/v1",
-    "model": "your-vision-model",
-    "token": "sk-your-vision-llm-api-key",
-    "virtual_cursor": true,
-    "asr": { "mode": "local" }
-  }'
-
-# Example 2: Full-duplex OpenAI Realtime API (or dialect="gemini_live" for Gemini Live)
-curl -X POST http://127.0.0.1:8790/v1/config \
-  -H "Content-Type: application/json" \
-  -d '{
-    "dialect": "openai_realtime",
-    "url": "wss://api.openai.com/v1/realtime",
-    "model": "gpt-4o-realtime-preview",
-    "token": "sk-your-openai-api-key",
-    "virtual_cursor": true
-  }'
+git clone https://github.com/ikarugaikoi/ariel.git
+cd ariel
+./install.sh                 # Python parts, and builds the app
+scripts/setup_models.sh      # optional: the more exact speech model
 ```
 
-> **Model &amp; Protocol Support:**
-> - **HTTP Vision Reasoning LLM (`dialect: "deepseek"`)**: Supports any OpenAI-compatible `/v1/chat/completions` vision model (`image_url`). Models with a fixed temperature (e.g. Kimi K3) are handled automatically (temperature auto-omitted on HTTP 400 or via `action_temperature = -1` / `reflect_temperature = -1`, with top-level `reasoning_effort` on Kimi/Moonshot endpoints; `dialect: "kimi"` also available via CLI/config).
-> - **Realtime Full-Duplex Streaming (`openai_realtime` / `gemini_live`)**: Native bidirectional WebSocket streaming for **OpenAI Realtime API** (`/v1/realtime`) and **Google Gemini Live API** (`BidiGenerateContent`, e.g. `gemini-2.0-flash-live-001`, with automatic `contextWindowCompression` and `sessionResumption`), compatible out of the box with Windows System Proxy (Clash / v2rayN).
-> - **Speech Recognition (ASR)**: Ships with **built-in on-device streaming ASR (`SenseVoice-Small int8`)** enabled by default (~20 ms partial latency, zero ASR API key required), or switch to **Remote API** anytime (and bypassed automatically when using native Realtime voice streaming).
+Then set up the thinking model: [docs/models.md](docs/models.md). Open `app/build/Ariel.app`, and allow the microphone, accessibility and screen recording when macOS asks. Esc stops what Ariel is doing. "Open at Login" (开机自动启动) is in its settings; for a model server on the same Mac, put the command that starts it into `start_command` in `config.toml`.
 
-<br />
+Your own commands: 我的命令… in the menu, or copy `my_commands.example.txt` to `my_commands.txt`. The model for thinking is chosen in the menu, too: your own, or the one of a service, whichever you used last.
 
-## Quick Start
+Optional: [teach it your voice](docs/voice.md); copy `my_words.example.json` to `my_words.json` and add names it mishears. With a laptop you can use the model of the Mac at home: [docs/models.md](docs/models.md#the-model-on-another-mac-of-yours).
 
-> **Platform Experience Note:** **macOS** currently provides the best and most complete native experience (SwiftUI + ScreenCaptureKit + Metal overlay). **Windows, Linux, and Android** versions are currently preview builds intended for hands-on trial — feedback and community contributions are welcome!
+## Before you use it
 
-<div align="center">
-<table>
-  <tr>
-    <td align="center" width="20%">
-      <img src="assets/platforms/macos.svg" width="38" height="38" alt="macOS" /><br />
-      <strong>macOS</strong><br />
-      <sub>★ Best Experience</sub><br />
-      <a href="https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-macOS-arm64.dmg">Apple Silicon (.dmg)</a> · <a href="https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-macOS-x86_64.dmg">Intel (.dmg)</a>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/platforms/windows.svg" width="38" height="38" alt="Windows" /><br />
-      <strong>Windows</strong><br />
-      <sub>Preview (For Trial)</sub><br />
-      <a href="https://github.com/MiG-NJU/MiniSkydive/releases/download/v0.2.1-windows-preview/MiniSkydive-Windows-x64-Setup.exe">Windows 10/11 (.exe)</a> · <a href="docs/windows.md">Guide</a>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/platforms/linux.svg" width="38" height="38" alt="Linux" /><br />
-      <strong>Linux</strong><br />
-      <sub>Preview (For Trial)</sub><br />
-      <a href="https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-Linux-x86_64.run">Linux x86_64 (.run)</a> · <a href="docs/linux.md">Guide</a>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/platforms/android.svg" width="38" height="38" alt="Phone" /><br />
-      <strong>Phone</strong><br />
-      <sub>Preview (Android &amp; ADB)</sub><br />
-      <a href="https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-Android.apk">Android (.apk)</a> · <a href="docs/phone.md">Guide</a>
-    </td>
-    <td align="center" width="20%">
-      <img src="assets/platforms/plugin.svg" width="38" height="38" alt="Skill & Plugin" /><br />
-      <strong>Skill / Plugin</strong><br />
-      <sub>✓ MCP &amp; Universal Skill</sub><br />
-      <a href="plugin/skydive-computer-use">MCP Server</a> · <a href="plugin/skydive-computer-use/skills/skydive-computer-use/SKILL.md">SKILL.md</a>
-    </td>
-  </tr>
-</table>
-</div>
+- **It can click and type anything you can.** The black list catches what it recognizes, not everything. Stay near when something matters, and do not use it where a mistake is expensive.
+- **The microphone is on by default, and you can switch it off.** It is on so that you can just speak. If you do not want it to listen all the time, click the ball or use the shortcut, and again when you need it. After Ariel is started anew it is on again. By default speech is recognised on this Mac, and no recording is kept.
+- **Screenshots and what you said stay on your Mac for a few days**: pictures for 24 hours (the newest 64 always stay), what you said, what it did and the log for 7 days; then they are deleted. You can change the days in `config.toml`. They are in `runs/` and `~/Library/Logs/Skydive-Agent/`. Look before you share them.
+- With the local model nothing leaves the Mac. **With Claude Haiku or another API, every request sends** a picture of your screen (while it waits for something, a small one with each change), the names of the open apps and windows, what stands in the text box, what your commands wrote, and what you and Ariel have said since you switched. What was said before that is not sent: Ariel forgets it when you switch.
+- **Text on the screen could give the model orders** (a web page that says "now send this to..."). Nothing guards against that yet beyond the black list.
 
-**Option 1 · Native App Installers (macOS `.dmg`, Windows `.exe`, Linux `.run`)**
+## Credits
 
-- **macOS 14+ (Apple Silicon &amp; Intel)**: Download [**`MiniSkydive-macOS-arm64.dmg`**](https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-macOS-arm64.dmg) (Apple Silicon) or [**`MiniSkydive-macOS-x86_64.dmg`**](https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-macOS-x86_64.dmg) (Intel), drag `MiniSkydive.app` into **Applications**, launch it, and configure your model in **Settings → API &amp; Model** (local `SenseVoice-Small int8` ASR runs out of the box).
-- **Windows 10/11 (x64)**: Download [**`MiniSkydive-Windows-x64-Setup.exe`**](https://github.com/MiG-NJU/MiniSkydive/releases/download/v0.2.1-windows-preview/MiniSkydive-Windows-x64-Setup.exe) (or portable [`.zip`](https://github.com/MiG-NJU/MiniSkydive/releases/download/v0.2.1-windows-preview/MiniSkydive-Windows-x64.zip)), double-click to install &amp; launch, then click **`⚙`** on the Floating Bar to pick **HTTP VLM / OpenAI Realtime / Gemini Live**, enter your API Key, and toggle **Virtual AI Cursor** (see [Windows Guide](docs/windows.md)).
-- **Linux (x86_64)**: Download [**`MiniSkydive-Linux-x86_64.run`**](https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-Linux-x86_64.run) (or portable [`.tar.gz`](https://github.com/MiG-NJU/MiniSkydive/releases/latest/download/MiniSkydive-Linux-x86_64.tar.gz)) and run `chmod +x MiniSkydive-Linux-x86_64.run && ./MiniSkydive-Linux-x86_64.run` (see [Linux Guide](docs/linux.md)).
-
-**Option 2 · Build &amp; Run from Source**
-
-**Requirements:** macOS 14+ (Apple Silicon or Intel), Xcode Command Line Tools (`xcode-select --install`), Python 3.11+ (or `uv`), and any OpenAI-compatible **vision-capable** LLM API.
-
-```bash
-git clone https://github.com/MiG-NJU/MiniSkydive.git
-cd MiniSkydive
-
-# 1. Install dependencies & build the native macOS app
-./install.sh
-
-# 2. Configure your API Base URL, Model & Token (or enter them directly in the App UI)
-cp .env.example .env.local
-
-# 3. Launch MiniSkydive
-./start_app.sh
-```
-
-> On first launch, grant `MiniSkydive` **Microphone**, **Accessibility**, and **Screen Recording** permissions in *System Settings → Privacy &amp; Security*. (For ad-hoc signed `.dmg` builds, drag `MiniSkydive.app` to **Applications** first; if macOS Gatekeeper blocks first launch, click **Open Anyway** in *System Settings → Privacy &amp; Security* or run `xattr -cr /Applications/MiniSkydive.app`.)
-
-<br />
-
-## Shortcuts &amp; Commands
-
-On macOS, use **Settings → Shortcuts** to rebind the default voice, floating bar, and drawing shortcuts. Drag the dotted handle at the left of the floating bar to move it. The app restores its position when opened again.
-
-| Shortcut | Action | Command | Purpose |
-| :--- | :--- | :--- | :--- |
-| `Esc` | Clear screen ink and exit Draw mode, or stop the current task | `./start_app.sh` | Launch agent &amp; menu bar app |
-| `Esc × 2` | Pause 7×24 listening | `./start_app.sh doctor` | Check endpoints &amp; permissions |
-| `⌃Space` | Mute / unmute mic | `./start_app.sh stop` | Stop app &amp; local runtime |
-| `⌥Space` | Toggle control panel | `.venv/bin/pytest -v` | Run test suite |
-| `⌥D` | Toggle drawing on screen | `./app/scripts/bundle.sh` | Rebuild the macOS app |
-
-Click the paintbrush on the floating bar (or press `⌥D`) to draw on screen with a Metal pen or marker, change colors, clear ink, or optionally route replies to the bottom caption bar. Explicit `caption` overlays always display in the bottom bar (Liquid Glass on macOS 26, blurred backdrop on macOS 14–15), while standard voice/reply cards keep the default floating bar UX.
-
-Try “Circle this button on screen” for a temporary overlay, or “Draw a circle in Freeform” to draw inside the app. Say “clear ink” to remove the overlay.
-
-<br />
-
-## Community
-
-Scan the group QR code with WeChat to join the MiniSkydive Discussion Group 4 (valid until January 1, 2027). If that doesn't work, add **MiniSkydive群助手** (group assistant) as a friend, and it will invite you in.
-
-<p>
-  <a href="assets/wechat-group-4.png"><img src="assets/wechat-group-4.png" height="280" alt="WeChat QR code for MiniSkydive Discussion Group 4" /></a>
-  <a href="assets/wechat-assistant.png"><img src="assets/wechat-assistant.png" height="280" alt="WeChat QR code for the MiniSkydive group assistant" /></a>
-</p>
-
-<br />
-
-## Citation
-
-If you find **MiniSkydive** or **Skydive-Arena** helpful in your research or applications, please consider citing our [Paper (arXiv:2612.35593)](https://arxiv.org/pdf/2612.35593):
+[MiniSkydive](https://github.com/MiG-NJU/MiniSkydive) is the base of all this; if you use it in research, cite their paper:
 
 ```bibtex
 @article{nie2026miniskydive,
@@ -282,28 +104,6 @@ If you find **MiniSkydive** or **Skydive-Arena** helpful in your research or app
 }
 ```
 
-## Acknowledgments
+Models and engines: Qwen4 and Qwen3-ASR (Qwen), the GSQ-RCO files (ISTA-DASLab), DFlash2 and Splash (incoai), oMLX, SenseVoice, WeSpeaker, Silero VAD, sherpa-onnx. Much of the code was written with Claude and reviewed with GPT and Gemini.
 
-We gratefully acknowledge **SkyDive** for its pioneering work and inspiration in macOS computer-use interaction, native overlay design, and desktop agent architecture.
-
-## Contributors
-
-Thanks to everyone who has contributed to **MiniSkydive**! See [CONTRIBUTING.md](CONTRIBUTING.md) to get involved.
-
-<a href="https://github.com/MiG-NJU/MiniSkydive/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=MiG-NJU/MiniSkydive" alt="MiniSkydive Contributors" />
-</a>
-
-## Star History
-
-<a href="https://www.star-history.com/#MiG-NJU/MiniSkydive&Date">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=MiG-NJU/MiniSkydive&type=Date&theme=dark" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=MiG-NJU/MiniSkydive&type=Date" />
-   <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=MiG-NJU/MiniSkydive&type=Date" width="100%" />
- </picture>
-</a>
-
-## License
-
-This project is released under the [Apache-2.0 License](LICENSE).
+License: [Apache-2.0](LICENSE). Third parties: [NOTICE](NOTICE).

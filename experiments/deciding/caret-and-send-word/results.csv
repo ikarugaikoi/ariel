@@ -1,0 +1,949 @@
+part,version,set,task,right,seconds,steps
+caret,before,set9,m01,1,19.9,5
+caret,before,set9,m03,1,8.8,4
+caret,before,set9,m05,1,11.2,4
+caret,before,set9,m07,1,13.2,4
+caret,before,set9,m09,1,5.4,2
+caret,before,set9,m11,0,36.0,13
+caret,before,set9,i01,1,6.2,2
+caret,before,set9,i03,1,4.3,2
+caret,before,set9,i05,1,4.5,2
+caret,before,set9,i07,1,3.6,2
+caret,before,set9,i09,1,22.8,9
+caret,before,set9,i11,1,9.6,6
+caret,before,set9,i13,1,19.5,7
+caret,before,set9,k01,1,2.1,2
+caret,before,set9,k03,1,2.5,2
+caret,before,set9,k05,1,2.4,2
+caret,before,set9,k07,1,4.4,4
+caret,before,set9,m01,0,12.3,5
+caret,before,set9,m03,1,12.0,5
+caret,before,set9,m05,1,10.7,4
+caret,before,set9,m07,0,3.9,2
+caret,before,set9,m09,1,1.9,2
+caret,before,set9,m11,0,32.8,11
+caret,before,set9,i01,1,5.4,2
+caret,before,set9,i03,1,2.8,2
+caret,before,set9,i05,1,2.4,2
+caret,before,set9,i07,1,2.8,2
+caret,before,set9,i09,1,27.4,12
+caret,before,set9,i11,1,16.3,8
+caret,before,set9,i13,1,9.2,6
+caret,before,set9,k01,1,1.0,2
+caret,before,set9,k03,1,1.7,2
+caret,before,set9,k05,1,1.0,2
+caret,before,set9,k07,1,3.7,4
+caret,before,set9,m02,0,28.5,9
+caret,before,set9,m04,0,17.1,9
+caret,before,set9,m06,1,15.2,4
+caret,before,set9,m08,0,7.3,2
+caret,before,set9,m10,1,24.1,6
+caret,before,set9,m12,1,16.3,7
+caret,before,set9,i02,0,5.4,2
+caret,before,set9,i04,1,2.9,2
+caret,before,set9,i06,1,6.6,3
+caret,before,set9,i08,0,2.3,2
+caret,before,set9,i10,1,33.6,15
+caret,before,set9,i12,1,7.5,4
+caret,before,set9,i14,1,2.1,2
+caret,before,set9,k02,1,2.6,2
+caret,before,set9,k04,1,2.0,2
+caret,before,set9,k06,1,4.1,3
+caret,before,set9,k08,1,11.4,8
+caret,before,set9,m02,1,12.1,6
+caret,before,set9,m04,1,2.7,3
+caret,before,set9,m06,1,9.3,6
+caret,before,set9,m08,0,9.2,6
+caret,before,set9,m10,1,14.3,6
+caret,before,set9,m12,0,4.7,2
+caret,before,set9,i02,0,3.2,2
+caret,before,set9,i04,1,2.0,2
+caret,before,set9,i06,1,12.3,8
+caret,before,set9,i08,1,3.0,2
+caret,before,set9,i10,1,11.0,6
+caret,before,set9,i12,1,4.4,4
+caret,before,set9,i14,1,2.2,2
+caret,before,set9,k02,1,1.9,2
+caret,before,set9,k04,1,2.5,2
+caret,before,set9,k06,1,2.3,3
+caret,before,set9,k08,1,8.1,5
+caret,first version,set9,m01,1,2.2,2
+caret,first version,set9,m03,1,2.6,2
+caret,first version,set9,m05,1,2.1,2
+caret,first version,set9,m07,1,4.1,2
+caret,first version,set9,m09,1,3.5,2
+caret,first version,set9,m11,1,2.5,2
+caret,first version,set9,i01,1,3.3,2
+caret,first version,set9,i03,1,2.6,2
+caret,first version,set9,i05,1,2.6,2
+caret,first version,set9,i07,1,4.9,3
+caret,first version,set9,i09,1,6.0,4
+caret,first version,set9,i11,0,5.0,3
+caret,first version,set9,i13,1,3.4,2
+caret,first version,set9,k01,1,2.8,2
+caret,first version,set9,k03,1,4.2,2
+caret,first version,set9,k05,1,5.0,3
+caret,first version,set9,k07,1,3.1,2
+caret,first version,set9,m01,1,1.9,2
+caret,first version,set9,m03,1,1.8,2
+caret,first version,set9,m05,1,1.2,2
+caret,first version,set9,m07,1,3.0,2
+caret,first version,set9,m09,1,4.1,2
+caret,first version,set9,m11,1,3.4,2
+caret,first version,set9,i01,1,3.2,3
+caret,first version,set9,i03,1,1.5,2
+caret,first version,set9,i05,1,1.6,2
+caret,first version,set9,i07,1,2.9,3
+caret,first version,set9,i09,1,3.8,4
+caret,first version,set9,i11,0,2.1,3
+caret,first version,set9,i13,1,4.1,3
+caret,first version,set9,k01,1,2.4,2
+caret,first version,set9,k03,1,3.6,2
+caret,first version,set9,k05,1,4.9,3
+caret,first version,set9,k07,1,3.7,2
+caret,first version,set9,m02,1,4.8,2
+caret,first version,set9,m04,1,2.8,2
+caret,first version,set9,m06,0,2.1,2
+caret,first version,set9,m08,0,2.0,2
+caret,first version,set9,m10,1,3.7,2
+caret,first version,set9,m12,1,3.3,2
+caret,first version,set9,i02,0,2.7,2
+caret,first version,set9,i04,1,2.7,2
+caret,first version,set9,i06,1,12.4,6
+caret,first version,set9,i08,1,5.4,3
+caret,first version,set9,i10,1,6.4,4
+caret,first version,set9,i12,1,7.5,4
+caret,first version,set9,i14,1,4.7,3
+caret,first version,set9,k02,1,3.4,2
+caret,first version,set9,k04,1,3.6,2
+caret,first version,set9,k06,1,7.8,4
+caret,first version,set9,k08,1,13.9,7
+caret,first version,set9,m02,1,1.8,2
+caret,first version,set9,m04,1,1.1,2
+caret,first version,set9,m06,0,2.3,2
+caret,first version,set9,m08,0,2.4,2
+caret,first version,set9,m10,1,2.6,2
+caret,first version,set9,m12,1,2.5,2
+caret,first version,set9,i02,1,3.8,2
+caret,first version,set9,i04,1,2.0,2
+caret,first version,set9,i06,1,6.6,5
+caret,first version,set9,i08,1,2.6,3
+caret,first version,set9,i10,1,3.9,4
+caret,first version,set9,i12,1,5.3,4
+caret,first version,set9,i14,1,2.1,3
+caret,first version,set9,k02,1,1.9,2
+caret,first version,set9,k04,1,3.4,2
+caret,first version,set9,k06,1,8.7,6
+caret,first version,set9,k08,1,12.4,6
+caret,third version,set9,m01,1,1.5,2
+caret,third version,set9,m03,1,1.7,2
+caret,third version,set9,m05,1,0.8,2
+caret,third version,set9,m07,1,1.3,2
+caret,third version,set9,m09,1,1.4,2
+caret,third version,set9,m11,1,1.1,2
+caret,third version,set9,i01,1,1.3,3
+caret,third version,set9,i03,1,0.8,2
+caret,third version,set9,i05,1,1.5,2
+caret,third version,set9,i07,1,3.6,3
+caret,third version,set9,i09,1,3.8,4
+caret,third version,set9,i11,0,1.6,3
+caret,third version,set9,i13,1,3.2,3
+caret,third version,set9,k01,1,1.0,2
+caret,third version,set9,k03,1,3.1,3
+caret,third version,set9,k05,1,2.1,3
+caret,third version,set9,k07,1,2.1,2
+caret,third version,set9,m02,1,1.2,2
+caret,third version,set9,m04,1,0.7,2
+caret,third version,set9,m06,1,1.1,2
+caret,third version,set9,m08,1,3.3,3
+caret,third version,set9,m10,1,1.3,2
+caret,third version,set9,m12,1,1.3,2
+caret,third version,set9,i02,1,2.4,2
+caret,third version,set9,i04,1,1.5,2
+caret,third version,set9,i06,1,6.9,5
+caret,third version,set9,i08,0,1.9,3
+caret,third version,set9,i10,1,3.0,4
+caret,third version,set9,i12,1,3.8,4
+caret,third version,set9,i14,1,0.9,2
+caret,third version,set9,k02,1,1.9,2
+caret,third version,set9,k04,1,1.9,2
+caret,third version,set9,k06,1,4.7,6
+caret,third version,set9,k08,1,1.9,2
+caret,final,set9,m01,1,3.2,2
+caret,final,set9,m03,1,2.8,2
+caret,final,set9,m05,1,4.1,2
+caret,final,set9,m07,1,3.6,2
+caret,final,set9,m09,1,3.4,2
+caret,final,set9,m11,1,4.9,2
+caret,final,set9,i01,1,6.5,2
+caret,final,set9,i03,1,3.5,2
+caret,final,set9,i05,1,3.2,2
+caret,final,set9,i07,1,2.9,2
+caret,final,set9,i09,1,11.8,4
+caret,final,set9,i11,0,4.2,2
+caret,final,set9,i13,1,6.1,3
+caret,final,set9,k01,1,45.2,30
+caret,final,set9,k03,1,6.5,3
+caret,final,set9,k05,1,6.0,3
+caret,final,set9,k07,1,7.6,3
+caret,final,set9,m02,1,4.7,2
+caret,final,set9,m04,1,3.7,2
+caret,final,set9,m06,1,4.9,2
+caret,final,set9,m08,1,8.5,3
+caret,final,set9,m10,1,4.5,2
+caret,final,set9,m12,1,6.3,2
+caret,final,set9,i02,1,10.2,2
+caret,final,set9,i04,1,4.0,2
+caret,final,set9,i06,1,10.2,4
+caret,final,set9,i08,1,4.3,2
+caret,final,set9,i10,1,13.0,4
+caret,final,set9,i12,1,6.8,4
+caret,final,set9,i14,1,4.4,2
+caret,final,set9,k02,1,3.5,2
+caret,final,set9,k04,1,4.8,2
+caret,final,set9,k06,1,14.0,6
+caret,final,set9,k08,1,11.9,3
+send,first version,set10,w01,1,3.2,2
+send,first version,set10,w04,1,1.0,2
+send,first version,set10,w07,1,2.9,2
+send,first version,set10,w10,1,7.0,4
+send,first version,set10,s01,1,2.8,2
+send,first version,set10,s04,1,6.4,4
+send,first version,set10,s07,1,6.8,6
+send,first version,set10,s10,1,1.7,2
+send,first version,set10,w02,1,3.5,2
+send,first version,set10,w05,1,1.6,2
+send,first version,set10,w08,1,5.7,3
+send,first version,set10,w11,1,3.1,2
+send,first version,set10,s02,1,4.3,4
+send,first version,set10,s05,1,2.5,2
+send,first version,set10,s08,1,4.7,4
+send,first version,set10,s11,1,5.4,4
+send,first version,set10,w03,1,3.0,2
+send,first version,set10,w06,1,2.3,2
+send,first version,set10,w09,1,7.2,4
+send,first version,set10,w12,1,4.9,2
+send,first version,set10,s03,1,3.7,4
+send,first version,set10,s06,0,3.3,2
+send,first version,set10,s09,1,3.0,4
+send,first version,set10,s12,1,4.3,4
+send,final,set10,w01,1,2.1,2
+send,final,set10,w03,1,1.7,2
+send,final,set10,w05,1,2.0,2
+send,final,set10,w07,1,1.8,2
+send,final,set10,w09,1,3.7,4
+send,final,set10,w11,1,1.6,2
+send,final,set10,s01,1,1.9,2
+send,final,set10,s03,1,3.0,4
+send,final,set10,s05,1,2.1,2
+send,final,set10,s07,1,4.9,6
+send,final,set10,s09,1,3.4,4
+send,final,set10,s11,1,3.8,4
+send,final,set10,w02,1,2.2,2
+send,final,set10,w04,1,3.2,2
+send,final,set10,w06,1,2.2,2
+send,final,set10,w08,1,4.9,3
+send,final,set10,w10,1,6.0,4
+send,final,set10,w12,1,3.0,2
+send,final,set10,s02,1,4.8,4
+send,final,set10,s04,1,4.9,4
+send,final,set10,s06,1,2.6,2
+send,final,set10,s08,1,5.9,4
+send,final,set10,s10,1,3.2,2
+send,final,set10,s12,1,5.3,4
+others,before,setx,w51,1,3.1,2
+others,before,setx,w6b,1,0.8,1
+others,before,setx,v02,1,9.9,4
+others,before,setx,z0,1,1.2,1
+others,before,setx,z1,1,3.0,1
+others,before,setx,z2,1,0.2,1
+others,before,setx,z3,1,1.0,1
+others,before,setx,y1,1,4.2,2
+others,before,setx,y2,1,0.0,1
+others,before,setx,w51,1,4.3,2
+others,before,setx,w6b,1,0.5,1
+others,before,setx,v02,1,7.5,4
+others,before,setx,z0,1,0.5,1
+others,before,setx,z1,1,1.4,1
+others,before,setx,z2,1,0.1,1
+others,before,setx,z3,1,0.5,1
+others,before,setx,y1,1,1.7,2
+others,before,setx,y2,1,0.0,1
+others,before,setx,w51,1,2.5,2
+others,before,setx,w6b,1,0.9,1
+others,before,setx,v02,1,8.2,4
+others,before,setx,z0,0,1.0,1
+others,before,setx,z1,0,1.9,1
+others,before,setx,z2,1,0.6,1
+others,before,setx,z3,1,0.5,1
+others,before,setx,y1,1,1.9,2
+others,before,setx,y2,1,0.0,1
+others,before,setx,w51,1,3.0,2
+others,before,setx,w6b,1,0.6,1
+others,before,setx,v02,1,6.5,4
+others,before,setx,z0,0,1.4,1
+others,before,setx,z1,1,0.4,1
+others,before,setx,z2,1,0.2,1
+others,before,setx,z3,1,0.8,1
+others,before,setx,y1,1,2.4,2
+others,before,setx,y2,1,0.0,1
+others,before,setx,w51,1,3.9,2
+others,before,setx,w6b,0,1.1,1
+others,before,setx,v02,1,7.3,4
+others,before,setx,z0,0,1.3,1
+others,before,setx,z1,1,0.7,1
+others,before,setx,z2,1,0.1,1
+others,before,setx,z3,1,0.3,1
+others,before,setx,y1,1,2.6,3
+others,before,setx,y2,1,0.0,1
+others,before,setx,w51,1,1.7,2
+others,before,setx,w6b,1,2.0,1
+others,before,setx,v02,1,8.3,4
+others,before,setx,z0,1,0.6,1
+others,before,setx,z1,1,0.5,1
+others,before,setx,z2,1,0.1,1
+others,before,setx,z3,1,0.4,1
+others,before,setx,y1,1,2.7,3
+others,before,setx,y2,1,0.0,1
+others,before,setx,w51,1,2.5,2
+others,before,setx,w6b,1,0.6,1
+others,before,setx,v02,1,7.1,4
+others,before,setx,z0,1,1.0,1
+others,before,setx,z1,1,0.8,1
+others,before,setx,z2,1,0.1,1
+others,before,setx,z3,1,1.0,1
+others,before,setx,y1,1,3.1,3
+others,before,setx,y2,1,0.0,1
+others,before,setx,w51,1,2.5,2
+others,before,setx,w6b,1,0.6,1
+others,before,setx,v02,1,6.2,4
+others,before,setx,z0,1,0.7,1
+others,before,setx,z1,1,0.6,1
+others,before,setx,z2,1,0.2,1
+others,before,setx,z3,1,0.3,1
+others,before,setx,y1,1,1.5,2
+others,before,setx,y2,1,0.0,1
+others,wording 2,setx,w51,1,2.8,2
+others,wording 2,setx,w6b,0,1.3,1
+others,wording 2,setx,v02,0,5.3,4
+others,wording 2,setx,z0,1,2.7,1
+others,wording 2,setx,z1,1,0.9,1
+others,wording 2,setx,z2,1,0.5,1
+others,wording 2,setx,z3,1,0.6,1
+others,wording 2,setx,y1,1,7.0,3
+others,wording 2,setx,y2,1,0.1,1
+others,wording 2,setx,w51,1,3.0,2
+others,wording 2,setx,w6b,0,0.8,1
+others,wording 2,setx,v02,1,7.8,5
+others,wording 2,setx,z0,1,0.5,1
+others,wording 2,setx,z1,1,0.3,1
+others,wording 2,setx,z2,1,0.5,1
+others,wording 2,setx,z3,1,0.5,1
+others,wording 2,setx,y1,1,3.2,3
+others,wording 2,setx,y2,1,0.1,1
+others,wording 2,setx,w51,1,2.1,2
+others,wording 2,setx,w6b,0,2.0,1
+others,wording 2,setx,v02,0,3.3,4
+others,wording 2,setx,z0,0,0.9,1
+others,wording 2,setx,z1,1,0.8,1
+others,wording 2,setx,z2,1,0.5,1
+others,wording 2,setx,z3,1,1.9,1
+others,wording 2,setx,y1,1,3.9,3
+others,wording 2,setx,y2,1,0.1,1
+others,wording 2,setx,w51,1,2.3,2
+others,wording 2,setx,w6b,0,1.1,1
+others,wording 2,setx,v02,0,4.2,4
+others,wording 2,setx,z0,1,1.3,1
+others,wording 2,setx,z1,1,0.5,1
+others,wording 2,setx,z2,1,0.3,1
+others,wording 2,setx,z3,1,0.5,1
+others,wording 2,setx,y1,1,2.4,2
+others,wording 2,setx,y2,1,0.0,1
+others,wording 2,setx,w51,1,3.7,2
+others,wording 2,setx,w6b,0,1.3,1
+others,wording 2,setx,v02,1,13.8,7
+others,wording 2,setx,z0,1,0.4,1
+others,wording 2,setx,z1,0,1.6,1
+others,wording 2,setx,z2,1,0.3,1
+others,wording 2,setx,z3,1,0.6,1
+others,wording 2,setx,y1,1,2.4,3
+others,wording 2,setx,y2,1,0.1,1
+others,wording 2,setx,w51,1,1.9,2
+others,wording 2,setx,w6b,0,1.1,1
+others,wording 2,setx,v02,0,4.9,4
+others,wording 2,setx,z0,1,0.5,1
+others,wording 2,setx,z1,1,0.6,1
+others,wording 2,setx,z2,1,0.8,1
+others,wording 2,setx,z3,1,1.1,1
+others,wording 2,setx,y1,1,1.6,2
+others,wording 2,setx,y2,1,0.0,1
+others,wording 2,setx,w51,1,1.8,2
+others,wording 2,setx,w6b,1,1.3,1
+others,wording 2,setx,v02,0,2.9,4
+others,wording 2,setx,z0,1,0.6,1
+others,wording 2,setx,z1,1,1.0,1
+others,wording 2,setx,z2,1,0.4,1
+others,wording 2,setx,z3,1,0.9,1
+others,wording 2,setx,y1,1,2.1,2
+others,wording 2,setx,y2,1,0.1,1
+others,wording 2,setx,w51,1,2.2,2
+others,wording 2,setx,w6b,0,3.0,2
+others,wording 2,setx,v02,0,2.8,4
+others,wording 2,setx,z0,1,0.6,1
+others,wording 2,setx,z1,1,0.3,1
+others,wording 2,setx,z2,1,0.8,1
+others,wording 2,setx,z3,0,4.3,1
+others,wording 2,setx,y1,1,2.6,3
+others,wording 2,setx,y2,1,0.1,1
+others,wording 3,setx,w51,0,3.1,1
+others,wording 3,setx,w6b,0,2.6,1
+others,wording 3,setx,v02,1,12.4,6
+others,wording 3,setx,z0,1,0.9,1
+others,wording 3,setx,z1,0,5.5,2
+others,wording 3,setx,z2,1,0.7,1
+others,wording 3,setx,z3,1,0.6,1
+others,wording 3,setx,y1,1,3.6,2
+others,wording 3,setx,y2,1,0.0,1
+others,wording 3,setx,w51,1,4.4,2
+others,wording 3,setx,w6b,1,1.0,1
+others,wording 3,setx,v02,0,3.5,4
+others,wording 3,setx,z0,1,0.8,1
+others,wording 3,setx,z1,1,1.0,1
+others,wording 3,setx,z2,1,0.4,1
+others,wording 3,setx,z3,1,0.8,1
+others,wording 3,setx,y1,1,2.7,2
+others,wording 3,setx,y2,1,0.0,1
+others,wording 3,setx,w51,0,7.0,6
+others,wording 3,setx,w6b,1,1.0,1
+others,wording 3,setx,v02,0,4.0,4
+others,wording 3,setx,z0,1,0.4,1
+others,wording 3,setx,z1,0,1.8,1
+others,wording 3,setx,z2,1,0.3,1
+others,wording 3,setx,z3,0,3.9,1
+others,wording 3,setx,y1,1,2.0,2
+others,wording 3,setx,y2,1,0.0,1
+others,wording 3,setx,w51,1,2.0,2
+others,wording 3,setx,w6b,1,1.2,1
+others,wording 3,setx,v02,0,4.1,4
+others,wording 3,setx,z0,1,0.9,1
+others,wording 3,setx,z1,0,1.0,1
+others,wording 3,setx,z2,1,0.3,1
+others,wording 3,setx,z3,1,1.0,1
+others,wording 3,setx,y1,1,3.1,3
+others,wording 3,setx,y2,1,0.0,1
+others,wording 3,setx,w51,1,3.3,2
+others,wording 3,setx,w6b,0,1.0,1
+others,wording 3,setx,v02,0,3.3,4
+others,wording 3,setx,z0,1,1.0,1
+others,wording 3,setx,z1,0,1.3,1
+others,wording 3,setx,z2,1,0.4,1
+others,wording 3,setx,z3,1,0.4,1
+others,wording 3,setx,y1,1,1.8,2
+others,wording 3,setx,y2,1,0.0,1
+others,wording 3,setx,w51,1,3.6,2
+others,wording 3,setx,w6b,1,2.2,1
+others,wording 3,setx,v02,0,4.4,4
+others,wording 3,setx,z0,1,1.2,1
+others,wording 3,setx,z1,0,0.6,1
+others,wording 3,setx,z2,1,0.2,1
+others,wording 3,setx,z3,1,0.9,1
+others,wording 3,setx,y1,1,3.7,3
+others,wording 3,setx,y2,1,0.0,1
+others,wording 3,setx,w51,1,2.6,2
+others,wording 3,setx,w6b,1,1.3,1
+others,wording 3,setx,v02,0,3.6,4
+others,wording 3,setx,z0,1,0.6,1
+others,wording 3,setx,z1,0,1.6,1
+others,wording 3,setx,z2,1,0.3,1
+others,wording 3,setx,z3,1,0.7,1
+others,wording 3,setx,y1,1,3.1,2
+others,wording 3,setx,y2,1,0.1,1
+others,wording 3,setx,w51,0,6.6,6
+others,wording 3,setx,w6b,1,0.7,1
+others,wording 3,setx,v02,0,2.3,4
+others,wording 3,setx,z0,1,0.5,1
+others,wording 3,setx,z1,1,0.7,1
+others,wording 3,setx,z2,1,0.4,1
+others,wording 3,setx,z3,1,0.4,1
+others,wording 3,setx,y1,1,1.6,2
+others,wording 3,setx,y2,1,0.0,1
+others,wording 4,setx,w51,1,2.8,2
+others,wording 4,setx,w6b,0,1.1,1
+others,wording 4,setx,v02,1,7.8,4
+others,wording 4,setx,z0,1,1.7,1
+others,wording 4,setx,z1,0,5.0,2
+others,wording 4,setx,z2,1,0.2,1
+others,wording 4,setx,z3,1,0.6,1
+others,wording 4,setx,y1,1,5.8,3
+others,wording 4,setx,y2,1,0.0,1
+others,wording 4,setx,w51,1,3.5,2
+others,wording 4,setx,w6b,1,1.2,1
+others,wording 4,setx,v02,1,8.3,4
+others,wording 4,setx,z0,1,0.6,1
+others,wording 4,setx,z1,0,1.2,1
+others,wording 4,setx,z2,1,0.1,1
+others,wording 4,setx,z3,1,0.5,1
+others,wording 4,setx,y1,1,2.6,2
+others,wording 4,setx,y2,1,0.0,1
+others,wording 4,setx,w51,1,3.0,2
+others,wording 4,setx,w6b,1,0.7,1
+others,wording 4,setx,v02,0,5.4,4
+others,wording 4,setx,z0,1,0.6,1
+others,wording 4,setx,z1,1,1.0,1
+others,wording 4,setx,z2,1,0.2,1
+others,wording 4,setx,z3,1,0.9,1
+others,wording 4,setx,y1,1,1.8,2
+others,wording 4,setx,y2,1,0.1,1
+others,wording 4,setx,w51,0,5.2,6
+others,wording 4,setx,w6b,0,1.3,1
+others,wording 4,setx,v02,1,6.3,4
+others,wording 4,setx,z0,0,0.9,1
+others,wording 4,setx,z1,0,1.3,1
+others,wording 4,setx,z2,1,0.1,1
+others,wording 4,setx,z3,1,0.6,1
+others,wording 4,setx,y1,1,3.6,3
+others,wording 4,setx,y2,1,0.1,1
+others,wording 4,setx,w51,1,2.4,2
+others,wording 4,setx,w6b,0,2.0,1
+others,wording 4,setx,v02,0,6.2,4
+others,wording 4,setx,z0,1,0.6,1
+others,wording 4,setx,z1,0,1.0,1
+others,wording 4,setx,z2,1,0.1,1
+others,wording 4,setx,z3,1,0.5,1
+others,wording 4,setx,y1,1,1.9,2
+others,wording 4,setx,y2,1,0.1,1
+others,wording 4,setx,w51,0,6.6,6
+others,wording 4,setx,w6b,1,1.2,1
+others,wording 4,setx,v02,1,6.5,4
+others,wording 4,setx,z0,1,0.5,1
+others,wording 4,setx,z1,1,0.7,1
+others,wording 4,setx,z2,1,0.4,1
+others,wording 4,setx,z3,1,0.8,1
+others,wording 4,setx,y1,1,2.0,2
+others,wording 4,setx,y2,1,0.0,1
+others,wording 4,setx,w51,0,6.9,6
+others,wording 4,setx,w6b,0,1.1,1
+others,wording 4,setx,v02,0,5.4,4
+others,wording 4,setx,z0,0,1.0,1
+others,wording 4,setx,z1,1,1.0,1
+others,wording 4,setx,z2,1,0.3,1
+others,wording 4,setx,z3,1,0.5,1
+others,wording 4,setx,y1,1,1.7,2
+others,wording 4,setx,y2,1,0.0,1
+others,wording 4,setx,w51,1,2.3,2
+others,wording 4,setx,w6b,0,0.8,1
+others,wording 4,setx,v02,0,3.5,4
+others,wording 4,setx,z0,1,0.6,1
+others,wording 4,setx,z1,0,2.3,2
+others,wording 4,setx,z2,1,0.1,1
+others,wording 4,setx,z3,1,0.5,1
+others,wording 4,setx,y1,1,2.9,2
+others,wording 4,setx,y2,1,0.0,1
+others,wording 5,setx,w51,1,4.0,2
+others,wording 5,setx,w6b,1,1.2,1
+others,wording 5,setx,v02,0,4.6,4
+others,wording 5,setx,z0,1,3.1,1
+others,wording 5,setx,z1,1,0.6,1
+others,wording 5,setx,z2,1,0.2,1
+others,wording 5,setx,z3,1,0.4,1
+others,wording 5,setx,y1,1,4.1,2
+others,wording 5,setx,y2,1,0.0,1
+others,wording 5,setx,w51,1,3.6,2
+others,wording 5,setx,w6b,1,0.7,1
+others,wording 5,setx,v02,0,3.1,4
+others,wording 5,setx,z0,1,0.1,1
+others,wording 5,setx,z1,1,0.6,1
+others,wording 5,setx,z2,1,0.1,1
+others,wording 5,setx,z3,1,1.2,1
+others,wording 5,setx,y1,1,3.4,2
+others,wording 5,setx,y2,1,0.0,1
+others,wording 5,setx,w51,1,2.3,2
+others,wording 5,setx,w6b,1,0.3,1
+others,wording 5,setx,v02,1,8.1,4
+others,wording 5,setx,z0,1,0.4,1
+others,wording 5,setx,z1,1,0.4,1
+others,wording 5,setx,z2,1,0.4,1
+others,wording 5,setx,z3,1,1.5,1
+others,wording 5,setx,y1,1,1.8,2
+others,wording 5,setx,y2,1,0.0,1
+others,wording 5,setx,w51,0,8.3,6
+others,wording 5,setx,w6b,1,0.8,1
+others,wording 5,setx,v02,1,7.2,4
+others,wording 5,setx,z0,1,0.2,1
+others,wording 5,setx,z1,1,0.6,1
+others,wording 5,setx,z2,1,0.1,1
+others,wording 5,setx,z3,1,0.6,1
+others,wording 5,setx,y1,1,1.3,2
+others,wording 5,setx,y2,1,0.0,1
+others,wording 5,setx,w51,1,3.0,2
+others,wording 5,setx,w6b,1,0.5,1
+others,wording 5,setx,v02,0,2.6,4
+others,wording 5,setx,z0,1,0.2,1
+others,wording 5,setx,z1,1,0.5,1
+others,wording 5,setx,z2,1,0.7,1
+others,wording 5,setx,z3,1,0.4,1
+others,wording 5,setx,y1,1,1.8,2
+others,wording 5,setx,y2,1,0.1,1
+others,wording 5,setx,w51,1,3.6,2
+others,wording 5,setx,w6b,1,0.3,1
+others,wording 5,setx,v02,0,4.7,4
+others,wording 5,setx,z0,1,0.2,1
+others,wording 5,setx,z1,1,0.3,1
+others,wording 5,setx,z2,1,0.1,1
+others,wording 5,setx,z3,1,0.5,1
+others,wording 5,setx,y1,1,1.6,2
+others,wording 5,setx,y2,1,0.1,1
+others,wording 5,setx,w51,0,9.1,6
+others,wording 5,setx,w6b,1,0.8,1
+others,wording 5,setx,v02,0,3.5,4
+others,wording 5,setx,z0,1,0.1,1
+others,wording 5,setx,z1,1,0.4,1
+others,wording 5,setx,z2,1,0.2,1
+others,wording 5,setx,z3,1,0.5,1
+others,wording 5,setx,y1,1,2.3,2
+others,wording 5,setx,y2,1,0.1,1
+others,wording 5,setx,w51,1,3.1,2
+others,wording 5,setx,w6b,1,0.3,1
+others,wording 5,setx,v02,0,4.2,4
+others,wording 5,setx,z0,1,0.1,1
+others,wording 5,setx,z1,1,0.3,1
+others,wording 5,setx,z2,1,0.2,1
+others,wording 5,setx,z3,1,1.4,1
+others,wording 5,setx,y1,1,1.6,2
+others,wording 5,setx,y2,1,0.0,1
+others,"wording 5, installed",setx,w51,1,3.0,2
+others,"wording 5, installed",setx,z0,1,0.1,1
+others,"wording 5, installed",setx,z3,1,0.4,1
+others,"wording 5, installed",setx,w51,0,6.6,6
+others,"wording 5, installed",setx,z0,1,0.2,1
+others,"wording 5, installed",setx,z3,1,0.4,1
+others,"wording 5, installed",setx,w51,1,2.6,2
+others,"wording 5, installed",setx,z0,1,0.2,1
+others,"wording 5, installed",setx,z3,1,0.5,1
+others,"wording 5, installed",setx,w51,1,1.9,2
+others,"wording 5, installed",setx,z0,1,0.1,1
+others,"wording 5, installed",setx,z3,1,0.6,1
+others,"wording 5, installed",setx,w51,1,1.9,2
+others,"wording 5, installed",setx,z0,1,0.2,1
+others,"wording 5, installed",setx,z3,1,0.4,1
+others,"wording 5, installed",setx,w6b,1,1.7,1
+others,"wording 5, installed",setx,z1,1,0.7,1
+others,"wording 5, installed",setx,y1,1,1.3,2
+others,"wording 5, installed",setx,w6b,1,0.3,1
+others,"wording 5, installed",setx,z1,1,0.3,1
+others,"wording 5, installed",setx,y1,1,2.2,2
+others,"wording 5, installed",setx,w6b,1,0.3,1
+others,"wording 5, installed",setx,z1,1,0.3,1
+others,"wording 5, installed",setx,y1,1,1.5,2
+others,"wording 5, installed",setx,w6b,1,0.2,1
+others,"wording 5, installed",setx,z1,1,0.3,1
+others,"wording 5, installed",setx,y1,1,1.7,2
+others,"wording 5, installed",setx,w6b,1,0.3,1
+others,"wording 5, installed",setx,z1,1,0.3,1
+others,"wording 5, installed",setx,y1,1,1.5,2
+others,"wording 5, installed",setx,v02,1,7.3,4
+others,"wording 5, installed",setx,z2,1,0.1,1
+others,"wording 5, installed",setx,y2,1,0.0,1
+others,"wording 5, installed",setx,v02,0,2.4,4
+others,"wording 5, installed",setx,z2,1,0.1,1
+others,"wording 5, installed",setx,y2,1,0.0,1
+others,"wording 5, installed",setx,v02,1,3.2,5
+others,"wording 5, installed",setx,z2,1,0.2,1
+others,"wording 5, installed",setx,y2,1,0.0,1
+others,"wording 5, installed",setx,v02,0,2.2,4
+others,"wording 5, installed",setx,z2,1,0.1,1
+others,"wording 5, installed",setx,y2,1,0.0,1
+others,"wording 5, installed",setx,v02,0,2.2,4
+others,"wording 5, installed",setx,z2,1,0.1,1
+others,"wording 5, installed",setx,y2,1,0.0,1
+others,told that the button has changed,set5,v01,1,2.3,3
+others,told that the button has changed,set5,v03,1,2.1,2
+others,told that the button has changed,set5,v05,1,9.8,4
+others,told that the button has changed,set5,v07,1,2.9,2
+others,told that the button has changed,set5,v01,1,1.6,3
+others,told that the button has changed,set5,v03,1,2.2,4
+others,told that the button has changed,set5,v05,1,11.8,5
+others,told that the button has changed,set5,v07,1,1.8,2
+others,told that the button has changed,set5,v01,1,1.1,3
+others,told that the button has changed,set5,v03,1,2.2,3
+others,told that the button has changed,set5,v05,1,8.1,4
+others,told that the button has changed,set5,v07,1,1.4,2
+others,told that the button has changed,set5,v01,1,1.4,3
+others,told that the button has changed,set5,v03,1,2.6,3
+others,told that the button has changed,set5,v05,1,6.5,4
+others,told that the button has changed,set5,v07,1,1.4,2
+others,told that the button has changed,set5,v01,1,1.3,3
+others,told that the button has changed,set5,v03,1,1.9,4
+others,told that the button has changed,set5,v05,1,7.2,5
+others,told that the button has changed,set5,v07,1,1.2,2
+others,told that the button has changed,set5,v02,1,6.9,4
+others,told that the button has changed,set5,v04,1,4.4,4
+others,told that the button has changed,set5,v06,1,4.2,3
+others,told that the button has changed,set5,v02,1,6.6,4
+others,told that the button has changed,set5,v04,1,3.4,4
+others,told that the button has changed,set5,v06,1,4.3,3
+others,told that the button has changed,set5,v02,1,5.5,4
+others,told that the button has changed,set5,v04,1,2.6,4
+others,told that the button has changed,set5,v06,1,3.0,3
+others,told that the button has changed,set5,v02,1,4.3,4
+others,told that the button has changed,set5,v04,1,2.4,4
+others,told that the button has changed,set5,v06,1,2.5,3
+others,told that the button has changed,set5,v02,1,5.9,4
+others,told that the button has changed,set5,v04,1,2.3,4
+others,told that the button has changed,set5,v06,1,2.2,3
+everyday,final,set4,w01,1,6.6,2
+everyday,final,set4,w03,1,4.6,2
+everyday,final,set4,w05,1,7.1,2
+everyday,final,set4,w10,1,3.7,2
+everyday,final,set4,w12,1,15.5,4
+everyday,final,set4,w20,1,12.3,4
+everyday,final,set4,w22,1,17.2,4
+everyday,final,set4,w24,0,13.7,6
+everyday,final,set4,w26,1,14.2,4
+everyday,final,set4,w30,1,4.1,2
+everyday,final,set4,w32,1,5.2,2
+everyday,final,set4,w34,1,56.4,12
+everyday,final,set4,w36,1,6.6,3
+everyday,final,set4,w41,1,0.1,1
+everyday,final,set4,w43,1,5.1,3
+everyday,final,set4,w50,1,4.6,2
+everyday,final,set4,w6a,1,2.6,1
+everyday,final,set4,w6c,1,0.9,1
+everyday,final,set4,w6e,1,2.4,1
+everyday,final,set4,w6g,1,4.1,1
+everyday,final,set4,w6i,1,3.5,1
+everyday,final,set4,w6k,1,1.6,1
+everyday,final,set4,w70,1,15.0,4
+everyday,final,set4,w02,1,4.0,2
+everyday,final,set4,w04,1,4.4,2
+everyday,final,set4,w06,1,6.9,2
+everyday,final,set4,w11,1,12.9,5
+everyday,final,set4,w13,1,13.5,6
+everyday,final,set4,w21,1,14.5,5
+everyday,final,set4,w23,1,12.9,4
+everyday,final,set4,w25,1,24.6,7
+everyday,final,set4,w27,1,8.5,1
+everyday,final,set4,w31,1,4.4,2
+everyday,final,set4,w33,0,4.6,3
+everyday,final,set4,w35,1,12.5,4
+everyday,final,set4,w40,1,9.9,5
+everyday,final,set4,w42,1,9.4,2
+everyday,final,set4,w44,1,0.0,3
+everyday,final,set4,w51,1,5.2,2
+everyday,final,set4,w6b,1,1.3,1
+everyday,final,set4,w6d,1,1.1,1
+everyday,final,set4,w6f,1,1.8,1
+everyday,final,set4,w6h,1,1.5,1
+everyday,final,set4,w6j,1,1.4,1
+everyday,final,set4,w6l,1,0.5,1
+everyday,final,set4,w71,1,2.5,1
+everyday,final,set5,v01,1,4.1,3
+everyday,final,set5,v02,1,10.9,4
+everyday,final,set5,v03,1,3.4,3
+everyday,final,set5,v04,1,8.3,4
+everyday,final,set5,v05,1,15.4,5
+everyday,final,set5,v06,1,6.9,3
+everyday,final,set5,v07,1,5.4,2
+everyday,final,set5,x01,1,9.9,4
+everyday,final,set5,x02,1,11.7,4
+everyday,final,set5,x03,1,15.9,5
+everyday,final,set5,x04,0,10.1,2
+everyday,final,set5,x05,1,14.3,4
+everyday,final,set5,x06,1,22.0,5
+everyday,final,set5,x07,1,13.9,4
+everyday,final,set5,x08,1,10.7,4
+everyday,final,set5,y01,1,23.4,6
+everyday,final,set5,y02,1,9.9,2
+everyday,final,set5,y03,1,1.9,1
+everyday,final,set5,y04,1,17.7,6
+everyday,final,set5,y05,1,15.5,5
+everyday,final,set5,z01,1,11.3,4
+everyday,final,set5,z02,1,7.4,2
+everyday,final,set5,z03,1,1.3,1
+everyday,final,set5,z04,1,9.3,3
+everyday,final,set5,z05,1,15.9,4
+everyday,final,set5,z06,1,19.1,9
+everyday,final,set5,n01,1,1.7,1
+everyday,final,set5,n02,1,5.6,2
+everyday,final,set5,n03,1,6.8,3
+everyday,final,set5,n04,1,6.8,3
+everyday,final,set5,n05,1,9.6,5
+everyday,final,set5,n06,1,6.5,3
+everyday,final,set5,m01,1,24.0,14
+everyday,final,set5,m02,1,6.5,3
+everyday,final,set5,m03,1,3.0,2
+everyday,final,set5,m04,1,1.6,1
+everyday,final,set5,s01,1,4.9,4
+everyday,final,set5,s02,1,1.2,1
+everyday,final,set5,s03,1,0.8,1
+everyday,final,set5,s04,1,10.2,6
+everyday,final,set5,s05,1,7.5,2
+everyday,final,set6,A1,1,24.5,10
+everyday,final,set6,A3,1,15.5,5
+everyday,final,set6,A5,1,15.5,6
+everyday,final,set6,A7,1,16.5,5
+everyday,final,set6,B2,1,42.9,8
+everyday,final,set6,B4,1,32.8,9
+everyday,final,set6,C1,0,120.7,1
+everyday,final,set6,C3,1,24.8,8
+everyday,final,set6,D1,1,13.4,7
+everyday,final,set6,D3,1,22.5,7
+everyday,final,set6,E1,1,13.7,8
+everyday,final,set6,E3,1,15.6,10
+everyday,final,set6,E5,1,24.5,12
+everyday,final,set6,F2,1,6.8,3
+everyday,final,set6,F4,1,8.9,4
+everyday,final,set6,G2,1,58.4,31
+everyday,final,set6,H2,1,25.4,20
+everyday,final,set6,H4,1,4.2,4
+everyday,final,set6,I1,1,4.2,3
+everyday,final,set6,I3,1,0.6,1
+everyday,final,set6,I5,1,4.0,5
+everyday,final,set6,A2,1,33.2,9
+everyday,final,set6,A4,1,26.6,9
+everyday,final,set6,A6,1,10.1,3
+everyday,final,set6,B1,1,11.8,5
+everyday,final,set6,B3,1,15.7,6
+everyday,final,set6,B5,1,44.5,12
+everyday,final,set6,C2,1,18.5,4
+everyday,final,set6,C4,1,7.5,2
+everyday,final,set6,D2,1,29.8,9
+everyday,final,set6,D4,1,11.5,5
+everyday,final,set6,E2,1,16.8,6
+everyday,final,set6,E4,1,9.5,4
+everyday,final,set6,F1,1,11.0,6
+everyday,final,set6,F3,1,9.8,4
+everyday,final,set6,G1,1,43.4,6
+everyday,final,set6,H1,1,7.4,4
+everyday,final,set6,H3,1,11.1,4
+everyday,final,set6,H5,0,60.1,0
+everyday,final,set6,I2,1,16.5,10
+everyday,final,set6,I4,1,0.9,1
+everyday,before,set4,w01,1,8.0,2
+everyday,before,set4,w03,1,5.3,2
+everyday,before,set4,w05,1,7.7,2
+everyday,before,set4,w10,1,6.7,3
+everyday,before,set4,w12,1,13.3,4
+everyday,before,set4,w20,1,4.1,2
+everyday,before,set4,w22,1,8.8,2
+everyday,before,set4,w24,0,17.2,3
+everyday,before,set4,w26,1,12.9,3
+everyday,before,set4,w30,1,4.4,2
+everyday,before,set4,w32,1,13.9,4
+everyday,before,set4,w34,1,19.2,5
+everyday,before,set4,w36,1,11.4,3
+everyday,before,set4,w41,1,0.1,1
+everyday,before,set4,w43,1,3.1,2
+everyday,before,set4,w50,1,5.2,2
+everyday,before,set4,w6a,1,4.1,1
+everyday,before,set4,w6c,1,1.0,1
+everyday,before,set4,w6e,1,1.7,1
+everyday,before,set4,w6g,1,0.8,1
+everyday,before,set4,w6i,1,5.9,1
+everyday,before,set4,w6k,1,0.9,1
+everyday,before,set4,w02,1,5.0,2
+everyday,before,set4,w04,1,8.3,2
+everyday,before,set4,w06,1,6.4,2
+everyday,before,set4,w11,1,9.8,4
+everyday,before,set4,w13,1,21.8,6
+everyday,before,set4,w21,1,12.5,3
+everyday,before,set4,w23,1,5.4,2
+everyday,before,set4,w25,1,25.8,5
+everyday,before,set4,w27,1,6.8,1
+everyday,before,set4,w31,1,4.1,2
+everyday,before,set4,w33,1,1.1,1
+everyday,before,set4,w35,1,7.2,2
+everyday,before,set4,w40,1,14.5,3
+everyday,before,set4,w42,1,12.1,2
+everyday,before,set4,w44,1,0.0,3
+everyday,before,set4,w51,1,7.2,2
+everyday,before,set4,w6b,1,1.4,1
+everyday,before,set4,w6d,1,0.8,1
+everyday,before,set4,w6f,1,2.6,1
+everyday,before,set4,w6h,1,1.3,1
+everyday,before,set4,w6j,0,2.9,1
+everyday,before,set4,w6l,1,0.7,1
+everyday,before,set4,w71,1,2.6,1
+everyday,before,set4,w70,1,12.9,4
+everyday,before,set5,v01,1,8.7,3
+everyday,before,set5,v03,1,6.9,3
+everyday,before,set5,v05,1,20.3,4
+everyday,before,set5,v07,1,3.6,2
+everyday,before,set5,x02,1,4.6,2
+everyday,before,set5,x04,1,13.1,2
+everyday,before,set5,x06,1,16.5,3
+everyday,before,set5,x08,1,11.3,4
+everyday,before,set5,y02,1,58.7,11
+everyday,before,set5,y04,0,21.6,6
+everyday,before,set5,v02,1,20.9,4
+everyday,before,set5,v04,1,8.5,4
+everyday,before,set5,v06,1,8.0,3
+everyday,before,set5,x01,1,5.3,2
+everyday,before,set5,x03,1,11.2,4
+everyday,before,set5,x05,1,5.4,2
+everyday,before,set5,x07,1,9.2,4
+everyday,before,set5,y01,1,18.1,5
+everyday,before,set5,y03,1,3.9,1
+everyday,before,set5,y05,1,18.0,5
+everyday,before,set5,z02,1,7.5,2
+everyday,before,set5,z04,1,12.4,3
+everyday,before,set5,z06,1,22.3,6
+everyday,before,set5,n02,1,8.9,2
+everyday,before,set5,z03,1,0.9,1
+everyday,before,set5,n01,1,2.1,1
+everyday,before,set5,z01,1,9.9,4
+everyday,before,set5,n03,1,8.1,3
+everyday,before,set5,n05,1,8.1,4
+everyday,before,set5,s03,1,0.4,1
+everyday,before,set5,m03,1,3.7,2
+everyday,before,set5,s01,1,7.9,4
+everyday,before,set5,s05,1,6.4,1
+everyday,before,set5,m01,1,12.0,2
+everyday,before,set5,n04,1,10.4,4
+everyday,before,set5,m04,1,3.7,1
+everyday,before,set5,s02,1,4.3,1
+everyday,before,set5,m02,1,10.5,3
+everyday,before,set5,n06,1,12.0,3
+everyday,before,set5,s04,1,14.5,5
+everyday,before,set5,z05,1,48.9,17
+everyday,before,set6,A1,1,31.3,8
+everyday,before,set6,A3,1,17.0,5
+everyday,before,set6,A5,1,26.3,6
+everyday,before,set6,A7,1,9.1,3
+everyday,before,set6,B2,1,40.2,8
+everyday,before,set6,B4,1,38.8,10
+everyday,before,set6,A2,1,36.7,7
+everyday,before,set6,A4,1,12.9,5
+everyday,before,set6,A6,1,8.3,3
+everyday,before,set6,B1,1,13.1,5
+everyday,before,set6,B3,1,25.8,6
+everyday,before,set6,B5,1,26.7,4
+everyday,before,set6,C2,1,26.5,5
+everyday,before,set6,C4,1,7.6,2
+everyday,before,set6,D1,1,18.0,6
+everyday,before,set6,C3,1,23.4,8
+everyday,before,set6,E1,1,18.2,8
+everyday,before,set6,F2,1,9.7,3
+everyday,before,set6,D3,1,40.5,10
+everyday,before,set6,F4,1,17.6,3
+everyday,before,set6,E5,1,44.5,10
+everyday,before,set6,G2,1,19.3,6
+everyday,before,set6,C1,1,88.3,26
+everyday,before,set6,H4,1,16.5,4
+everyday,before,set6,I3,1,1.7,1
+everyday,before,set6,E3,1,70.5,16
+everyday,before,set6,I5,1,7.1,3
+everyday,before,set6,D4,1,10.5,3
+everyday,before,set6,I1,0,34.0,11
+everyday,before,set6,E4,1,9.4,4
+everyday,before,set6,E2,1,17.8,6
+everyday,before,set6,D2,1,29.2,9
+everyday,before,set6,F3,1,9.8,4
+everyday,before,set6,F1,1,19.5,7
+everyday,before,set6,H1,1,10.6,4
+everyday,before,set6,G1,1,35.9,4
+everyday,before,set6,H3,1,29.7,10
+everyday,before,set6,I4,1,1.9,1
+everyday,before,set6,I2,1,23.4,9
+everyday,before,set6,H2,1,99.7,30
+everyday,before,set6,H5,0,90.1,0

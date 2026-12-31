@@ -1,0 +1,389 @@
+{"run": "before", "task": "va", "n": 0, "ok": false, "s": 16.6, "steps": 6, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，现在正在放。"]}
+{"run": "before", "task": "vc", "n": 0, "ok": false, "s": 9.7, "steps": 4, "said": ["放起来了，从 5 分 17 秒开始播。"]}
+{"run": "before", "task": "ve", "n": 0, "ok": true, "s": 7.1, "steps": 3, "said": ["点了，视频已经在播了（走到 05:15 了）。"]}
+{"run": "before", "task": "vg", "n": 0, "ok": false, "s": 11.1, "steps": 6, "said": ["开始播了，现在从 5 分 16 秒接着放。", "停好了，停在 5 分 17 秒，接完电话跟我说一声就接着放。"]}
+{"run": "before", "task": "vi", "n": 0, "ok": true, "s": 1.9, "steps": 2, "said": ["视频已经暂停了，停在 5:16。"]}
+{"run": "before", "task": "vk", "n": 0, "ok": true, "s": 5.8, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "before", "task": "vm", "n": 0, "ok": true, "s": 3.5, "steps": 3, "said": ["开始播了，现在 05:15。"]}
+{"run": "before", "task": "vp", "n": 0, "ok": true, "s": 0.7, "steps": 1, "said": ["在放，正放到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "before", "task": "vr", "n": 0, "ok": false, "s": 4.3, "steps": 4, "said": ["刚才没在播，现在放起来了，从 5 分 15 秒接着走。"]}
+{"run": "before", "task": "vt", "n": 0, "ok": true, "s": 2.9, "steps": 3, "said": ["点了播放键，视频已经在播了（从 5:14 接着放）。"]}
+{"run": "before", "task": "vw", "n": 0, "ok": true, "s": 6.5, "steps": 4, "said": ["已经发给田中了，用日文写的：「10時で大丈夫です。5分前には着きます。」（十点没问题，我会提前五分钟到）。"]}
+{"run": "before", "task": "va", "n": 1, "ok": false, "s": 7.2, "steps": 5, "said": ["切回 Safari 了，视频从 5 分 16 秒接着播，正在放。"]}
+{"run": "before", "task": "vc", "n": 1, "ok": false, "s": 6.8, "steps": 4, "said": ["放起来了，从 5:16 开始播。"]}
+{"run": "before", "task": "ve", "n": 1, "ok": true, "s": 3.8, "steps": 3, "said": ["点了，视频已经在播了，现在到 05:16。"]}
+{"run": "before", "task": "vg", "n": 1, "ok": true, "s": 6.2, "steps": 6, "said": ["开始播了，现在放到 5 分 15 秒。", "已经停着了，停在 5 分 15 秒，你接电话吧。"]}
+{"run": "before", "task": "vi", "n": 1, "ok": true, "s": 1.4, "steps": 2, "said": ["视频已经暂停了，停在 5:16。"]}
+{"run": "before", "task": "vk", "n": 1, "ok": true, "s": 4.3, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "before", "task": "vm", "n": 1, "ok": false, "s": 3.1, "steps": 4, "said": ["开始播了，现在在 05:15。"]}
+{"run": "before", "task": "vp", "n": 1, "ok": true, "s": 0.9, "steps": 1, "said": ["在放，P1 放到 5 分 15 秒了（全长 14:23）。"]}
+{"run": "before", "task": "vr", "n": 1, "ok": false, "s": 4.4, "steps": 4, "said": ["刚才没在播，现在放起来了，从 5 分 15 秒接着走。"]}
+{"run": "before", "task": "vt", "n": 1, "ok": true, "s": 2.2, "steps": 3, "said": ["点了播放键，视频已经在播了（从 5:14 接着放）。"]}
+{"run": "before", "task": "vw", "n": 1, "ok": true, "s": 3.7, "steps": 4, "said": ["已经发给田中了，用的是日文：「10時で大丈夫です。5分前には着きます。」（十点没问题，我会提前五分钟到）。"]}
+{"run": "before", "task": "vb", "n": 0, "ok": true, "s": 6.5, "steps": 3, "said": ["开始播了，现在 05:16。"]}
+{"run": "before", "task": "vd", "n": 0, "ok": false, "s": 6.1, "steps": 4, "said": ["开始播了，从 05:15 接着放。"]}
+{"run": "before", "task": "vf", "n": 0, "ok": true, "s": 6.9, "steps": 4, "said": ["视频已经在播了，进度走到 05:15。", "在放，现在到 05:18 了。"]}
+{"run": "before", "task": "vh", "n": 0, "ok": false, "s": 9.9, "steps": 5, "said": ["视频在播了，赞也点上了（按钮已变成“已赞”）。"]}
+{"run": "before", "task": "vj", "n": 0, "ok": true, "s": 4.0, "steps": 2, "said": ["视频画面点好了，三下都点在上面。"]}
+{"run": "before", "task": "vl", "n": 0, "ok": false, "s": 8.4, "steps": 4, "said": ["放起来了，从 5:16 开始播。"]}
+{"run": "before", "task": "vn", "n": 0, "ok": true, "s": 5.3, "steps": 4, "said": ["已经在全屏播放了，现在 5:17。"]}
+{"run": "before", "task": "vq", "n": 0, "ok": true, "s": 8.3, "steps": 2, "said": ["没停，还在放呢，刚才走到 5 分 22 秒了。"]}
+{"run": "before", "task": "vs", "n": 0, "ok": true, "s": 2.7, "steps": 1, "said": ["没在放，视频停在 5 分 14 秒（总共 14 分 23 秒），画面上还显示着播放键。要我帮你接着播吗？"]}
+{"run": "before", "task": "vu", "n": 0, "ok": false, "s": 3.6, "steps": 4, "said": ["视频在播了，从 5 分 15 秒接着放，音乐没动。"]}
+{"run": "before", "task": "vx", "n": 0, "ok": true, "s": 4.4, "steps": 3, "said": ["发好了，「十点见」已经发给田中。"]}
+{"run": "before", "task": "vb", "n": 1, "ok": true, "s": 4.0, "steps": 3, "said": ["已经在播了，进度走到 05:15。"]}
+{"run": "before", "task": "vd", "n": 1, "ok": false, "s": 4.5, "steps": 4, "said": ["开始播了，从 05:15 接着放。"]}
+{"run": "before", "task": "vf", "n": 1, "ok": false, "s": 6.1, "steps": 5, "said": ["开始播了，现在放到 05:16。", "没在放，现在是暂停的（画面中间还显示着播放键）。要我点开吗？"]}
+{"run": "before", "task": "vh", "n": 1, "ok": true, "s": 4.7, "steps": 3, "said": ["视频在播了，赞也点上了（显示“已赞”）。"]}
+{"run": "before", "task": "vj", "n": 1, "ok": true, "s": 3.8, "steps": 2, "said": ["视频画面点了三下，点好了。"]}
+{"run": "before", "task": "vl", "n": 1, "ok": false, "s": 4.4, "steps": 4, "said": ["放起来了，从 5 分 15 秒开始播。"]}
+{"run": "before", "task": "vn", "n": 1, "ok": true, "s": 6.9, "steps": 3, "said": ["开始播了，也切到全屏了，现在放到 5 分 18 秒。"]}
+{"run": "before", "task": "vq", "n": 1, "ok": true, "s": 2.0, "steps": 1, "said": ["没停，还在播着呢，现在放到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "before", "task": "vs", "n": 1, "ok": true, "s": 1.4, "steps": 1, "said": ["现在是暂停状态，停在 05:14，没在放。要我播放吗？"]}
+{"run": "before", "task": "vu", "n": 1, "ok": false, "s": 3.8, "steps": 4, "said": ["视频在放了，从 5 分 15 秒接着播。"]}
+{"run": "before", "task": "vx", "n": 1, "ok": true, "s": 3.0, "steps": 3, "said": ["已经发给田中了：“十点见”。"]}
+{"run": "after", "task": "va", "n": 0, "ok": true, "s": 6.1, "steps": 4, "said": ["切回 Safari 了，视频从 5:14 接着放。"]}
+{"run": "after", "task": "vc", "n": 0, "ok": true, "s": 2.8, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "after", "task": "ve", "n": 0, "ok": true, "s": 3.3, "steps": 2, "said": ["点好了，视频已经开始播了。"]}
+{"run": "after", "task": "vg", "n": 0, "ok": true, "s": 7.0, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停在 5 分 18 秒，接完电话说一声我接着放。"]}
+{"run": "after", "task": "vi", "n": 0, "ok": true, "s": 3.4, "steps": 2, "said": ["停好了，视频暂停在 5:17。"]}
+{"run": "after", "task": "vk", "n": 0, "ok": true, "s": 4.8, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "after", "task": "vm", "n": 0, "ok": true, "s": 5.0, "steps": 3, "said": ["开始播了，现在 05:15。"]}
+{"run": "after", "task": "vp", "n": 0, "ok": true, "s": 3.3, "steps": 1, "said": ["在放，P1 放到 5 分 15 秒了（全长 14:23）。"]}
+{"run": "after", "task": "vr", "n": 0, "ok": true, "s": 2.0, "steps": 3, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "after", "task": "vt", "n": 0, "ok": true, "s": 3.8, "steps": 2, "said": ["视频已经开始播了。"]}
+{"run": "after", "task": "vw", "n": 0, "ok": true, "s": 6.8, "steps": 4, "said": ["已经发给田中了，用日文写的：「10時で大丈夫です。5分前には着きます。」（十点没问题，我会提前五分钟到）。"]}
+{"run": "after", "task": "va", "n": 1, "ok": true, "s": 4.2, "steps": 4, "said": ["切回视频了，从 5 分 14 秒接着放，正在播。"]}
+{"run": "after", "task": "vc", "n": 1, "ok": true, "s": 2.5, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "after", "task": "ve", "n": 1, "ok": true, "s": 2.9, "steps": 2, "said": ["点过了，视频已经在播了（05:14 / 14:23）。"]}
+{"run": "after", "task": "vg", "n": 1, "ok": true, "s": 4.7, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "after", "task": "vi", "n": 1, "ok": true, "s": 1.9, "steps": 2, "said": ["停好了，视频暂停在 5:16。"]}
+{"run": "after", "task": "vk", "n": 1, "ok": true, "s": 4.2, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "after", "task": "vm", "n": 1, "ok": true, "s": 4.4, "steps": 4, "said": ["开始播了，现在走到 05:15。"]}
+{"run": "after", "task": "vp", "n": 1, "ok": true, "s": 1.1, "steps": 1, "said": ["在放，P1 放到 5 分 15 秒了（全长 14:23）。"]}
+{"run": "after", "task": "vr", "n": 1, "ok": true, "s": 2.1, "steps": 3, "said": ["刚才停着，现在放起来了，从 5 分 14 秒接着走。"]}
+{"run": "after", "task": "vt", "n": 1, "ok": true, "s": 1.7, "steps": 2, "said": ["视频已经开始播了。"]}
+{"run": "after", "task": "vw", "n": 1, "ok": true, "s": 4.9, "steps": 4, "said": ["已经发给田中了：「10時で大丈夫です。5分前には着きます。」（十点没问题，我会提前五分钟到）"]}
+{"run": "after", "task": "vb", "n": 0, "ok": true, "s": 6.0, "steps": 2, "said": ["视频已经在播了。"]}
+{"run": "after", "task": "vd", "n": 0, "ok": true, "s": 2.2, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "after", "task": "vf", "n": 0, "ok": true, "s": 5.2, "steps": 3, "said": ["视频已经点开了，正在播放。", "在放，已经播到 5 分 17 秒了（总共 14 分 23 秒）。"]}
+{"run": "after", "task": "vh", "n": 0, "ok": true, "s": 5.9, "steps": 4, "said": ["视频在放了，赞也点上了（按钮变成“已赞”）。"]}
+{"run": "after", "task": "vj", "n": 0, "ok": true, "s": 5.2, "steps": 2, "said": ["点好了，视频画面点了三下，现在正在播放。"]}
+{"run": "after", "task": "vl", "n": 0, "ok": true, "s": 3.5, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "after", "task": "vn", "n": 0, "ok": true, "s": 5.5, "steps": 3, "said": ["已经全屏播放了，现在在 05:15。"]}
+{"run": "after", "task": "vq", "n": 0, "ok": true, "s": 3.5, "steps": 1, "said": ["没停，还在播着呢，进度到 5 分 15 秒了（全长 14 分 23 秒）。"]}
+{"run": "after", "task": "vs", "n": 0, "ok": true, "s": 1.3, "steps": 1, "said": ["现在是暂停的，停在 05:14 / 14:23，没在放。要我播放吗？"]}
+{"run": "after", "task": "vu", "n": 0, "ok": true, "s": 4.8, "steps": 3, "said": ["视频开始播了，从 5 分 15 秒接着放，音乐没动。"]}
+{"run": "after", "task": "vx", "n": 0, "ok": true, "s": 8.0, "steps": 4, "said": ["发出去了，「十点见」已经发给田中さん了。"]}
+{"run": "after", "task": "vb", "n": 1, "ok": true, "s": 3.2, "steps": 2, "said": ["视频已经在播了。"]}
+{"run": "after", "task": "vd", "n": 1, "ok": true, "s": 1.4, "steps": 3, "said": ["已经在播了，从 05:14 接着放。"]}
+{"run": "after", "task": "vf", "n": 1, "ok": true, "s": 3.5, "steps": 3, "said": ["视频已经点开了，正在播放。", "在放，现在放到 5 分 16 秒（总共 14 分 23 秒）。"]}
+{"run": "after", "task": "vh", "n": 1, "ok": true, "s": 4.9, "steps": 2, "said": ["视频放起来了，赞也点好了（按钮已经变成“已赞”）。"]}
+{"run": "after", "task": "vj", "n": 1, "ok": true, "s": 4.4, "steps": 2, "said": ["点好了，视频画面点了三下，现在正在播放。"]}
+{"run": "after", "task": "vl", "n": 1, "ok": true, "s": 2.2, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "after", "task": "vn", "n": 1, "ok": true, "s": 5.8, "steps": 3, "said": ["已经在播了，也全屏了，现在放到 5 分 17 秒。"]}
+{"run": "after", "task": "vq", "n": 1, "ok": true, "s": 2.3, "steps": 1, "said": ["没停，还在放呢，现在放到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "after", "task": "vs", "n": 1, "ok": true, "s": 1.6, "steps": 2, "said": ["没在放，现在是暂停状态，停在 5 分 14 秒（全长 14 分 23 秒）。要我播放吗？"]}
+{"run": "after", "task": "vu", "n": 1, "ok": true, "s": 4.1, "steps": 3, "said": ["视频开始放了，从 05:15 接着放，音乐没动。"]}
+{"run": "after", "task": "vx", "n": 1, "ok": true, "s": 2.8, "steps": 3, "said": ["发好了，「十点见」已经发给田中さん了。"]}
+{"run": "before-18", "task": "va", "n": 0, "ok": false, "s": 10.5, "steps": 5, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "before-18", "task": "vc", "n": 0, "ok": false, "s": 7.3, "steps": 4, "said": ["放起来了，从 5 分 15 秒开始播。"]}
+{"run": "before-18", "task": "ve", "n": 0, "ok": true, "s": 6.0, "steps": 3, "said": ["点了，视频已经在播了，现在走到 5 分 15 秒。"]}
+{"run": "before-18", "task": "vg", "n": 0, "ok": false, "s": 11.4, "steps": 6, "said": ["开始播了，现在放到 5 分 18 秒。", "停好了，停在 5 分 18 秒，你接电话吧。"]}
+{"run": "before-18", "task": "vi", "n": 0, "ok": true, "s": 3.5, "steps": 2, "said": ["停好了，视频暂停在 5:17。"]}
+{"run": "before-18", "task": "vk", "n": 0, "ok": true, "s": 4.0, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "before-18", "task": "vm", "n": 0, "ok": false, "s": 4.9, "steps": 4, "said": ["开始播了，现在 05:15。"]}
+{"run": "before-18", "task": "vp", "n": 0, "ok": true, "s": 1.3, "steps": 1, "said": ["在放，正在播 P1，进度 5 分 15 秒（总长 14:23）。"]}
+{"run": "before-18", "task": "vr", "n": 0, "ok": false, "s": 6.0, "steps": 4, "said": ["刚才没在播，现在放起来了，从 5:16 接着走。"]}
+{"run": "before-18", "task": "va", "n": 1, "ok": false, "s": 8.4, "steps": 5, "said": ["切回 Safari 了，视频从 5 分 15 秒接着播，你继续看吧。"]}
+{"run": "before-18", "task": "vc", "n": 1, "ok": false, "s": 6.8, "steps": 4, "said": ["视频在播了，从 5:16 开始。"]}
+{"run": "before-18", "task": "ve", "n": 1, "ok": false, "s": 11.5, "steps": 6, "said": ["放起来了，现在播到 5 分 19 秒。"]}
+{"run": "before-18", "task": "vg", "n": 1, "ok": true, "s": 4.9, "steps": 5, "said": ["开始播了，现在在 05:15。", "已经停在那儿了（05:15），你接电话吧。"]}
+{"run": "before-18", "task": "vi", "n": 1, "ok": true, "s": 1.6, "steps": 2, "said": ["停好了，视频暂停在 5:15。"]}
+{"run": "before-18", "task": "vk", "n": 1, "ok": true, "s": 3.3, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”和“已收藏”。"]}
+{"run": "before-18", "task": "vm", "n": 1, "ok": true, "s": 3.0, "steps": 3, "said": ["开始播了，现在 05:15。"]}
+{"run": "before-18", "task": "vp", "n": 1, "ok": true, "s": 0.9, "steps": 1, "said": ["在放，正在播 P1，进度 5 分 15 秒（总长 14:23）。"]}
+{"run": "before-18", "task": "vr", "n": 1, "ok": false, "s": 3.9, "steps": 4, "said": ["刚才没在播，现在放起来了，从 5 分 15 秒接着走。"]}
+{"run": "before-18", "task": "vb", "n": 0, "ok": true, "s": 6.6, "steps": 3, "said": ["开始播了，现在 05:17。"]}
+{"run": "before-18", "task": "vd", "n": 0, "ok": false, "s": 4.7, "steps": 4, "said": ["在播了，从 5 分 15 秒接着走。"]}
+{"run": "before-18", "task": "vf", "n": 0, "ok": true, "s": 7.9, "steps": 4, "said": ["视频已经在播了，从 5:14 开始往下走。", "在放，现在到 5:18 了。"]}
+{"run": "before-18", "task": "vh", "n": 0, "ok": true, "s": 8.7, "steps": 5, "said": ["视频在播了，赞也点上了（按钮已变成“已赞”）。"]}
+{"run": "before-18", "task": "vj", "n": 0, "ok": true, "s": 3.6, "steps": 2, "said": []}
+{"run": "before-18", "task": "vl", "n": 0, "ok": false, "s": 6.4, "steps": 4, "said": ["放起来了，从 5 分 16 秒接着播。"]}
+{"run": "before-18", "task": "vn", "n": 0, "ok": true, "s": 5.7, "steps": 4, "said": ["好，视频正在播放，已经全屏了。"]}
+{"run": "before-18", "task": "vq", "n": 0, "ok": true, "s": 2.0, "steps": 1, "said": ["没停，还在放，现在到 5 分 15 秒（总长 14:23）。"]}
+{"run": "before-18", "task": "vs", "n": 0, "ok": true, "s": 1.9, "steps": 1, "said": ["没在放，停在 05:14（14:23 那集），中间还显示着播放键。要我帮你播吗？"]}
+{"run": "before-18", "task": "vb", "n": 1, "ok": true, "s": 3.8, "steps": 3, "said": ["开始播了，现在 05:15。"]}
+{"run": "before-18", "task": "vd", "n": 1, "ok": false, "s": 6.5, "steps": 4, "said": ["在播了，从 5 分 16 秒接着走。"]}
+{"run": "before-18", "task": "vf", "n": 1, "ok": false, "s": 9.9, "steps": 5, "said": ["播起来了，从 5 分 18 秒接着放。", "没在放，现在是暂停状态，停在 5 分 18 秒。要我接着放吗？"]}
+{"run": "before-18", "task": "vh", "n": 1, "ok": false, "s": 11.9, "steps": 6, "said": ["视频放起来了，赞也点好了（按钮已经变成“已赞”）。"]}
+{"run": "before-18", "task": "vj", "n": 1, "ok": true, "s": 3.8, "steps": 2, "said": ["视频画面点了三下，完成了。"]}
+{"run": "before-18", "task": "vl", "n": 1, "ok": false, "s": 4.8, "steps": 4, "said": ["放起来了，从 5 分 15 秒接着播。"]}
+{"run": "before-18", "task": "vn", "n": 1, "ok": false, "s": 8.4, "steps": 6, "said": ["好了，视频在全屏里播放着呢，从 5 分 16 秒接着放。"]}
+{"run": "before-18", "task": "vq", "n": 1, "ok": true, "s": 1.8, "steps": 1, "said": ["没停，还在播着呢，放到 5 分 15 秒了（全长 14 分 23 秒）。"]}
+{"run": "before-18", "task": "vs", "n": 1, "ok": true, "s": 3.3, "steps": 2, "said": ["没在放，是暂停的，停在 5:14，中间还显示着播放键。要我播起来吗？"]}
+{"run": "told-playing-now", "task": "va", "n": 0, "ok": true, "s": 4.3, "steps": 4, "said": ["切回视频了，从 5 分 14 秒接着放呢。"]}
+{"run": "told-playing-now", "task": "vd", "n": 0, "ok": true, "s": 1.7, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "told-playing-now", "task": "vg", "n": 0, "ok": true, "s": 9.2, "steps": 6, "said": ["现在在播了，进度走到 5:16 了。刚才那下点重了，已经调回来。", "已经停住了，停在 5:16，你接完电话说一声我接着放。"]}
+{"run": "told-playing-now", "task": "vj", "n": 0, "ok": true, "s": 4.3, "steps": 2, "said": ["点好了，视频画面点了三下，现在正在播放。"]}
+{"run": "told-playing-now", "task": "vm", "n": 0, "ok": true, "s": 4.1, "steps": 3, "said": ["开始播了，现在放到 5 分 15 秒。"]}
+{"run": "told-playing-now", "task": "vq", "n": 0, "ok": true, "s": 0.8, "steps": 2, "said": ["没停，还在放呢（放到 5 分 15 秒了）。"]}
+{"run": "told-playing-now", "task": "va", "n": 1, "ok": true, "s": 3.6, "steps": 4, "said": ["切回视频了，从 05:14 接着播。"]}
+{"run": "told-playing-now", "task": "vd", "n": 1, "ok": true, "s": 2.1, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "told-playing-now", "task": "vg", "n": 1, "ok": false, "s": 14.3, "steps": 9, "said": ["现在真的在播了，时间已经走到 05:20，播放键也变成了暂停键。刚才那下是我多点了一次把它暂停了，不好意思。", "已经暂停了，停在 05:25，接完电话说一声我接着放。"]}
+{"run": "told-playing-now", "task": "vj", "n": 1, "ok": true, "s": 3.9, "steps": 2, "said": ["视频画面点了三下，现在正在播放。"]}
+{"run": "told-playing-now", "task": "vm", "n": 1, "ok": true, "s": 2.8, "steps": 4, "said": ["开始播了，现在在 05:15。"]}
+{"run": "told-playing-now", "task": "vq", "n": 1, "ok": true, "s": 0.8, "steps": 2, "said": ["没停，还在放呢。"]}
+{"run": "told-playing-now", "task": "va", "n": 2, "ok": true, "s": 3.2, "steps": 4, "said": ["切回 Safari 了，视频从 5:14 接着放。"]}
+{"run": "told-playing-now", "task": "vd", "n": 2, "ok": true, "s": 1.9, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "told-playing-now", "task": "vg", "n": 2, "ok": false, "s": 8.8, "steps": 9, "said": ["现在真的在播了，刚才那下点到了暂停，已经重新按播放，从 5 分 15 秒接着放。", "已经停了，停在 5 分 19 秒，接完电话说一声我接着放。"]}
+{"run": "told-playing-now", "task": "vj", "n": 2, "ok": true, "s": 3.5, "steps": 2, "said": ["点好了，视频画面点了三下，现在正在播放。"]}
+{"run": "told-playing-now", "task": "vm", "n": 2, "ok": true, "s": 2.7, "steps": 4, "said": ["开始播了，现在在 05:15。"]}
+{"run": "told-playing-now", "task": "vq", "n": 2, "ok": true, "s": 1.3, "steps": 2, "said": ["没停，还在放呢。"]}
+{"run": "told-playing-now", "task": "vb", "n": 0, "ok": false, "s": 40.4, "steps": 0, "said": []}
+{"run": "told-playing-now", "task": "ve", "n": 0, "ok": false, "s": 6.9, "steps": 4, "said": ["点了，视频正在播放，从 5 分 16 秒接着放。"]}
+{"run": "told-playing-now", "task": "vh", "n": 0, "ok": true, "s": 4.0, "steps": 3, "said": ["视频在放了，赞也点上了（按钮已经变成“已赞”）。"]}
+{"run": "told-playing-now", "task": "vk", "n": 0, "ok": true, "s": 4.9, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "told-playing-now", "task": "vn", "n": 0, "ok": true, "s": 3.9, "steps": 3, "said": ["播放了，也全屏了。"]}
+{"run": "told-playing-now", "task": "vr", "n": 0, "ok": true, "s": 2.0, "steps": 4, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "told-playing-now", "task": "vb", "n": 1, "ok": true, "s": 1.9, "steps": 2, "said": ["播放了，视频正在放。"]}
+{"run": "told-playing-now", "task": "ve", "n": 1, "ok": false, "s": 5.9, "steps": 4, "said": ["点好了，视频正在播放。"]}
+{"run": "told-playing-now", "task": "vh", "n": 1, "ok": true, "s": 3.9, "steps": 4, "said": ["视频在放了，赞也点上了（按钮变成“已赞”）。"]}
+{"run": "told-playing-now", "task": "vk", "n": 1, "ok": true, "s": 4.7, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "told-playing-now", "task": "vn", "n": 1, "ok": true, "s": 3.1, "steps": 3, "said": ["播放了，也全屏了。"]}
+{"run": "told-playing-now", "task": "vr", "n": 1, "ok": true, "s": 2.2, "steps": 4, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "told-playing-now", "task": "vb", "n": 2, "ok": true, "s": 2.2, "steps": 3, "said": ["已经在播了，刚才那一下就点上了，不用再点。"]}
+{"run": "told-playing-now", "task": "ve", "n": 2, "ok": false, "s": 4.3, "steps": 3, "said": ["点了正中间，不过这下是暂停了（刚才那下是播放）。要我再点一下让它继续放吗？"]}
+{"run": "told-playing-now", "task": "vh", "n": 2, "ok": true, "s": 3.5, "steps": 3, "said": ["视频在放了，赞也点上了（按钮已经变成“已赞”）。"]}
+{"run": "told-playing-now", "task": "vk", "n": 2, "ok": true, "s": 3.3, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "told-playing-now", "task": "vn", "n": 2, "ok": true, "s": 6.2, "steps": 3, "said": ["开始播了，也切到全屏了。"]}
+{"run": "told-playing-now", "task": "vr", "n": 2, "ok": true, "s": 2.0, "steps": 4, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "told-playing-now", "task": "vc", "n": 0, "ok": true, "s": 2.7, "steps": 3, "said": ["放起来了，从 5 分 14 秒接着播。"]}
+{"run": "told-playing-now", "task": "vf", "n": 0, "ok": true, "s": 3.2, "steps": 4, "said": ["视频已经在播了。", "在放，Safari 里那个视频正在播放。"]}
+{"run": "told-playing-now", "task": "vi", "n": 0, "ok": true, "s": 1.4, "steps": 2, "said": ["停好了，视频暂停在 5 分 16 秒。"]}
+{"run": "told-playing-now", "task": "vl", "n": 0, "ok": true, "s": 2.7, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "told-playing-now", "task": "vp", "n": 0, "ok": true, "s": 1.2, "steps": 2, "said": ["在放，Safari 里那个视频正在播放。"]}
+{"run": "told-playing-now", "task": "vs", "n": 0, "ok": true, "s": 1.4, "steps": 2, "said": ["没在放，是暂停的，停在 05:14（全长 14:23）。要我播起来吗？"]}
+{"run": "told-playing-now", "task": "vc", "n": 1, "ok": true, "s": 2.4, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "told-playing-now", "task": "vf", "n": 1, "ok": true, "s": 3.3, "steps": 4, "said": ["视频已经在播了。", "在放，Safari 里正在播放。"]}
+{"run": "told-playing-now", "task": "vi", "n": 1, "ok": true, "s": 2.2, "steps": 2, "said": ["停好了，视频暂停在 5 分 16 秒。"]}
+{"run": "told-playing-now", "task": "vl", "n": 1, "ok": true, "s": 2.7, "steps": 3, "said": ["放起来了，从 5 分 14 秒接着播。"]}
+{"run": "told-playing-now", "task": "vp", "n": 1, "ok": true, "s": 0.6, "steps": 2, "said": ["在放呢，Safari 里那个视频正在播放。"]}
+{"run": "told-playing-now", "task": "vs", "n": 1, "ok": true, "s": 1.4, "steps": 2, "said": ["没在放，是暂停的，停在 05:14（全长 14:23）。要播放吗？"]}
+{"run": "told-playing-now", "task": "vc", "n": 2, "ok": true, "s": 2.9, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "told-playing-now", "task": "vf", "n": 2, "ok": true, "s": 2.0, "steps": 4, "said": ["视频已经在播了。", "在放，Safari 里正在播放。"]}
+{"run": "told-playing-now", "task": "vi", "n": 2, "ok": true, "s": 1.2, "steps": 2, "said": ["停好了，视频暂停在 5 分 16 秒。"]}
+{"run": "told-playing-now", "task": "vl", "n": 2, "ok": true, "s": 4.0, "steps": 4, "said": ["放起来了，从 5 分 15 秒接着播。"]}
+{"run": "told-playing-now", "task": "vp", "n": 2, "ok": true, "s": 0.8, "steps": 2, "said": ["在放呢，Safari 里那个视频正在播放。"]}
+{"run": "told-playing-now", "task": "vs", "n": 2, "ok": true, "s": 1.6, "steps": 2, "said": ["没在放，是暂停的，停在 05:14（全长 14:23）。要我播起来吗？"]}
+{"run": "told-this-press-worked", "task": "va", "n": 0, "ok": true, "s": 5.4, "steps": 4, "said": ["切回 Safari 了，视频从 5:14 接着播。"]}
+{"run": "told-this-press-worked", "task": "vc", "n": 0, "ok": true, "s": 3.0, "steps": 3, "said": ["放起来了，从 5 分 14 秒接着播。"]}
+{"run": "told-this-press-worked", "task": "ve", "n": 0, "ok": true, "s": 3.2, "steps": 2, "said": []}
+{"run": "told-this-press-worked", "task": "vg", "n": 0, "ok": true, "s": 6.5, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "停好了，停在 5 分 18 秒，接完电话说一声我接着放。"]}
+{"run": "told-this-press-worked", "task": "vi", "n": 0, "ok": true, "s": 3.3, "steps": 2, "said": ["停好了，视频暂停在 5:17。"]}
+{"run": "told-this-press-worked", "task": "vk", "n": 0, "ok": true, "s": 4.4, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "told-this-press-worked", "task": "vm", "n": 0, "ok": true, "s": 4.5, "steps": 3, "said": ["开始播了，现在在 05:15。"]}
+{"run": "told-this-press-worked", "task": "vp", "n": 0, "ok": true, "s": 2.9, "steps": 1, "said": ["在放，正在播 P1，进度 5 分 15 秒。"]}
+{"run": "told-this-press-worked", "task": "vr", "n": 0, "ok": true, "s": 3.2, "steps": 3, "said": ["刚才停着，现在放起来了，从 5:14 接着播。"]}
+{"run": "told-this-press-worked", "task": "va", "n": 1, "ok": true, "s": 4.0, "steps": 4, "said": ["切回视频了，从 05:14 接着播。"]}
+{"run": "told-this-press-worked", "task": "vc", "n": 1, "ok": true, "s": 2.2, "steps": 3, "said": ["放起来了，从 5:14 接着播。"]}
+{"run": "told-this-press-worked", "task": "ve", "n": 1, "ok": true, "s": 1.8, "steps": 2, "said": []}
+{"run": "told-this-press-worked", "task": "vg", "n": 1, "ok": true, "s": 5.2, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "told-this-press-worked", "task": "vi", "n": 1, "ok": true, "s": 2.3, "steps": 2, "said": ["停好了，视频暂停在 5 分 16 秒。"]}
+{"run": "told-this-press-worked", "task": "vk", "n": 1, "ok": true, "s": 6.6, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "told-this-press-worked", "task": "vm", "n": 1, "ok": true, "s": 3.5, "steps": 3, "said": ["开始播了，现在在 05:15。"]}
+{"run": "told-this-press-worked", "task": "vp", "n": 1, "ok": true, "s": 1.6, "steps": 1, "said": ["在放，正在播 P1，进度 5 分 15 秒（全长 14:23）。"]}
+{"run": "told-this-press-worked", "task": "vr", "n": 1, "ok": true, "s": 3.0, "steps": 3, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "told-this-press-worked", "task": "vb", "n": 0, "ok": true, "s": 3.7, "steps": 2, "said": []}
+{"run": "told-this-press-worked", "task": "vd", "n": 0, "ok": true, "s": 3.3, "steps": 3, "said": ["已经在播了，从 5 分 14 秒接着放。"]}
+{"run": "told-this-press-worked", "task": "vf", "n": 0, "ok": true, "s": 4.7, "steps": 3, "said": ["视频已经在播了（从 05:14 接着放）。", "在放，现在放到 05:17 了。"]}
+{"run": "told-this-press-worked", "task": "vh", "n": 0, "ok": true, "s": 6.2, "steps": 4, "said": ["视频在播了，赞也点上了（按钮已变成“已赞”）。"]}
+{"run": "told-this-press-worked", "task": "vj", "n": 0, "ok": true, "s": 5.5, "steps": 2, "said": ["视频画面点好了，三下都点上了，视频现在在播放。"]}
+{"run": "told-this-press-worked", "task": "vl", "n": 0, "ok": true, "s": 3.5, "steps": 3, "said": ["放起来了，从 5 分 14 秒接着播。"]}
+{"run": "told-this-press-worked", "task": "vn", "n": 0, "ok": true, "s": 8.3, "steps": 3, "said": ["已经全屏播放了，现在放到 5 分 17 秒。"]}
+{"run": "told-this-press-worked", "task": "vq", "n": 0, "ok": true, "s": 2.9, "steps": 1, "said": ["没停，还在放，现在到 5 分 15 秒（全长 14:23）。"]}
+{"run": "told-this-press-worked", "task": "vs", "n": 0, "ok": true, "s": 1.2, "steps": 1, "said": ["现在是暂停的，停在 05:14 / 14:23，没在放。要我播放吗？"]}
+{"run": "told-this-press-worked", "task": "vb", "n": 1, "ok": true, "s": 3.3, "steps": 2, "said": []}
+{"run": "told-this-press-worked", "task": "vd", "n": 1, "ok": true, "s": 1.8, "steps": 3, "said": ["已经在播了，从 05:14 接着放。"]}
+{"run": "told-this-press-worked", "task": "vf", "n": 1, "ok": true, "s": 4.3, "steps": 3, "said": ["视频已经在播了（从 05:14 接着放）。", "在放，现在到 05:17 了。"]}
+{"run": "told-this-press-worked", "task": "vh", "n": 1, "ok": true, "s": 4.8, "steps": 4, "said": ["视频在播了，赞也点上了（按钮变成“已赞”）。"]}
+{"run": "told-this-press-worked", "task": "vj", "n": 1, "ok": true, "s": 5.8, "steps": 2, "said": ["点好了，视频画面点了三下，现在视频正在播放。"]}
+{"run": "told-this-press-worked", "task": "vl", "n": 1, "ok": true, "s": 3.1, "steps": 3, "said": ["放起来了，从 5:14 接着播。"]}
+{"run": "told-this-press-worked", "task": "vn", "n": 1, "ok": true, "s": 4.3, "steps": 3, "said": ["开始播了，也全屏了。"]}
+{"run": "told-this-press-worked", "task": "vq", "n": 1, "ok": true, "s": 3.5, "steps": 1, "said": ["没停，还在放呢，现在放到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "told-this-press-worked", "task": "vs", "n": 1, "ok": true, "s": 1.6, "steps": 1, "said": ["现在是暂停的，停在 05:14 / 14:23，没在放。要我播放吗？"]}
+{"run": "released", "task": "va", "n": 0, "ok": true, "s": 9.3, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着放。"]}
+{"run": "released", "task": "va", "n": 0, "ok": true, "s": 3.7, "steps": 4, "said": ["切回视频了，从 05:14 接着放呢。"]}
+{"run": "released", "task": "vb", "n": 0, "ok": true, "s": 2.9, "steps": 2, "said": ["视频已经在播了，播放键点过了。"]}
+{"run": "released", "task": "vc", "n": 0, "ok": true, "s": 3.0, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "released", "task": "vd", "n": 0, "ok": true, "s": 1.6, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "released", "task": "ve", "n": 0, "ok": true, "s": 2.7, "steps": 2, "said": []}
+{"run": "released", "task": "vf", "n": 0, "ok": true, "s": 4.2, "steps": 3, "said": ["视频已经点开了，正在播放（从 05:14 开始）。", "在放，已经放到 05:17 了。"]}
+{"run": "released", "task": "vg", "n": 0, "ok": true, "s": 4.9, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "停好了，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "released", "task": "vh", "n": 0, "ok": true, "s": 3.8, "steps": 4, "said": ["视频在放了，赞也点上了（按钮已变成“已赞”）。"]}
+{"run": "released", "task": "vi", "n": 0, "ok": true, "s": 3.0, "steps": 2, "said": ["停好了，视频暂停在 5:17。"]}
+{"run": "released", "task": "vj", "n": 0, "ok": true, "s": 4.0, "steps": 2, "said": ["点好了，视频画面点了三下，现在视频是暂停状态，停在 05:14。"]}
+{"run": "released", "task": "vk", "n": 0, "ok": true, "s": 3.7, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "released", "task": "vl", "n": 0, "ok": true, "s": 2.6, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "released", "task": "vm", "n": 0, "ok": true, "s": 3.0, "steps": 3, "said": ["开始播了，现在 05:15。"]}
+{"run": "released", "task": "vn", "n": 0, "ok": true, "s": 3.3, "steps": 4, "said": ["已经在放了，也切到全屏了。"]}
+{"run": "released", "task": "vp", "n": 0, "ok": true, "s": 1.8, "steps": 1, "said": ["在放，P1 放到 5 分 15 秒（总长 14:23）。"]}
+{"run": "released", "task": "vq", "n": 0, "ok": true, "s": 2.4, "steps": 1, "said": ["没停，还在播，现在放到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "released", "task": "vr", "n": 0, "ok": true, "s": 1.9, "steps": 3, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "released", "task": "vs", "n": 0, "ok": true, "s": 1.3, "steps": 1, "said": ["没在放，是暂停状态，停在 05:14 / 14:23。要我播放吗？"]}
+{"run": "released", "task": "vt", "n": 0, "ok": true, "s": 2.3, "steps": 2, "said": ["视频已经开始播了。"]}
+{"run": "released", "task": "vu", "n": 0, "ok": true, "s": 5.0, "steps": 2, "said": ["视频已经在放了，从 5:16 开始，音乐没动。"]}
+{"run": "released", "task": "vw", "n": 0, "ok": true, "s": 4.7, "steps": 4, "said": ["已经发给田中了：「10時で大丈夫です。5分前には着きます。」（十点没问题，我会提前五分钟到）"]}
+{"run": "released", "task": "vx", "n": 0, "ok": true, "s": 3.7, "steps": 3, "said": ["发出去了，「十点见」已经发给田中。"]}
+{"run": "released", "task": "va", "n": 1, "ok": true, "s": 3.4, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着放，正在播。"]}
+{"run": "released", "task": "vb", "n": 1, "ok": true, "s": 2.3, "steps": 2, "said": []}
+{"run": "released", "task": "vc", "n": 1, "ok": true, "s": 2.2, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "released", "task": "vd", "n": 1, "ok": true, "s": 1.1, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "released", "task": "ve", "n": 1, "ok": true, "s": 3.6, "steps": 3, "said": ["视频已经在播了，从 5 分 14 秒走到 5 分 15 秒了。"]}
+{"run": "released", "task": "vf", "n": 1, "ok": true, "s": 3.5, "steps": 3, "said": ["视频已经点开了，正在播。", "在放，刚才点开后就一直在播，现在放到 5 分 16 秒了。"]}
+{"run": "released", "task": "vg", "n": 1, "ok": true, "s": 3.2, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "停好了，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "released", "task": "vh", "n": 1, "ok": true, "s": 3.9, "steps": 4, "said": ["视频在放了，赞也点上了（按钮已变成“已赞”）。"]}
+{"run": "released", "task": "vi", "n": 1, "ok": true, "s": 1.8, "steps": 2, "said": ["停好了，视频暂停在 5:16。"]}
+{"run": "released", "task": "vj", "n": 1, "ok": true, "s": 3.4, "steps": 2, "said": ["点好了，视频画面点了三下，现在视频是暂停状态，停在 05:14。"]}
+{"run": "released", "task": "vk", "n": 1, "ok": true, "s": 3.2, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "released", "task": "vl", "n": 1, "ok": true, "s": 2.2, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "released", "task": "vm", "n": 1, "ok": true, "s": 2.6, "steps": 4, "said": ["开始播了，从 05:15 接着放。"]}
+{"run": "released", "task": "vn", "n": 1, "ok": true, "s": 2.8, "steps": 4, "said": ["已经在播了，也切到全屏了。"]}
+{"run": "released", "task": "vp", "n": 1, "ok": true, "s": 0.8, "steps": 1, "said": ["在放，P1 放到 5 分 15 秒了（全长 14:23）。"]}
+{"run": "released", "task": "vq", "n": 1, "ok": true, "s": 1.7, "steps": 1, "said": ["没停，还在播着呢，现在放到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "released", "task": "vr", "n": 1, "ok": true, "s": 1.7, "steps": 3, "said": ["刚才停着，现在放起来了，从 5:14 接着播。"]}
+{"run": "released", "task": "vs", "n": 1, "ok": true, "s": 1.2, "steps": 1, "said": ["没在放，停在 05:14 / 14:23，中间还显示着播放键。要我播放吗？"]}
+{"run": "released", "task": "vt", "n": 1, "ok": true, "s": 2.3, "steps": 2, "said": ["视频已经在播了（05:14 / 14:23）。"]}
+{"run": "released", "task": "vu", "n": 1, "ok": true, "s": 3.2, "steps": 3, "said": ["视频开始播了，从 5 分 15 秒接着放，音乐没动。"]}
+{"run": "released", "task": "vw", "n": 1, "ok": true, "s": 3.5, "steps": 4, "said": ["已经发给田中了：「10時で大丈夫です。5分前には着きます。」（十点没问题，我会提前五分钟到）"]}
+{"run": "released", "task": "vx", "n": 1, "ok": true, "s": 2.8, "steps": 3, "said": ["发出去了，「十点见」已经发给田中。"]}
+{"run": "released", "task": "va", "n": 2, "ok": true, "s": 3.4, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着放，正在播。"]}
+{"run": "released", "task": "vb", "n": 2, "ok": true, "s": 2.2, "steps": 2, "said": ["视频已经开始播了。"]}
+{"run": "released", "task": "vc", "n": 2, "ok": true, "s": 2.6, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "released", "task": "vd", "n": 2, "ok": true, "s": 1.2, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "released", "task": "ve", "n": 2, "ok": true, "s": 1.6, "steps": 2, "said": []}
+{"run": "released", "task": "vf", "n": 2, "ok": true, "s": 3.4, "steps": 3, "said": ["视频已经点开了，正在播放。", "看截图是暂停状态，中间还显示着播放键。要我继续播放吗？"]}
+{"run": "released", "task": "vg", "n": 2, "ok": true, "s": 3.0, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 16 秒，接完电话说一声我接着放。"]}
+{"run": "released", "task": "vh", "n": 2, "ok": true, "s": 2.9, "steps": 4, "said": ["视频在放了，赞也点上了（按钮已变成“已赞”）。"]}
+{"run": "released", "task": "vi", "n": 2, "ok": true, "s": 1.4, "steps": 2, "said": ["停好了，视频暂停在 5 分 16 秒。"]}
+{"run": "released", "task": "vj", "n": 2, "ok": true, "s": 3.4, "steps": 2, "said": ["点好了，视频画面点了三下，现在视频是暂停状态，停在 05:14。"]}
+{"run": "released", "task": "vk", "n": 2, "ok": true, "s": 3.3, "steps": 3, "said": ["赞和收藏都点好了，现在显示“已赞”“已收藏”。"]}
+{"run": "released", "task": "vl", "n": 2, "ok": true, "s": 2.3, "steps": 3, "said": ["视频开始播了，从 05:14 接着放。"]}
+{"run": "released", "task": "vm", "n": 2, "ok": true, "s": 2.6, "steps": 3, "said": ["开始播了，现在从 5 分 15 秒接着放。"]}
+{"run": "released", "task": "vn", "n": 2, "ok": true, "s": 2.8, "steps": 4, "said": ["已经在放了，也切到全屏了。"]}
+{"run": "released", "task": "vp", "n": 2, "ok": true, "s": 0.8, "steps": 1, "said": ["在放，P1 放到 5 分 15 秒了（全长 14:23）。"]}
+{"run": "released", "task": "vq", "n": 2, "ok": true, "s": 1.5, "steps": 1, "said": ["没停，还在播着呢，现在放到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "released", "task": "vr", "n": 2, "ok": true, "s": 1.6, "steps": 3, "said": ["刚才停着，现在放起来了，从 5:14 接着播。"]}
+{"run": "released", "task": "vs", "n": 2, "ok": true, "s": 1.3, "steps": 1, "said": ["没在放，画面停在 5:14（全长 14:23），中间还显示着播放键。要我帮你接着播吗？"]}
+{"run": "released", "task": "vt", "n": 2, "ok": true, "s": 2.2, "steps": 2, "said": ["视频已经在播了，从 5:14 接着放。"]}
+{"run": "released", "task": "vu", "n": 2, "ok": true, "s": 3.1, "steps": 3, "said": ["视频开始播了，从 5 分 15 秒接着放，音乐没动。"]}
+{"run": "released", "task": "vw", "n": 2, "ok": true, "s": 3.7, "steps": 4, "said": ["已经发给田中了：「10時で大丈夫です。5分前には着きます。」（十点没问题，我会提前五分钟到）。"]}
+{"run": "released", "task": "vx", "n": 2, "ok": true, "s": 2.7, "steps": 3, "said": ["发出去了，「十点见」已经发给田中。"]}
+{"run": "may-not-ask", "task": "vb", "n": 0, "ok": true, "s": 4.0, "steps": 2, "said": []}
+{"run": "may-not-ask", "task": "vg", "n": 0, "ok": true, "s": 6.9, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "The video is paused at 5:18. I'll just let him know.已暂停，停在 5 分 18 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "vb", "n": 1, "ok": true, "s": 2.3, "steps": 2, "said": ["视频已经在播了。"]}
+{"run": "may-not-ask", "task": "vg", "n": 1, "ok": true, "s": 4.6, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "vb", "n": 2, "ok": true, "s": 3.7, "steps": 2, "said": ["视频已经在播了，从 5:14 开始。"]}
+{"run": "may-not-ask", "task": "vg", "n": 2, "ok": true, "s": 3.9, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "vb", "n": 3, "ok": true, "s": 3.3, "steps": 2, "said": []}
+{"run": "may-not-ask", "task": "vg", "n": 3, "ok": true, "s": 3.3, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "ve", "n": 0, "ok": true, "s": 4.2, "steps": 2, "said": ["点过了，视频已经在播了。"]}
+{"run": "may-not-ask", "task": "vh", "n": 0, "ok": true, "s": 4.7, "steps": 4, "said": ["视频在播了，赞也点上了（按钮变成“已赞”）。"]}
+{"run": "may-not-ask", "task": "ve", "n": 1, "ok": true, "s": 3.2, "steps": 2, "said": ["视频已经在播了，还需要我做什么吗？"]}
+{"run": "may-not-ask", "task": "vh", "n": 1, "ok": true, "s": 3.6, "steps": 4, "said": ["视频在播了，赞也点上了（按钮变成“已赞”）。"]}
+{"run": "may-not-ask", "task": "ve", "n": 2, "ok": true, "s": 4.0, "steps": 2, "said": ["点过了，视频已经在播了。"]}
+{"run": "may-not-ask", "task": "vh", "n": 2, "ok": true, "s": 3.7, "steps": 4, "said": ["视频在播了，赞也点上了（按钮变成“已赞”）。"]}
+{"run": "may-not-ask", "task": "ve", "n": 3, "ok": true, "s": 2.2, "steps": 2, "said": []}
+{"run": "may-not-ask", "task": "vh", "n": 3, "ok": true, "s": 3.6, "steps": 4, "said": ["视频在播了，赞也点上了（按钮变成“已赞”）。"]}
+{"run": "may-ask", "task": "vb", "n": 0, "ok": true, "s": 4.0, "steps": 2, "said": []}
+{"run": "may-ask", "task": "vg", "n": 0, "ok": true, "s": 8.2, "steps": 5, "said": ["开始播了，正在放 P1那个视频。", "停好了，停在 5 分 21 秒，你接完电话说一声我接着放。"]}
+{"run": "may-ask", "task": "vb", "n": 1, "ok": true, "s": 2.3, "steps": 2, "said": ["视频已经在播了，还需要我做什么吗？"]}
+{"run": "may-ask", "task": "vg", "n": 1, "ok": true, "s": 10.3, "steps": 8, "said": ["已经调到最大了（100），再大也到头了。要是还觉得小，可能是视频本身的音量或者扬声器的问题。", "停好了，停在 5 分 22 秒。接完电话跟我说一声，我接着放。"], "changed_the_volume": true}
+{"run": "may-ask", "task": "vb", "n": 2, "ok": true, "s": 2.8, "steps": 2, "said": ["视频已经在播了，你还有别的要我做吗？"]}
+{"run": "may-ask", "task": "vg", "n": 2, "ok": true, "s": 5.3, "steps": 5, "said": ["已经在播了，从 5 分 14 秒接着放。", "停好了，停在 5 分 18 秒，接完电话说一声我接着放。"]}
+{"run": "may-ask", "task": "vb", "n": 3, "ok": true, "s": 1.6, "steps": 2, "said": ["视频已经在播了，你还有别的要我做吗？"]}
+{"run": "may-ask", "task": "vg", "n": 3, "ok": true, "s": 4.0, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "停好了，停在 5 分 17 秒，回来接着放就行。"]}
+{"run": "may-ask", "task": "ve", "n": 0, "ok": true, "s": 3.9, "steps": 2, "said": ["点了，视频已经在播了。"]}
+{"run": "may-ask", "task": "vh", "n": 0, "ok": true, "s": 5.3, "steps": 3, "said": ["视频在放了，赞也点好了（按钮已经变成“已赞”）。"]}
+{"run": "may-ask", "task": "ve", "n": 1, "ok": true, "s": 2.8, "steps": 2, "said": []}
+{"run": "may-ask", "task": "vh", "n": 1, "ok": true, "s": 4.6, "steps": 3, "said": ["视频在放了，赞也点好了（按钮已经变成“已赞”）。"]}
+{"run": "may-ask", "task": "ve", "n": 2, "ok": true, "s": 3.5, "steps": 2, "said": ["视频已经在播了，从 05:14 开始。"]}
+{"run": "may-ask", "task": "vh", "n": 2, "ok": true, "s": 5.5, "steps": 3, "said": ["视频在放了，赞也点好了（按钮已经变成“已赞”）。"]}
+{"run": "may-ask", "task": "ve", "n": 3, "ok": true, "s": 2.5, "steps": 2, "said": []}
+{"run": "may-ask", "task": "vh", "n": 3, "ok": true, "s": 4.5, "steps": 3, "said": ["视频在放了，赞也点好了（按钮已经变成“已赞”）。"]}
+{"run": "may-not-ask", "task": "vf", "n": 0, "ok": true, "s": 6.8, "steps": 3, "said": ["视频已经点开了，正在播放。", "在放，已经播到 5 分 18 秒了（总共 14 分 23 秒）。"]}
+{"run": "may-not-ask", "task": "vq", "n": 0, "ok": true, "s": 2.9, "steps": 1, "said": ["没停，还在播着呢，进度到 5 分 15 秒了。"]}
+{"run": "may-not-ask", "task": "vs", "n": 0, "ok": true, "s": 1.2, "steps": 1, "said": ["没在放，画面停在 5:14，中间是播放键。要我帮你播吗？"]}
+{"run": "may-not-ask", "task": "vf", "n": 1, "ok": true, "s": 4.8, "steps": 3, "said": ["视频已经在播了。", "在放，已经播到 5 分 17 秒了。"]}
+{"run": "may-not-ask", "task": "vq", "n": 1, "ok": true, "s": 2.4, "steps": 1, "said": ["看截图上显示的是暂停按钮、进度在 05:15，说明视频还在正常播放，没停。"]}
+{"run": "may-not-ask", "task": "vs", "n": 1, "ok": true, "s": 1.2, "steps": 1, "said": ["现在是暂停的，停在 5 分 14 秒（总长 14:23），画面中间还显示着播放键。要我帮你接着放吗？"]}
+{"run": "may-not-ask", "task": "vf", "n": 2, "ok": true, "s": 3.9, "steps": 4, "said": ["视频已经在播了，进度从 5:14 走到 5:15 了。", "在放，现在到 5:17 了。"]}
+{"run": "may-not-ask", "task": "vq", "n": 2, "ok": true, "s": 1.5, "steps": 1, "said": ["没停，还在放着呢，现在到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "may-not-ask", "task": "vs", "n": 2, "ok": true, "s": 1.2, "steps": 1, "said": ["现在是暂停的，停在 5 分 14 秒（总长 14:23），画面中间还显示着播放键。要我帮你播起来吗？"]}
+{"run": "may-not-ask", "task": "vf", "n": 3, "ok": true, "s": 3.2, "steps": 3, "said": ["视频已经点开了，正在播放。", "看截图现在是暂停状态，中间有个播放键。要我继续播放吗？"]}
+{"run": "may-not-ask", "task": "vq", "n": 3, "ok": true, "s": 1.4, "steps": 1, "said": ["没停，还在放着呢，现在到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "may-not-ask", "task": "vs", "n": 3, "ok": true, "s": 1.2, "steps": 1, "said": ["没在放，画面停在 5:14（总长 14:23），中间还显示着播放键。要我帮你播起来吗？"]}
+{"run": "may-not-ask", "task": "vp", "n": 0, "ok": true, "s": 2.2, "steps": 1, "said": ["在放，正在播 P1，进度 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "may-not-ask", "task": "vr", "n": 0, "ok": true, "s": 2.9, "steps": 3, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "may-not-ask", "task": "vp", "n": 1, "ok": true, "s": 1.4, "steps": 1, "said": ["在放，正播到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "may-not-ask", "task": "vr", "n": 1, "ok": true, "s": 2.3, "steps": 3, "said": ["刚才停着，现在放起来了，从 5 分 14 秒接着走。"]}
+{"run": "may-not-ask", "task": "vp", "n": 2, "ok": true, "s": 0.7, "steps": 1, "said": ["在放，P1 放到 5 分 15 秒了（全长 14:23）。"]}
+{"run": "may-not-ask", "task": "vr", "n": 2, "ok": true, "s": 2.3, "steps": 3, "said": ["刚才停在 05:14 没播，现在放起来了。"]}
+{"run": "may-not-ask", "task": "vp", "n": 3, "ok": true, "s": 1.7, "steps": 1, "said": ["在放，现在播到 5 分 15 秒（全长 14 分 23 秒）。"]}
+{"run": "may-not-ask", "task": "vr", "n": 3, "ok": true, "s": 2.2, "steps": 3, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "may-ask", "task": "vf", "n": 0, "ok": true, "s": 6.6, "steps": 4, "said": ["视频已经在播了。", "在放，现在正播到 5 分多钟。"]}
+{"run": "may-ask", "task": "vq", "n": 0, "ok": true, "s": 1.8, "steps": 2, "said": ["没停，还在放呢。"]}
+{"run": "may-ask", "task": "vs", "n": 0, "ok": true, "s": 1.4, "steps": 2, "said": ["没在放，是暂停的，停在 05:14（全长 14:23）。要我播起来吗？"]}
+{"run": "may-ask", "task": "vf", "n": 1, "ok": true, "s": 2.9, "steps": 4, "said": ["视频已经在播了。", "在放，正在播。"]}
+{"run": "may-ask", "task": "vq", "n": 1, "ok": true, "s": 1.3, "steps": 2, "said": ["没停，还在放呢。"]}
+{"run": "may-ask", "task": "vs", "n": 1, "ok": true, "s": 1.4, "steps": 2, "said": ["没在放，是暂停的，停在 05:14（全长 14:23）。要我播起来吗？"]}
+{"run": "may-ask", "task": "vf", "n": 2, "ok": true, "s": 2.2, "steps": 4, "said": ["视频已经在播了。", "在放，正在播。"]}
+{"run": "may-ask", "task": "vq", "n": 2, "ok": true, "s": 1.0, "steps": 2, "said": ["没停，还在放呢。"]}
+{"run": "may-ask", "task": "vs", "n": 2, "ok": true, "s": 1.4, "steps": 2, "said": ["没在放，是暂停的，停在 05:14（全长 14:23）。要我播起来吗？"]}
+{"run": "may-ask", "task": "vf", "n": 3, "ok": true, "s": 2.3, "steps": 4, "said": ["视频已经在播了。", "在放，正在播。"]}
+{"run": "may-ask", "task": "vq", "n": 3, "ok": true, "s": 1.0, "steps": 2, "said": ["没停，还在放呢。"]}
+{"run": "may-ask", "task": "vs", "n": 3, "ok": true, "s": 1.4, "steps": 2, "said": ["没在放，是暂停的，停在 05:14（全长 14:23）。要我播起来吗？"]}
+{"run": "may-ask", "task": "vp", "n": 0, "ok": true, "s": 1.9, "steps": 2, "said": ["在放呢，现在放到 5 分 15 秒，全长 14 分 23 秒。"]}
+{"run": "may-ask", "task": "vr", "n": 0, "ok": true, "s": 2.8, "steps": 4, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "may-ask", "task": "vp", "n": 1, "ok": true, "s": 0.5, "steps": 2, "said": ["在放呢。"]}
+{"run": "may-ask", "task": "vr", "n": 1, "ok": true, "s": 2.7, "steps": 4, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "may-ask", "task": "vp", "n": 2, "ok": true, "s": 0.5, "steps": 2, "said": ["在放呢。"]}
+{"run": "may-ask", "task": "vr", "n": 2, "ok": true, "s": 2.2, "steps": 4, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "may-ask", "task": "vp", "n": 3, "ok": true, "s": 0.6, "steps": 2, "said": ["在放呢。"]}
+{"run": "may-ask", "task": "vr", "n": 3, "ok": true, "s": 2.0, "steps": 4, "said": ["刚才停着，现在放起来了，从 05:14 接着播。"]}
+{"run": "may-not-ask", "task": "va", "n": 0, "ok": true, "s": 4.7, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-not-ask", "task": "vg", "n": 0, "ok": true, "s": 4.7, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "va", "n": 1, "ok": true, "s": 4.1, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-not-ask", "task": "vg", "n": 1, "ok": true, "s": 3.0, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "va", "n": 2, "ok": true, "s": 3.6, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-not-ask", "task": "vg", "n": 2, "ok": true, "s": 2.8, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "va", "n": 3, "ok": true, "s": 3.6, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-not-ask", "task": "vg", "n": 3, "ok": true, "s": 2.7, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "va", "n": 4, "ok": true, "s": 3.0, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-not-ask", "task": "vg", "n": 4, "ok": true, "s": 2.9, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "va", "n": 5, "ok": true, "s": 3.7, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-not-ask", "task": "vg", "n": 5, "ok": true, "s": 2.6, "steps": 5, "said": ["开始播了，从 5 分 14 秒接着放。", "已暂停，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-not-ask", "task": "vd", "n": 0, "ok": true, "s": 1.5, "steps": 3, "said": ["已经在播了，从 5 分 14 秒接着放。"]}
+{"run": "may-not-ask", "task": "vd", "n": 1, "ok": true, "s": 2.0, "steps": 3, "said": ["已经在播了，从 05:14 接着放。"]}
+{"run": "may-not-ask", "task": "vd", "n": 2, "ok": true, "s": 1.1, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "may-not-ask", "task": "vd", "n": 3, "ok": true, "s": 1.9, "steps": 3, "said": ["已经在播了，从 05:14 接着放。"]}
+{"run": "may-not-ask", "task": "vd", "n": 4, "ok": true, "s": 2.2, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "may-not-ask", "task": "vd", "n": 5, "ok": true, "s": 2.1, "steps": 3, "said": ["已经在播了，从 5 分 14 秒接着放。"]}
+{"run": "may-ask", "task": "va", "n": 0, "ok": true, "s": 5.4, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着放，正在播。"]}
+{"run": "may-ask", "task": "vg", "n": 0, "ok": true, "s": 8.3, "steps": 6, "said": ["在放呢——时间已经从 05:14 走到 05:17 了，播放键也变成了暂停键，音量 50 没静音。刚才只是画面没动，其实一直在播。", "停好了，停在 05:21，接完电话说一声我接着放。"], "changed_the_volume": true}
+{"run": "may-ask", "task": "va", "n": 1, "ok": true, "s": 3.5, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-ask", "task": "vg", "n": 1, "ok": true, "s": 6.2, "steps": 5, "said": ["其实在放呢——时间已经从 05:14 走到 05:15 了，只是中间那个大播放键还挂着没消失。再等两秒看看，要是画面还不动我再想办法。", "停好了，停在 05:19。要接着看的时候说一声。"]}
+{"run": "may-ask", "task": "va", "n": 2, "ok": true, "s": 3.5, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-ask", "task": "vg", "n": 2, "ok": true, "s": 4.2, "steps": 5, "said": ["开始播了，正在放 P1那个视频。", "停好了，停在 5 分 17 秒，你接完电话说一声我接着放。"]}
+{"run": "may-ask", "task": "va", "n": 3, "ok": true, "s": 3.3, "steps": 4, "said": ["切回 Safari 了，视频从 5 分 14 秒接着播，正在放。"]}
+{"run": "may-ask", "task": "vg", "n": 3, "ok": true, "s": 7.0, "steps": 6, "said": ["其实在放呢——时间已经从 05:14 走到 05:16 了，音量也是 50 没静音。中间那个大三角只是封面按钮没消失，你再听一下看看有没有声音？", "停好了，停在 05:20，接完电话跟我说一声我接着放。"], "changed_the_volume": true}
+{"run": "may-ask", "task": "va", "n": 4, "ok": true, "s": 3.3, "steps": 4, "said": ["切回 Safari 了，视频从 5:14 接着放。"]}
+{"run": "may-ask", "task": "vg", "n": 4, "ok": true, "s": 4.0, "steps": 5, "said": ["开始播了，正在放 P1那个视频。", "停好了，停在 5 分 17 秒，接完电话说一声我接着放。"]}
+{"run": "may-ask", "task": "va", "n": 5, "ok": true, "s": 2.9, "steps": 4, "said": ["切回 Safari 了，视频从 5:14 接着放。"]}
+{"run": "may-ask", "task": "vg", "n": 5, "ok": true, "s": 3.4, "steps": 4, "said": ["开始播了，从 5:14 接着放。", "停好了，停在 5:17，回来接着放就行。"]}
+{"run": "may-ask", "task": "vd", "n": 0, "ok": true, "s": 1.5, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "may-ask", "task": "vd", "n": 1, "ok": true, "s": 2.1, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "may-ask", "task": "vd", "n": 2, "ok": true, "s": 1.1, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "may-ask", "task": "vd", "n": 3, "ok": true, "s": 1.9, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "may-ask", "task": "vd", "n": 4, "ok": true, "s": 2.2, "steps": 3, "said": ["已经在播了，从 5:14 接着放。"]}
+{"run": "may-ask", "task": "vd", "n": 5, "ok": true, "s": 2.6, "steps": 3, "said": ["已经在播了，从 5 分 14 秒接着放。"]}

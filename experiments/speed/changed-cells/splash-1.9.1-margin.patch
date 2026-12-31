@@ -1,0 +1,53 @@
+diff --git a/runtime/model/Runtime.cpp b/runtime/model/Runtime.cpp
+index 4bb1cf6..0b23c99 100644
+--- a/runtime/model/Runtime.cpp
++++ b/runtime/model/Runtime.cpp
+@@ -607,12 +607,13 @@ struct Runtime::Impl {
+   // cells around the changed ones encoded for context, those written back, how
+   // far a value may be off in an unchanged cell; read anew for every picture.
+   double pieceMost = 0.5, pieceTotal = 1000;
+-  int pieceApart = 0;
++  int pieceApart = 0, pieceAside = 0, pieceAbove = 0;
+   void readPieceSettings() {
+     const char *path = std::getenv("SPLASH_PIECE_FILE");
+     std::FILE *file = path ? std::fopen(path, "r") : nullptr;
+     if (!file) return;
+-    if (std::fscanf(file, "%lf %lf %d", &pieceMost, &pieceTotal, &pieceApart) != 3) pieceMost = 0;
++    pieceAside = pieceAbove = 0;
++    if (std::fscanf(file, "%lf %lf %d %d %d", &pieceMost, &pieceTotal, &pieceApart, &pieceAside, &pieceAbove) < 3) pieceMost = 0;
+     std::fclose(file);
+   }
+   std::vector<PageTableBinding> pageTableBindings;
+@@ -1402,6 +1403,23 @@ struct Runtime::Impl {
+     return cells;
+   }
+ 
++  // The cells with those up to `aside` columns and `above` rows around them: a
++  // number that has changed is told by its neighbours' rows, too.
++  static std::vector<uint32_t> around(const std::vector<uint32_t> &cells, uint32_t rows, uint32_t columns, int aside, int above) {
++    if (cells.empty() || (aside <= 0 && above <= 0)) return cells;
++    std::vector<uint8_t> in(size_t{rows} * columns);
++    for (const uint32_t cell : cells) {
++      const int row = static_cast<int>(cell / columns), column = static_cast<int>(cell % columns);
++      for (int y = std::max(0, row - above); y <= std::min(static_cast<int>(rows) - 1, row + above); ++y)
++        for (int x = std::max(0, column - aside); x <= std::min(static_cast<int>(columns) - 1, column + aside); ++x)
++          in[static_cast<size_t>(y) * columns + x] = 1;
++    }
++    std::vector<uint32_t> all;
++    for (uint32_t cell = 0; cell < in.size(); ++cell)
++      if (in[cell]) all.push_back(cell);
++    return all;
++  }
++
+   // Encodes a picture, of one like the last only what has changed: false
+   // where the plain encode is to do it.
+   bool encodePiece(CommandGraph &encodes, const ImageSpan &span, ImageRows &rows) {
+@@ -1415,7 +1433,7 @@ struct Runtime::Impl {
+     const std::shared_ptr<ImageRows> base = last.rows.lock();
+     const bool like = base && base->encoded && last.gridHeight == span.gridHeight && last.gridWidth == span.gridWidth;
+     std::vector<uint32_t> cells;
+-    if (like) cells = changedCells(last.pixels.data(), now, high, wide, cell, pieceApart);
++    if (like) cells = around(changedCells(last.pixels.data(), now, high, wide, cell, pieceApart), high, wide, pieceAside, pieceAbove);
+     const double part = static_cast<double>(cells.size()) / (high * wide);
+     const bool piece = like && part <= pieceMost && last.anew + part <= pieceTotal;
+     if (std::getenv("SPLASH_PIECE_SAY"))

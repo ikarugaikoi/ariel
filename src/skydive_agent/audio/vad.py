@@ -1,4 +1,5 @@
-"""7x24 streaming VAD: Silero ONNX neural VAD (no PyTorch needed) + EnergyVAD fallback."""
+# Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
+"""When somebody speaks: Silero, a small network, or by loudness alone where that is missing."""
 from __future__ import annotations
 
 import array
@@ -9,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Literal, Protocol, runtime_checkable
 
-from ..config import VADConfig, _default_user_data_dir
+from ..config import SUPPORT, VADConfig
 
 
 def rms_dbfs(pcm16: bytes) -> float:
@@ -27,7 +28,7 @@ def rms_dbfs(pcm16: bytes) -> float:
 
 @dataclass(frozen=True)
 class VADEvent:
-    kind: Literal["speech_start", "speech_chunk", "speech_partial", "speech_end"]
+    kind: Literal["speech_start", "speech_partial", "speech_end"]
     pcm: bytes
     duration_ms: float
     speech_prob: float | None = None
@@ -98,10 +99,8 @@ class EnergyVAD:
         total_ms = len(self._utterance) / self._bytes_per_ms
         if voiced:
             self._silence_ms = 0.0
-            events.append(VADEvent("speech_chunk", chunk, dur_ms))
             if (
-                self.cfg.streaming_partial
-                and total_ms >= self.cfg.partial_min_ms
+                total_ms >= self.cfg.partial_min_ms
                 and (total_ms - self._last_partial_ms) >= self.cfg.partial_interval_ms
             ):
                 self._last_partial_ms = total_ms
@@ -112,8 +111,6 @@ class EnergyVAD:
                 full = bytes(self._utterance)
                 self.reset()
                 events.append(VADEvent("speech_end", full, total_ms))
-            else:
-                events.append(VADEvent("speech_chunk", chunk, dur_ms))
         return events
 
     def flush(self) -> list[VADEvent]:
@@ -126,35 +123,14 @@ class EnergyVAD:
         return [VADEvent("speech_end", full, total_ms)]
 
 
-def _locate_silero_onnx(explicit_path: str = "") -> Path:
-    if explicit_path:
-        p = Path(explicit_path).expanduser()
-        if p.is_file():
-            return p
-        raise FileNotFoundError(f"Silero VAD ONNX not found: {p}")
-    # Check bundled `models/silero_vad.onnx` inside standalone `.app` / user data dir / package tree first
-    here = Path(__file__).resolve()
-    extra_roots: list[Path] = []
-    try:
-        extra_roots.append(Path.cwd())
-    except OSError:
-        pass
-    extra_roots.append(_default_user_data_dir())
-    for root in [*extra_roots, *here.parents]:
-        bundled = root / "models" / "silero_vad.onnx"
-        if bundled.is_file():
-            return bundled
-    spec = importlib.util.find_spec("silero_vad")
-    if spec is None or not spec.submodule_search_locations:
-        raise FileNotFoundError("silero_vad not installed; run `pip install --no-deps silero-vad`")
-    pkg_dir = Path(spec.submodule_search_locations[0]).resolve()
-    for candidate in (pkg_dir / "data" / "silero_vad.onnx", pkg_dir / "files" / "silero_vad.onnx"):
-        if candidate.is_file():
-            return candidate
-    matches = list(pkg_dir.rglob("silero_vad*.onnx"))
-    if matches:
-        return matches[0]
-    raise FileNotFoundError(f"silero_vad.onnx not found in {pkg_dir}")
+def _silero_file(given: str = "") -> Path:
+    """The one that is named, one put beside the other models, or the one of the installed package."""
+    package = importlib.util.find_spec("silero_vad")
+    inside = Path(package.submodule_search_locations[0]).rglob("silero_vad.onnx") if package and package.submodule_search_locations else ()
+    for file in [Path(given).expanduser()] if given else [SUPPORT / "models" / "silero_vad.onnx", *sorted(inside)]:
+        if file.is_file():
+            return file
+    raise FileNotFoundError(f"no Silero model{f' at {given}' if given else '; run `pip install --no-deps silero-vad`'}")
 
 
 class _SileroOnnxScorer:
@@ -211,8 +187,10 @@ class SileroVAD:
         if prob_fn is not None:
             self._prob_fn = prob_fn
         else:
-            self._scorer = _SileroOnnxScorer(_locate_silero_onnx(self.cfg.silero_model_path), self.cfg.sample_rate)
+            self._scorer = _SileroOnnxScorer(_silero_file(self.cfg.silero_model_path), self.cfg.sample_rate)
             self._prob_fn = self._scorer.score
+        self._lead = bytearray()
+        self._prefix = b""
         self._pending = bytearray()
         self._in_speech = False
         self._voiced_ms = 0.0
@@ -225,7 +203,28 @@ class SileroVAD:
     def in_speech(self) -> bool:
         return self._in_speech
 
+    @property
+    def onset_pending(self) -> bool:
+        return not self._in_speech and self._voiced_ms > 0
+
+    @property
+    def tail_ms(self) -> float:
+        return self._silence_ms
+
+    def verification_pcm(self) -> bytes:
+        """A candidate after five quiet Silero windows, without closing the segment."""
+        if 160 <= self._silence_ms <= 224 and self.cfg.hangover_ms >= 256:
+            return bytes(self._utterance)
+        return b""
+
+    def draft_pcm(self) -> bytes:
+        if 32 <= self._silence_ms <= 128 and len(self._utterance) >= self._bytes_per_ms * 350:
+            return bytes(self._utterance)
+        return b""
+
     def reset(self) -> None:
+        self._lead.clear()
+        self._prefix = b""
         self._pending.clear()
         self._in_speech = False
         self._voiced_ms = 0.0
@@ -257,11 +256,19 @@ class SileroVAD:
                         self._in_speech = True
                         self._silence_ms = 0.0
                         self._last_partial_ms = 0.0
+                        self._prefix = bytes(self._lead)
+                        self._lead.clear()
                         initial = bytes(self._pre_roll)
                         self._pre_roll.clear()
                         self._utterance = bytearray(initial)
                         events.append(VADEvent("speech_start", initial, len(initial) / self._bytes_per_ms, prob))
+                        if self._voiced_ms >= self.cfg.partial_min_ms:
+                            self._last_partial_ms = self._voiced_ms
+                            events.append(VADEvent("speech_partial", self._prefix + initial, self._voiced_ms, prob))
                 else:
+                    self._lead.extend(self._pre_roll)
+                    self._lead.extend(win)
+                    del self._lead[:-5 * self._window_bytes]
                     self._voiced_ms = 0.0
                     self._pre_roll.clear()
                 continue
@@ -269,14 +276,13 @@ class SileroVAD:
             total_ms = len(self._utterance) / self._bytes_per_ms
             if voiced:
                 self._silence_ms = 0.0
-                events.append(VADEvent("speech_chunk", win, self._window_ms, prob))
                 if (
-                    self.cfg.streaming_partial
-                    and total_ms >= self.cfg.partial_min_ms
+                    total_ms >= self.cfg.partial_min_ms
                     and (total_ms - self._last_partial_ms) >= self.cfg.partial_interval_ms
                 ):
                     self._last_partial_ms = total_ms
-                    events.append(VADEvent("speech_partial", bytes(self._utterance), total_ms, prob))
+                    prefix = self._prefix if total_ms < 384 else self._prefix[-3 * self._window_bytes:]
+                    events.append(VADEvent("speech_partial", prefix + bytes(self._utterance), total_ms, prob))
             else:
                 self._silence_ms += self._window_ms
                 if self._silence_ms >= self.cfg.hangover_ms:
@@ -290,8 +296,6 @@ class SileroVAD:
                     if self._scorer is not None:
                         self._scorer.reset_states()
                     events.append(VADEvent("speech_end", full, total_ms, prob))
-                else:
-                    events.append(VADEvent("speech_chunk", win, self._window_ms, prob))
         return events
 
     def flush(self) -> list[VADEvent]:
@@ -318,7 +322,7 @@ def make_vad(cfg: VADConfig | None = None) -> StreamingVAD:
             # A missing `silero-vad` package / model file must not stop the brain from starting
             # (it used to crash every fresh Windows/Linux source install, whose config says "silero").
             print(
-                f"[MiniSkydive] WARNING: Silero VAD unavailable ({exc}); using the built-in energy VAD instead. "
+                f"[Ariel] WARNING: Silero VAD unavailable ({exc}); using the built-in energy VAD instead. "
                 "Voice detection is less robust to background noise. To restore Silero run: "
                 "pip install --no-deps silero-vad",
                 file=sys.stderr,

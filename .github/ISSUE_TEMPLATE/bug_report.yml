@@ -1,5 +1,5 @@
 name: Bug Report / 问题反馈
-description: Report a bug or crash in MiniSkydive / 反馈程序故障或崩溃
+description: Report a bug or crash in Ariel / 反馈程序故障或崩溃
 labels: ["bug"]
 body:
   - type: dropdown
@@ -8,11 +8,7 @@ body:
       label: Platform / 操作系统
       options:
         - macOS (Apple Silicon)
-        - macOS (Intel)
-        - Windows 10/11 (Preview)
-        - Linux (Preview)
-        - Android Phone (Preview)
-        - SkyDive-Arena / MCP
+        - another Mac / 别的 Mac
     validations:
       required: true
   - type: input
@@ -26,7 +22,7 @@ body:
     id: repro
     attributes:
       label: Steps to Reproduce / 复现步骤
-      placeholder: 1. Launch MiniSkydive...
+      placeholder: 1. Launch Ariel...
     validations:
       required: true
   - type: textarea
@@ -39,4 +35,4 @@ body:
     id: logs
     attributes:
       label: Logs or Screenshots / 日志或截图（请脱敏 API Key 与隐私路径）
-      placeholder: Paste relevant lines from brain.log / client.log (redact any API keys!)
+      placeholder: Paste relevant lines from brain.log (redact any API keys!)

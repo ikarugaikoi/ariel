@@ -1,11 +1,10 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AppKit
 import CoreText
 import NaturalLanguage
 import QuartzCore
 
-/// Older SDKs (AppKit 25xx and earlier) don't declare NSGlassEffectView.
 private func glassBackdrop(frame: NSRect, radius: CGFloat) -> NSView {
-    #if canImport(AppKit, _version: 2600)
     if #available(macOS 26.0, *) {
         let glass = NSGlassEffectView(frame: frame)
         glass.style = .regular
@@ -13,7 +12,6 @@ private func glassBackdrop(frame: NSRect, radius: CGFloat) -> NSView {
         glass.tintColor = NSColor(srgbRed: 0.10, green: 0.14, blue: 0.21, alpha: 0.30)
         return glass
     }
-    #endif
     let blur = NSVisualEffectView(frame: frame)
     blur.material = .hudWindow
     blur.blendingMode = .behindWindow
@@ -166,9 +164,6 @@ private final class StatusOrb: CALayer {
 final class SkydiveSubtitlePlatter: NSPanel {
     override var canBecomeMain: Bool { false }
     override var canBecomeKey: Bool { false }
-    var enabled = true {
-        didSet { if !enabled { dismiss() } }
-    }
     var hasCaption: Bool { !displayed.isEmpty }
 
     private let host: NSView
@@ -262,10 +257,14 @@ final class SkydiveSubtitlePlatter: NSPanel {
         let incremental = !displayed.isEmpty && next == pending.count && text.hasPrefix(displayed)
         let delta = incremental ? String(text.dropFirst(displayed.count)) : text
         show(text: delta, interval: 0, done: false, append: incremental, ttlMs: 2500)
+        isTranscript = true
     }
 
+    /// The user's own words are shown, not an answer.
+    private(set) var isTranscript = false
+
     func show(text: String, interval: Double, done: Bool, append: Bool, ttlMs: Int? = nil) {
-        guard enabled else { return }
+        isTranscript = false
         let entering = !isVisible || dismissal != nil
         expiry?.invalidate()
         stream?.invalidate()
@@ -388,11 +387,7 @@ final class SkydiveSubtitlePlatter: NSPanel {
         let radius = min(round(41 * unit), rect.height / 2)
         surface.frame = rect
         surface.layer?.cornerRadius = radius
-        #if canImport(AppKit, _version: 2600)
-        if #available(macOS 26.0, *) {
-            (surface as? NSGlassEffectView)?.cornerRadius = radius
-        }
-        #endif
+        if #available(macOS 26.0, *) { (surface as? NSGlassEffectView)?.cornerRadius = radius }
         shadow.frame = rect
         shadow.shadowPath = CGPath(roundedRect: shadow.bounds, cornerWidth: radius,
                                    cornerHeight: radius, transform: nil)
@@ -427,206 +422,5 @@ final class SkydiveSubtitlePlatter: NSPanel {
         }
         dismissal = timer
         RunLoop.main.add(timer, forMode: .common)
-    }
-}
-
-/// Coordinates are local screen points, measured down from the top left.
-final class SkydiveScreenLabelLayer: NSView {
-    override var isFlipped: Bool { true }
-    override func hitTest(_ point: NSPoint) -> NSView? { nil }
-
-    private struct AnnotationObstacle {
-        let rect: CGRect
-        let group: CALayer
-        let expiry: Double
-    }
-    private var annotations = [AnnotationObstacle]()
-    var hasLabels: Bool { !annotations.isEmpty }
-
-    /// Avoid the Floating Bar and the small interactive ink
-    /// toolbar. The full-width, click-through subtitle panel is transparent
-    /// outside its platter and must not reserve the entire bottom of the screen.
-    private var controlRects: [CGRect] {
-        guard let window else { return [] }
-        return NSApp.windows.compactMap { other in
-            guard other !== window, other.isVisible, other is NSPanel,
-                  !other.ignoresMouseEvents, other.frame.intersects(window.frame),
-                  other.frame.width < window.frame.width * 0.8,
-                  other.level.rawValue >= NSWindow.Level.floating.rawValue else { return nil }
-            let rect = convert(window.convertFromScreen(other.frame), from: nil)
-            return rect.insetBy(dx: -12, dy: -12)
-        }
-    }
-
-    // Nearest free rectangle. A solution either keeps the requested coordinate
-    // on each axis, or touches a screen/obstacle edge on that axis.
-    private func placement(_ point: CGPoint, size: CGSize, in safe: CGRect,
-                           target: CGPoint?, avoiding controls: [CGRect] = []) -> CGRect? {
-        func x(_ n: CGFloat) -> CGFloat { min(max(n, safe.minX), safe.maxX - size.width) }
-        func y(_ n: CGFloat) -> CGFloat { min(max(n, safe.minY), safe.maxY - size.height) }
-        let preferred = CGPoint(x: x(point.x.rounded()), y: y(point.y.rounded()))
-        var obstacles = controls + annotations.map { $0.rect.insetBy(dx: -10, dy: -10) }
-        if let target {
-            obstacles.append(CGRect(origin: target, size: .zero).insetBy(dx: -12, dy: -12))
-        }
-        var rows = [preferred.y]
-        for box in obstacles {
-            rows.append(y(box.minY - size.height))
-            rows.append(y(box.maxY))
-        }
-        var best: CGRect?
-        var distance = CGFloat.infinity
-        for top in rows where abs(top - preferred.y) < distance {
-            let row = obstacles.filter { $0.minY < top + size.height && $0.maxY > top }
-            var columns = [preferred.x]
-            for box in row {
-                columns.append(x(box.minX - size.width))
-                columns.append(x(box.maxX))
-            }
-            for left in columns {
-                let delta = hypot(left - preferred.x, top - preferred.y)
-                guard delta < distance, !row.contains(where: {
-                    $0.minX < left + size.width && $0.maxX > left
-                }) else { continue }
-                best = CGRect(x: left, y: top, width: size.width, height: size.height)
-                distance = delta
-                if delta == 0 { return best }
-            }
-        }
-        return best
-    }
-
-    func add(text: String, at point: CGPoint, background: Bool, target: CGPoint?,
-             color: NSColor?, fontSize: CGFloat, ttlMs: Int? = nil) {
-        guard !text.isEmpty, bounds.width > 100, bounds.height > 100 else { return }
-        wantsLayer = true
-        guard let layer else { return }
-        let safe = bounds.insetBy(dx: 16, dy: 16)
-        let scale = window?.backingScaleFactor ?? 1
-        let em = min(144, safe.height * 0.4, safe.width * 0.2, max(8, fontSize))
-        let horizontal = background ? ceil(em * 0.72) : 0
-        let vertical = background ? ceil(em * 0.35) : 0
-        let maxLines = max(1, Int((safe.height - 2 * vertical) / ceil(1.36 * em)))
-        let layout = InkText(text, font: .systemFont(ofSize: em, weight: .medium),
-                             color: color ?? .white, maxWidth: floor(safe.width - 2 * horizontal),
-                             maxLines: maxLines)
-        let size = CGSize(width: layout.size.width + 2 * horizontal,
-                          height: layout.size.height + 2 * vertical)
-        let controls = controlRects
-        var position = placement(point, size: size, in: safe, target: target, avoiding: controls)
-        if position == nil, !controls.isEmpty {
-            position = placement(point, size: size, in: safe, target: target)
-        }
-        if position == nil { position = placement(point, size: size, in: safe, target: nil) }
-        // If the entire screen fills up, retire the oldest label first.
-        while position == nil, !annotations.isEmpty {
-            annotations.removeFirst().group.removeFromSuperlayer()
-            position = placement(point, size: size, in: safe, target: nil)
-        }
-        guard let rect = position else { return }
-        let group = CALayer()
-        group.frame = rect
-        layer.addSublayer(group)
-        let expiry = (ttlMs ?? 0) > 0 ? CACurrentMediaTime() + Double(ttlMs ?? 0) / 1000 : .infinity
-        annotations.append(AnnotationObstacle(rect: rect, group: group, expiry: expiry))
-        if let target, !rect.contains(target) {
-            leader(in: group, to: CGPoint(x: target.x - rect.minX, y: target.y - rect.minY),
-                   scale: scale, tint: color ?? .white)
-        }
-
-        let label = CALayer()
-        label.contentsScale = scale
-        // Leave transparent pixels around bare lettering for its contrast halo.
-        let inset: CGFloat = background ? 0 : 12
-        label.frame = group.bounds.insetBy(dx: -inset, dy: -inset)
-        let rgb = (color ?? .white).usingColorSpace(.sRGB) ?? NSColor(hex: 0xFFFFFF)
-        let dark = rgb.redComponent * 0.21 + rgb.greenComponent * 0.72 + rgb.blueComponent * 0.07 < 0.48
-        let contrast: NSColor = dark ? .white : .black
-        label.contents = bitmap(label.bounds.size, scale: scale) { ctx in
-            if background {
-                let radius = min(rect.height / 2, round(em * 1.1))
-                let path = CGPath(roundedRect: label.bounds.insetBy(dx: 0.5, dy: 0.5),
-                                  cornerWidth: radius, cornerHeight: radius, transform: nil)
-                ctx.addPath(path)
-                let fill = dark ? NSColor.white : NSColor(hex: 0x111824)
-                ctx.setFillColor(fill.withAlphaComponent(0.87).cgColor)
-                ctx.setStrokeColor(NSColor.white.withAlphaComponent(0.29).cgColor)
-                ctx.setLineWidth(1)
-                ctx.drawPath(using: .fillStroke)
-            } else {
-                ctx.setShadow(offset: CGSize(width: 0, height: -1), blur: 5,
-                              color: contrast.withAlphaComponent(0.96).cgColor)
-            }
-            layout.draw(in: ctx, origin: CGPoint(x: horizontal + inset, y: vertical + inset))
-        }
-        label.shadowOpacity = background ? 0.24 : 0.69
-        label.shadowColor = background ? NSColor.black.cgColor : contrast.cgColor
-        label.shadowRadius = background ? 10 : 2
-        label.shadowOffset = CGSize(width: 0, height: background ? 3 : 1)
-        group.addSublayer(label)
-
-        let slide = CASpringAnimation(keyPath: "position.y")
-        slide.fromValue = label.position.y + 13
-        slide.toValue = label.position.y
-        slide.stiffness = 270
-        slide.damping = 23
-        slide.duration = slide.settlingDuration
-        label.add(slide, forKey: "arrival")
-        fade(group, from: 0, to: 1, duration: 0.21)
-    }
-
-    private func leader(in group: CALayer, to target: CGPoint, scale: CGFloat, tint: NSColor) {
-        let box = group.bounds
-        let radius: CGFloat = 4
-        let path = CGMutablePath()
-        path.move(to: target)
-        if target.x < 0 || target.x > box.width {
-            let end = CGPoint(x: target.x < 0 ? -6 : box.width + 6, y: box.midY)
-            let inset = min(36, abs(target.x - end.x) * 0.4)
-            path.addLine(to: CGPoint(x: end.x + (target.x < 0 ? -inset : inset), y: end.y))
-            path.addLine(to: end)
-        } else {
-            let corner = min(box.midY, box.midX)
-            path.addLine(to: CGPoint(x: min(box.width - corner, max(corner, target.x)),
-                                     y: target.y < 0 ? 0 : box.height))
-        }
-        let wire = CAShapeLayer()
-        wire.contentsScale = scale
-        wire.path = path
-        wire.fillColor = nil
-        wire.strokeColor = tint.withAlphaComponent(0.67).cgColor
-        wire.lineJoin = .round
-        wire.lineWidth = 1.5
-        group.addSublayer(wire)
-        let dot = CALayer()
-        dot.frame = CGRect(x: target.x - radius, y: target.y - radius, width: radius * 2, height: radius * 2)
-        dot.cornerRadius = radius
-        dot.backgroundColor = tint.cgColor
-        dot.shadowOpacity = 0.85
-        dot.shadowColor = tint.cgColor
-        dot.shadowRadius = 5
-        dot.shadowOffset = .zero
-        group.addSublayer(dot)
-    }
-
-    func expire(at time: Double) {
-        guard annotations.contains(where: { $0.expiry <= time }) else { return }
-        remove(annotations.filter { $0.expiry <= time })
-        annotations.removeAll { $0.expiry <= time }
-    }
-
-    func clear() {
-        remove(annotations)
-        annotations.removeAll()
-    }
-
-    private func remove(_ fading: [AnnotationObstacle]) {
-        guard !fading.isEmpty else { return }
-        CATransaction.begin()
-        CATransaction.setCompletionBlock { fading.forEach { $0.group.removeFromSuperlayer() } }
-        for item in fading {
-            fade(item.group, from: item.group.presentation()?.opacity ?? 1, to: 0, duration: 0.3)
-        }
-        CATransaction.commit()
     }
 }

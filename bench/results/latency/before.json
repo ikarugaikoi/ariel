@@ -1,0 +1,467 @@
+[
+ {
+  "case": "press send",
+  "ok": true,
+  "caption": 0.62,
+  "lag": 0.28,
+  "text": 1.0,
+  "act": 1.81,
+  "total": 3.23,
+  "heard": "按一下发送。",
+  "did": [
+   "click 1760 999",
+   "done \"已点击发送按钮，消息已发出。\""
+  ],
+  "said": []
+ },
+ {
+  "case": "press send, um",
+  "ok": true,
+  "caption": 0.79,
+  "lag": 0.26,
+  "text": 1.03,
+  "act": 1.81,
+  "total": 3.3,
+  "heard": "嗯，你按一下发送吧。",
+  "did": [
+   "click 1760 999",
+   "done \"已点击发送按钮，消息已发出\""
+  ],
+  "said": []
+ },
+ {
+  "case": "open a chat",
+  "ok": true,
+  "caption": 0.3,
+  "lag": 0.26,
+  "text": 1.01,
+  "act": 1.84,
+  "total": 3.26,
+  "heard": "点一下项目群。",
+  "did": [
+   "click 81 163",
+   "done \"已点击项目群\""
+  ],
+  "said": []
+ },
+ {
+  "case": "open a chat, um",
+  "ok": true,
+  "caption": 1.03,
+  "lag": 0.25,
+  "text": 1.04,
+  "act": 1.85,
+  "total": 3.64,
+  "heard": "啊，点一下那个项目群。",
+  "did": [
+   "click 81 163",
+   "done \"已点击项目群\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write",
+  "ok": true,
+  "caption": 0.34,
+  "lag": 0.24,
+  "text": 1.11,
+  "act": 1.97,
+  "total": 4.38,
+  "heard": "在输入框里输入明天下午三点见。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框中输入\\\"明天下午三点见。\\\"\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write, do not send",
+  "ok": true,
+  "caption": 1.15,
+  "lag": 0.28,
+  "text": 1.12,
+  "act": 1.96,
+  "total": 4.34,
+  "heard": "写一句，明天下午三点见。先别发送。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框写好\\\"明天下午三点见。\\\"，未发送。\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write and send",
+  "ok": true,
+  "caption": 0.42,
+  "lag": 0.26,
+  "text": 1.06,
+  "act": 1.85,
+  "total": 5.46,
+  "heard": "输入明天下午三点见，然后发送。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见\"",
+   "click 1760 999",
+   "done \"已输入并发送消息'明天下午三点见'\""
+  ],
+  "said": []
+ },
+ {
+  "case": "pause inside",
+  "ok": true,
+  "caption": 0.86,
+  "lag": 0.25,
+  "text": 1.01,
+  "act": 1.82,
+  "total": 4.21,
+  "heard": "在输入框里输入，明天下午三点见。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框中输入\\\"明天下午三点见。\\\"\""
+  ],
+  "said": []
+ },
+ {
+  "case": "scroll",
+  "ok": true,
+  "caption": 0.29,
+  "lag": 0.26,
+  "text": 1.02,
+  "act": 1.5,
+  "total": 3.01,
+  "heard": "往下滚动一点。",
+  "did": [
+   "scroll 960 540 0 300",
+   "done \"页面已向下滚动\""
+  ],
+  "said": []
+ },
+ {
+  "case": "click on a page",
+  "ok": true,
+  "caption": 0.3,
+  "lag": 0.27,
+  "text": 1.06,
+  "act": 2.0,
+  "total": 4.16,
+  "heard": "帮我点一下那个 resources.",
+  "did": [
+   "click 430 37",
+   "done \"已点击 Resources\""
+  ],
+  "said": []
+ },
+ {
+  "case": "press send",
+  "ok": true,
+  "caption": 0.62,
+  "lag": 0.28,
+  "text": 0.99,
+  "act": 1.78,
+  "total": 3.24,
+  "heard": "按一下发送。",
+  "did": [
+   "click 1760 999",
+   "done \"已点击发送按钮，消息已发出。\""
+  ],
+  "said": []
+ },
+ {
+  "case": "press send, um",
+  "ok": true,
+  "caption": 0.78,
+  "lag": 0.26,
+  "text": 1.02,
+  "act": 1.78,
+  "total": 3.55,
+  "heard": "嗯，你按一下发送吧。",
+  "did": [
+   "click 1760 999",
+   "done \"已点击发送按钮，消息已发出\""
+  ],
+  "said": []
+ },
+ {
+  "case": "open a chat",
+  "ok": true,
+  "caption": 0.29,
+  "lag": 0.27,
+  "text": 1.76,
+  "act": 2.54,
+  "total": 3.97,
+  "heard": "点一下项目群。",
+  "did": [
+   "click 81 163",
+   "done \"已点击项目群\""
+  ],
+  "said": []
+ },
+ {
+  "case": "open a chat, um",
+  "ok": true,
+  "caption": 1.03,
+  "lag": 0.24,
+  "text": 1.07,
+  "act": 1.89,
+  "total": 3.3,
+  "heard": "啊，点一下那个项目群。",
+  "did": [
+   "click 81 163",
+   "done \"已点击项目群\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write",
+  "ok": true,
+  "caption": 0.33,
+  "lag": 0.25,
+  "text": 1.11,
+  "act": 1.96,
+  "total": 4.36,
+  "heard": "在输入框里输入明天下午三点见。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框中输入\\\"明天下午三点见。\\\"\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write, do not send",
+  "ok": true,
+  "caption": 1.14,
+  "lag": 0.28,
+  "text": 1.11,
+  "act": 1.93,
+  "total": 4.36,
+  "heard": "写一句，明天下午三点见。先别发送。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框写好\\\"明天下午三点见。\\\"，未发送。\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write and send",
+  "ok": true,
+  "caption": 0.43,
+  "lag": 0.27,
+  "text": 1.08,
+  "act": 1.9,
+  "total": 5.51,
+  "heard": "输入明天下午三点见，然后发送。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见\"",
+   "click 1760 999",
+   "done \"已输入并发送消息'明天下午三点见'\""
+  ],
+  "said": []
+ },
+ {
+  "case": "pause inside",
+  "ok": true,
+  "caption": 0.86,
+  "lag": 0.24,
+  "text": 1.1,
+  "act": 1.95,
+  "total": 4.46,
+  "heard": "在输入框里输入，明天下午三点见。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框中输入\\\"明天下午三点见。\\\"\""
+  ],
+  "said": []
+ },
+ {
+  "case": "scroll",
+  "ok": true,
+  "caption": 0.3,
+  "lag": 0.26,
+  "text": 1.31,
+  "act": 1.77,
+  "total": 3.34,
+  "heard": "往下滚动一点。",
+  "did": [
+   "scroll 960 540 0 300",
+   "done \"已向下滚动页面\""
+  ],
+  "said": []
+ },
+ {
+  "case": "click on a page",
+  "ok": true,
+  "caption": 0.3,
+  "lag": 0.28,
+  "text": 1.02,
+  "act": 2.02,
+  "total": 3.56,
+  "heard": "帮我点一下那个 resources.",
+  "did": [
+   "click 430 37",
+   "done \"已点击 Resources\""
+  ],
+  "said": []
+ },
+ {
+  "case": "press send",
+  "ok": true,
+  "caption": 0.62,
+  "lag": 0.28,
+  "text": 1.0,
+  "act": 1.81,
+  "total": 3.29,
+  "heard": "按一下发送。",
+  "did": [
+   "click 1760 999",
+   "done \"已点击发送按钮，消息已发出。\""
+  ],
+  "said": []
+ },
+ {
+  "case": "press send, um",
+  "ok": true,
+  "caption": 0.79,
+  "lag": 0.27,
+  "text": 1.03,
+  "act": 1.83,
+  "total": 3.29,
+  "heard": "嗯，你按一下发送吧。",
+  "did": [
+   "click 1760 999",
+   "done \"已点击发送按钮，消息已发出。\""
+  ],
+  "said": []
+ },
+ {
+  "case": "open a chat",
+  "ok": true,
+  "caption": 0.29,
+  "lag": 0.26,
+  "text": 1.02,
+  "act": 1.81,
+  "total": 3.23,
+  "heard": "点一下项目群。",
+  "did": [
+   "click 81 163",
+   "done \"已点击项目群\""
+  ],
+  "said": []
+ },
+ {
+  "case": "open a chat, um",
+  "ok": true,
+  "caption": 1.03,
+  "lag": 0.24,
+  "text": 1.04,
+  "act": 1.84,
+  "total": 3.29,
+  "heard": "啊，点一下那个项目群。",
+  "did": [
+   "click 81 163",
+   "done \"已点击项目群\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write",
+  "ok": true,
+  "caption": 0.34,
+  "lag": 0.25,
+  "text": 1.1,
+  "act": 1.92,
+  "total": 4.37,
+  "heard": "在输入框里输入明天下午三点见。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框中输入\\\"明天下午三点见。\\\"\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write, do not send",
+  "ok": true,
+  "caption": 1.14,
+  "lag": 0.28,
+  "text": 1.12,
+  "act": 1.93,
+  "total": 4.35,
+  "heard": "写一句，明天下午三点见。先别发送。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框写好\\\"明天下午三点见。\\\"，未发送。\""
+  ],
+  "said": []
+ },
+ {
+  "case": "write and send",
+  "ok": true,
+  "caption": 0.42,
+  "lag": 0.27,
+  "text": 1.07,
+  "act": 1.91,
+  "total": 5.92,
+  "heard": "输入明天下午三点见，然后发送。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见\"",
+   "click 1760 999",
+   "done \"已输入并发送消息'明天下午三点见'\""
+  ],
+  "said": []
+ },
+ {
+  "case": "pause inside",
+  "ok": true,
+  "caption": 0.86,
+  "lag": 0.25,
+  "text": 1.02,
+  "act": 1.86,
+  "total": 4.31,
+  "heard": "在输入框里输入，明天下午三点见。",
+  "did": [
+   "click 560 938",
+   "type \"明天下午三点见。\"",
+   "done \"已在输入框中输入\\\"明天下午三点见。\\\"\""
+  ],
+  "said": []
+ },
+ {
+  "case": "scroll",
+  "ok": true,
+  "caption": 0.3,
+  "lag": 0.26,
+  "text": 1.01,
+  "act": 1.51,
+  "total": 3.08,
+  "heard": "往下滚动一点。",
+  "did": [
+   "scroll 960 540 0 300",
+   "done \"页面已向下滚动\""
+  ],
+  "said": []
+ },
+ {
+  "case": "click on a page",
+  "ok": true,
+  "caption": 0.3,
+  "lag": 0.28,
+  "text": 1.02,
+  "act": 2.0,
+  "total": 3.94,
+  "heard": "帮我点一下那个 resources.",
+  "did": [
+   "click 430 38",
+   "done \"已点击 Resources\""
+  ],
+  "said": []
+ }
+]

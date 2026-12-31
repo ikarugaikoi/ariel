@@ -1,5 +1,5 @@
 // swift-tools-version: 6.0
-// MiniSkydive native macOS companion app (clean-room Swift Package).
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import Foundation
 import PackageDescription
 
@@ -24,43 +24,26 @@ let testLinkerSettings: [LinkerSetting] = hasCLTTesting
 
 let package = Package(
     name: "MiniSkydive",
-    platforms: [.macOS(.v13)],
+    platforms: [.macOS(.v14)],
     products: [
         .library(name: "MiniSkydiveKit", targets: ["MiniSkydiveKit"]),
         .executable(name: "MiniSkydiveApp", targets: ["MiniSkydiveApp"]),
     ],
     targets: [
+        .target(name: "ObjCGuard"),
         .target(
             name: "MiniSkydiveKit",
-            swiftSettings: swift5Mode,
-            linkerSettings: [
-                .linkedFramework("AppKit"),
-                .linkedFramework("ApplicationServices"),
-                .linkedFramework("AVFoundation"),
-                .linkedFramework("Carbon"),
-                .linkedFramework("CoreMedia"),
-                .linkedFramework("CoreText"),
-                .linkedFramework("CoreVideo"),
-                .linkedFramework("Metal"),
-                .linkedFramework("MetalKit"),
-                .linkedFramework("NaturalLanguage"),
-                .linkedFramework("QuartzCore"),
-                .linkedFramework("ScreenCaptureKit"),
-            ]
+            dependencies: ["ObjCGuard"],
+            swiftSettings: swift5Mode
         ),
         .executableTarget(
             name: "MiniSkydiveApp",
             dependencies: ["MiniSkydiveKit"],
-            swiftSettings: swift5Mode,
-            linkerSettings: [
-                .linkedFramework("AppKit"),
-                .linkedFramework("Carbon"),
-                .linkedFramework("Security"),
-            ]
+            swiftSettings: swift5Mode
         ),
         .testTarget(
             name: "MiniSkydiveTests",
-            dependencies: ["MiniSkydiveKit"],
+            dependencies: ["MiniSkydiveApp", "MiniSkydiveKit", "ObjCGuard"],
             swiftSettings: testSwiftSettings,
             linkerSettings: testLinkerSettings
         ),

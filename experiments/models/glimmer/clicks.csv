@@ -1,0 +1,5 @@
+test,model,setting,right,of,median_seconds,p90_seconds,"missed (page.target), or right by kind"
+by name,Qwen4,,51,56,0.47,0.75,3.3 4.3 4.7 4.8 4.10
+by name,Glimmer 1.5,,56,56,1.12,3.13,
+by description,Qwen4,,56,60,1.14,,"mark 11/12, place 12/12, price 11/12, row 12/12, state 10/12"
+by description,Glimmer 1.5,,60,60,3.89,,"mark 12/12, place 12/12, price 12/12, row 12/12, state 12/12"

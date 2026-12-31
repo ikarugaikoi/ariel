@@ -1,0 +1,30 @@
+Ariel
+Copyright 2026 the Ariel contributors
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Ariel is a modified version of MiniSkydive
+  https://github.com/MiG-NJU/MiniSkydive
+  by Chang Nie, Xiaoyu Liu, Yuhao Ji, Shaoqi Dong, Yuxuan Du, Chaoyou Fu and the MiniSkydive contributors,
+  licensed under the Apache License, Version 2.0.
+It starts from commit ea8252910b (2026-12-27); the full history up to there is kept in this repository. Since
+then nearly every file has been changed or written anew; CHANGES.md says what was done. Files of the original that
+can hold a comment say in their first lines that they were changed; those that cannot are app/Resources/AppIcon.icns,
+BrandMark.png, MiniSkydive-Info.plist and MiniSkydive.entitlements.
+Ariel is not made, reviewed or endorsed by the MiniSkydive authors. Please do not send them reports about it.
+
+Included from others
+  voice/wespeaker34.onnx   speaker model WeSpeaker ResNet34-LM, trained on VoxCeleb, from
+                           https://huggingface.co/pyannote/wespeaker-voxceleb-resnet34-LM
+                           licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+                           Changed: converted from PyTorch to ONNX (voice/convert.py, voice/export.py).
+
+  experiments/speed/changed-cells/*.patch
+                           changes of ours to Splash 1.9.1 (https://github.com/incoai/splash), with lines of Splash around them;
+                           Splash is licensed under the Apache License, Version 2.0.
+  experiments/models/minicpm-o/squeezed/engine.patch
+                           changes to OpenBMB's llama.cpp-omni (https://github.com/OpenBMB/llama.cpp-omni, revision de250a9),
+                           with lines of it around them; MIT, see engine-LICENSE.txt beside it.
+
+Downloaded or installed by you, not included
+  Qwen4-35B-A3B GSQ-RCO GGUF (ISTA-DASLab), its DFlash2 draft model (incoai), Qwen3-ASR-1.7B 8-bit (mlx-community),
+  and the servers Splash (incoai) and oMLX. Each has its own license.

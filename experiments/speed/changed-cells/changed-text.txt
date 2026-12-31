@@ -1,0 +1,7 @@
+What changed-text.py printed on 31 December: right {right}/{N}, old answers {stale}, and what went wrong (label, old, new: the answer).
+The first two lines are from our notes, their output was not kept; the last two are as printed.
+
+whole picture                              right 40/40
+changed cells         "0.6 4 8"            right 31/40, old answers 7
+and 1 cell around     "0.6 4 8 1 1"        right 37/40, old answers 3   カート(6)→(2): 6;  更新17:32→17:53: 17:32;  カート(0)→(8): 0
+3 left/right, 1 up/down "0.6 4 8 3 1"      right 37/40, old answers 2   状態保留→未送信: 未信;  カート(6)→(2): 6;  カート(0)→(8): 0

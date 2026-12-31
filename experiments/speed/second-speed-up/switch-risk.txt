@@ -1,0 +1,7 @@
+What switch_risk.py printed on 28 December, 320 tasks each, the same seeds:
+
+before:                  the user looked at the other camera during 235 of them | the other camera changed  87 | this one done 258 | median 5.04 s
+a faster version, not used: the user looked at the other camera during 228 of them | the other camera changed 107 | this one done 314 | median 4.76 s
+
+The version we used: the other camera changed 9 of 320 (from our notes; the output was not kept). An independent run by the reviewing model (GPT) counted
+88 before and 6 after. If the change of page leaves no trace of the user's hand (no click, no key), it does not help: 88 before, 97 after.

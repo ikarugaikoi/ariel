@@ -1,0 +1,597 @@
+diff --git a/runtime/metal/abi/Vision.h b/runtime/metal/abi/Vision.h
+index 9fbf526..bcb1581 100644
+--- a/runtime/metal/abi/Vision.h
++++ b/runtime/metal/abi/Vision.h
+@@ -55,6 +55,21 @@ struct InklingPatchifyParams {
+ static_assert(sizeof(InklingPatchifyParams) == 16,
+               "Inkling patchify parameters are 16 bytes on both sides");
+ 
++// Some merged cells (2x2 patches) of a picture whose other patches' keys and
++// values are kept from an earlier encode. A list names them by their index in
++// the whole, row-major; every four patches of the piece are one of them.
++struct VisionPieceParams {
++  uint32_t grid_height;  // the whole's, in patches
++  uint32_t grid_width;
++  uint32_t tokens;       // the piece's patches
++  uint32_t padded_queries;
++  uint32_t padded_keys;
++  uint32_t output_width; // values of an embedding row
++};
++
++static_assert(sizeof(VisionPieceParams) == 24,
++              "Vision piece parameters are 24 bytes on both sides");
++
+ struct VisionQkvParams {
+   uint32_t tokens;
+   uint32_t padded_tokens;
+diff --git a/runtime/metal/kernels/shared/vision.metal b/runtime/metal/kernels/shared/vision.metal
+index 5943211..e8c77ac 100644
+--- a/runtime/metal/kernels/shared/vision.metal
++++ b/runtime/metal/kernels/shared/vision.metal
+@@ -42,15 +42,11 @@ inline uint2 vision_patch_position(uint token, uint grid_width) {
+ // row, col). Normalization is mean 0.5 / std 0.5, and the single frame is
+ // duplicated across the temporal patch dimension.
+ 
+-kernel void vision_patchify(
+-    device const uchar *pixels [[buffer(0)]],
+-    device bfloat *patches [[buffer(1)]],
+-    constant VisionGridParams &params [[buffer(2)]],
+-    uint token [[threadgroup_position_in_grid]],
+-    uint thread_index [[thread_index_in_threadgroup]])
++inline void vision_patchify_row(
++    device const uchar *pixels, device bfloat *patches, uint grid_width,
++    uint2 position, uint token, uint thread_index)
+ {
+-    uint2 position = vision_patch_position(token, params.grid_width);
+-    uint image_width = params.grid_width * kVisionPatch;
++    uint image_width = grid_width * kVisionPatch;
+     device bfloat *row = patches + ulong(token) * kVisionPatchDim;
+     for (uint feature = thread_index; feature < kVisionPatchDim;
+          feature += 256) {
+@@ -65,6 +61,36 @@ kernel void vision_patchify(
+     }
+ }
+ 
++kernel void vision_patchify(
++    device const uchar *pixels [[buffer(0)]],
++    device bfloat *patches [[buffer(1)]],
++    constant VisionGridParams &params [[buffer(2)]],
++    uint token [[threadgroup_position_in_grid]],
++    uint thread_index [[thread_index_in_threadgroup]])
++{
++    vision_patchify_row(pixels, patches, params.grid_width,
++                        vision_patch_position(token, params.grid_width), token,
++                        thread_index);
++}
++
++// The place in the whole of a piece's patch (VisionPieceParams).
++inline uint vision_piece_token(device const uint *cells, uint token) {
++    return cells[token / 4] * 4 + token % 4;
++}
++
++kernel void vision_patchify_piece(
++    device const uchar *pixels [[buffer(0)]],
++    device bfloat *patches [[buffer(1)]],
++    device const uint *cells [[buffer(2)]],
++    constant VisionPieceParams &params [[buffer(3)]],
++    uint token [[threadgroup_position_in_grid]],
++    uint thread_index [[thread_index_in_threadgroup]])
++{
++    vision_patchify_row(pixels, patches, params.grid_width,
++                        vision_patch_position(vision_piece_token(cells, token), params.grid_width),
++                        token, thread_index);
++}
++
+ // Grid-derived inputs: the bilinear (align-corners) resample of the learned
+ // 48x48 position table into the fp32 residual rows the patch embedding adds
+ // to, and the 2D rope tables with 18 frequencies each for the row and column
+@@ -83,21 +109,16 @@ inline void vision_bilinear_taps(uint index, uint size, thread uint *tap,
+     }
+ }
+ 
+-kernel void vision_prepare_positions(
+-    device const bfloat *table [[buffer(0)]],
+-    device float *hidden [[buffer(1)]],
+-    device float *rope_cos [[buffer(2)]],
+-    device float *rope_sin [[buffer(3)]],
+-    constant VisionGridParams &params [[buffer(4)]],
+-    uint token [[threadgroup_position_in_grid]],
+-    uint thread_index [[thread_index_in_threadgroup]])
++inline void vision_prepare_position(
++    device const bfloat *table, device float *hidden, device float *rope_cos,
++    device float *rope_sin, uint grid_height, uint grid_width, uint2 position,
++    uint token, uint thread_index)
+ {
+     device float *out = hidden + ulong(token) * kVisionHidden;
+-    uint2 position = vision_patch_position(token, params.grid_width);
+     uint row_taps[2], col_taps[2];
+     float row_weights[2], col_weights[2];
+-    vision_bilinear_taps(position.x, params.grid_height, row_taps, row_weights);
+-    vision_bilinear_taps(position.y, params.grid_width, col_taps, col_weights);
++    vision_bilinear_taps(position.x, grid_height, row_taps, row_weights);
++    vision_bilinear_taps(position.y, grid_width, col_taps, col_weights);
+ 
+     for (uint dim = thread_index; dim < kVisionHidden; dim += 256) {
+         float blended = 0.0f;
+@@ -123,6 +144,34 @@ kernel void vision_prepare_positions(
+     }
+ }
+ 
++kernel void vision_prepare_positions(
++    device const bfloat *table [[buffer(0)]],
++    device float *hidden [[buffer(1)]],
++    device float *rope_cos [[buffer(2)]],
++    device float *rope_sin [[buffer(3)]],
++    constant VisionGridParams &params [[buffer(4)]],
++    uint token [[threadgroup_position_in_grid]],
++    uint thread_index [[thread_index_in_threadgroup]])
++{
++    vision_prepare_position(table, hidden, rope_cos, rope_sin, params.grid_height, params.grid_width,
++                            vision_patch_position(token, params.grid_width), token, thread_index);
++}
++
++kernel void vision_prepare_positions_piece(
++    device const bfloat *table [[buffer(0)]],
++    device float *hidden [[buffer(1)]],
++    device float *rope_cos [[buffer(2)]],
++    device float *rope_sin [[buffer(3)]],
++    device const uint *cells [[buffer(4)]],
++    constant VisionPieceParams &params [[buffer(5)]],
++    uint token [[threadgroup_position_in_grid]],
++    uint thread_index [[thread_index_in_threadgroup]])
++{
++    vision_prepare_position(table, hidden, rope_cos, rope_sin, params.grid_height, params.grid_width,
++                            vision_patch_position(vision_piece_token(cells, token), params.grid_width), token,
++                            thread_index);
++}
++
+ // QKV preparation: apply 2D rope to Q and K, scatter into per-head layouts.
+ // Q, K: (heads, padded_tokens, 80); V: (heads, key_tile, 128, 72). Padded
+ // tokens are written as zeros so full 128-key tiles are always readable and
+@@ -178,3 +227,65 @@ kernel void vision_qkv_prepare(
+             bfloat(float(row[2 * kVisionHidden + base]));
+     }
+ }
++
++// The same for a piece of a picture whose other tokens' keys and values are
++// kept from an earlier encode: the piece's queries stand by themselves, its
++// keys and values replace those kept at its place in the whole.
++kernel void vision_qkv_piece(
++    device const bfloat *qkv [[buffer(0)]],
++    device const float *rope_cos [[buffer(1)]],
++    device const float *rope_sin [[buffer(2)]],
++    device bfloat *queries [[buffer(3)]],
++    device bfloat *keys [[buffer(4)]],
++    device bfloat *values [[buffer(5)]],
++    device const uint *cells [[buffer(6)]],
++    constant VisionPieceParams &params [[buffer(7)]],
++    uint token [[threadgroup_position_in_grid]],
++    uint thread_index [[thread_index_in_threadgroup]])
++{
++    constexpr ushort half_dim = kVisionHeadDim / 2;
++    const bool valid = token < params.tokens;
++    device const bfloat *row =
++        qkv + ulong(token) * 3 * kVisionHeads * kVisionHeadDim;
++    device const float *cos_row = rope_cos + ulong(token) * kVisionHeadDim;
++    device const float *sin_row = rope_sin + ulong(token) * kVisionHeadDim;
++    const uint whole = valid ? vision_piece_token(cells, token) : 0;
++
++    for (uint index = thread_index;
++         index < uint(kVisionHeads) * kVisionQkDim; index += 256) {
++        uint head = index / kVisionQkDim;
++        uint dim = index % kVisionQkDim;
++        ulong query = (ulong(head) * params.padded_queries + token) * kVisionQkDim + dim;
++        if (!valid || dim >= kVisionHeadDim) {
++            queries[query] = bfloat(0.0f);
++            continue;
++        }
++        uint base = head * kVisionHeadDim + dim;
++        uint rotated = head * kVisionHeadDim +
++            (dim < half_dim ? dim + half_dim : dim - half_dim);
++        float sign = dim < half_dim ? -1.0f : 1.0f;
++        float cos_value = cos_row[dim];
++        float sin_value = sin_row[dim];
++        const ulong kept = ulong(head) * params.padded_keys + whole;
++        queries[query] = bfloat(float(row[base]) * cos_value +
++            sign * float(row[rotated]) * sin_value);
++        keys[kept * kVisionQkDim + dim] = bfloat(float(row[kVisionHidden + base]) * cos_value +
++            sign * float(row[kVisionHidden + rotated]) * sin_value);
++        values[kept * kVisionHeadDim + dim] = bfloat(float(row[2 * kVisionHidden + base]));
++    }
++}
++
++// A piece's embedding rows to their places in the whole's.
++kernel void vision_place_rows(
++    device const bfloat *rows [[buffer(0)]],
++    device bfloat *whole [[buffer(1)]],
++    device const uint *cells [[buffer(2)]],
++    constant VisionPieceParams &params [[buffer(3)]],
++    uint row [[threadgroup_position_in_grid]],
++    uint thread_index [[thread_index_in_threadgroup]])
++{
++    device const bfloat *from = rows + ulong(row) * params.output_width;
++    device bfloat *to = whole + ulong(cells[row]) * params.output_width;
++    for (uint value = thread_index; value < params.output_width; value += 256)
++        to[value] = from[value];
++}
+diff --git a/runtime/model/Runtime.cpp b/runtime/model/Runtime.cpp
+index 892922c..4bb1cf6 100644
+--- a/runtime/model/Runtime.cpp
++++ b/runtime/model/Runtime.cpp
+@@ -359,6 +359,11 @@ struct Runtime::Impl {
+     bool encoded = false;
+     // Its entry in the embedding cache while the cache holds it.
+     std::optional<std::list<std::shared_ptr<ImageRows>>::iterator> cached;
++    // Until the encode has completed: the earlier picture its unchanged rows
++    // come from and the list of the cells encoded anew (encodePiece).
++    std::shared_ptr<ImageRows> base;
++    MetalBuffer pieceCells;
++    std::weak_ptr<ImageRows> self;
+   };
+ 
+   // A placement keeps its rows until its last row is injected; its span
+@@ -585,6 +590,31 @@ struct Runtime::Impl {
+     std::shared_ptr<ImageRows> rows;
+   };
+   std::vector<std::weak_ptr<const HeldState>> stateHolds;
++  // The picture encoded last, its pixels, and in every block of the tower the
++  // keys and values of its patches. A screenshot mostly shows what the one
++  // before it showed: of a picture of the same grid only the box around the
++  // cells that differ is encoded, attending the whole by what is kept here
++  // (encodePiece).
++  struct LastPicture final {
++    std::weak_ptr<ImageRows> rows;
++    uint32_t gridHeight = 0, gridWidth = 0, pieces = 0;
++    double anew = 0;  // the parts encoded since the last whole encode, summed
++    std::vector<uint8_t> pixels;
++    std::vector<ops::Vision::Kept> kept;
++  } last;
++  MetalBuffer pieceRows;
++  // (trial) The part of a picture up to which a piece is encoded (0: never), the
++  // cells around the changed ones encoded for context, those written back, how
++  // far a value may be off in an unchanged cell; read anew for every picture.
++  double pieceMost = 0.5, pieceTotal = 1000;
++  int pieceApart = 0;
++  void readPieceSettings() {
++    const char *path = std::getenv("SPLASH_PIECE_FILE");
++    std::FILE *file = path ? std::fopen(path, "r") : nullptr;
++    if (!file) return;
++    if (std::fscanf(file, "%lf %lf %d", &pieceMost, &pieceTotal, &pieceApart) != 3) pieceMost = 0;
++    std::fclose(file);
++  }
+   std::vector<PageTableBinding> pageTableBindings;
+   ModelTelemetry counters;
+   // Each place that builds a step's command graph; graphs from one site
+@@ -1346,6 +1376,82 @@ struct Runtime::Impl {
+     });
+   }
+ 
++  // The cells of `cell` pixels a side, row-major, in which two pictures of
++  // `rows` x `columns` cells are more than `apart` off in some value.
++  static std::vector<uint32_t> changedCells(const uint8_t *before, const uint8_t *after, uint32_t rows, uint32_t columns,
++                                            uint32_t cell, int apart) {
++    std::vector<uint32_t> cells;
++    const size_t line = size_t{columns} * cell * 3, across = size_t{cell} * 3;
++    std::vector<uint8_t> differs(columns);
++    for (uint32_t row = 0; row < rows; ++row) {
++      std::ranges::fill(differs, uint8_t{0});
++      for (uint32_t y = row * cell; y < (row + 1) * cell; ++y) {
++        const uint8_t *a = before + y * line, *b = after + y * line;
++        if (!std::memcmp(a, b, line)) continue;
++        for (uint32_t column = 0; column < columns; ++column) {
++          const uint8_t *p = a + column * across, *q = b + column * across;
++          if (differs[column] || !std::memcmp(p, q, across)) continue;
++          int most = 0;
++          for (size_t i = 0; i < across; ++i) most = std::max(most, std::abs(int{p[i]} - int{q[i]}));
++          differs[column] = most > apart;
++        }
++      }
++      for (uint32_t column = 0; column < columns; ++column)
++        if (differs[column]) cells.push_back(row * columns + column);
++    }
++    return cells;
++  }
++
++  // Encodes a picture, of one like the last only what has changed: false
++  // where the plain encode is to do it.
++  bool encodePiece(CommandGraph &encodes, const ImageSpan &span, ImageRows &rows) {
++    const ops::VisionLayout &layout = model.vision.tensors.layout;
++    readPieceSettings();
++    const auto *tower = dynamic_cast<const ops::Vision *>(vision.get());
++    const uint32_t patches = span.gridHeight * span.gridWidth;
++    if (!tower || pieceMost <= 0 || span.frames != 1 || patches < 4096) return false;
++    const uint32_t cell = layout.patchSize * 2, high = span.gridHeight / 2, wide = span.gridWidth / 2, width = layout.outputHiddenSize;
++    const uint8_t *now = contents<uint8_t>(rows.pixels, "image pixels");
++    const std::shared_ptr<ImageRows> base = last.rows.lock();
++    const bool like = base && base->encoded && last.gridHeight == span.gridHeight && last.gridWidth == span.gridWidth;
++    std::vector<uint32_t> cells;
++    if (like) cells = changedCells(last.pixels.data(), now, high, wide, cell, pieceApart);
++    const double part = static_cast<double>(cells.size()) / (high * wide);
++    const bool piece = like && part <= pieceMost && last.anew + part <= pieceTotal;
++    if (std::getenv("SPLASH_PIECE_SAY"))
++      std::fprintf(stderr, "piece: %s, %zu of %u cells changed, %u pieces before\n", piece ? "part" : like ? "whole (much)" : "whole (new)",
++                   cells.size(), high * wide, last.pieces);
++    if (!piece) {
++      const uint64_t keys = ops::Vision::keptKeyBytes(layout, patches), values = ops::Vision::keptValueBytes(layout, patches);
++      if (last.kept.empty() || last.kept.front().keys.allocatedBytes() < keys) {
++        last.kept.clear();
++        for (uint32_t block = 0; block < layout.depth; ++block)
++          last.kept.push_back({backend.allocateBuffer(keys, BufferStorage::Private, "image kept keys"),
++                               backend.allocateBuffer(values, BufferStorage::Private, "image kept values")});
++      }
++      tower->encode(encodes, span.grid(), rows.pixels, rows.embeddings, last.kept);
++      last.pieces = 0;
++      last.anew = 0;
++    } else {
++      ops::RowCopy::add(encodes, base->embeddings, {0, width, 0}, rows.embeddings, {0, width, 0}, high * wide, width);
++      if (!cells.empty()) {
++        rows.pieceCells = backend.allocateBuffer(cells.size() * sizeof(uint32_t), BufferStorage::Shared, "image piece cells");
++        std::memcpy(contents<uint32_t>(rows.pieceCells, "image piece cells"), cells.data(), cells.size() * sizeof(uint32_t));
++        if (!pieceRows || pieceRows.allocatedBytes() < cells.size() * width * 2)
++          pieceRows = backend.allocateBuffer(static_cast<uint64_t>(high) * wide * width * 2, BufferStorage::Private, "image piece rows");
++        tower->encodePiece(encodes, span.grid(), rows.pixels, rows.pieceCells, static_cast<uint32_t>(cells.size()), pieceRows,
++                           rows.embeddings, last.kept);
++      }
++      rows.base = base;
++      ++last.pieces;
++      last.anew += part;
++    }
++    last.rows = rows.self;
++    last.gridHeight = span.gridHeight, last.gridWidth = span.gridWidth;
++    last.pixels.assign(now, now + pixelBytes(span));
++    return true;
++  }
++
+   // Encodes in `encodes` every image whose rows first appear in this chunk
+   // and overwrites the chunk's placeholder embedding rows, the item's from
+   // row `rowBegin` of `hidden` on, with the image rows. Text-only requests
+@@ -1369,7 +1475,9 @@ struct Runtime::Impl {
+       if (!rows.encoded && !rows.encoding) {
+         if (!vision)
+           throw std::logic_error("image request has no vision encoder");
+-        vision->encode(encodes, image.span.grid(), rows.pixels, rows.embeddings);
++        rows.self = image.rows;
++        if (!encodePiece(encodes, image.span, rows))
++          vision->encode(encodes, image.span.grid(), rows.pixels, rows.embeddings);
+         rows.encoding = true;
+         ++counters.imageEncodes;
+       }
+@@ -4357,6 +4465,8 @@ Runtime::prefillAsync(const BatchPlan &plan,
+           rows.encoding = false;
+           rows.encoded = true;
+           rows.pixels = MetalBuffer{};
++          rows.pieceCells = MetalBuffer{};
++          rows.base.reset();
+         }
+         // Its last row is injected: the cache owns the rows from now on, so
+         // reclaim can free them while the request decodes.
+diff --git a/runtime/ops/DenseAttention.cpp b/runtime/ops/DenseAttention.cpp
+index e193be1..7b4e8f1 100644
+--- a/runtime/ops/DenseAttention.cpp
++++ b/runtime/ops/DenseAttention.cpp
+@@ -25,13 +25,13 @@ uint32_t DenseAttention::paddedQueries(uint32_t rows) noexcept { return roundUp(
+ uint32_t DenseAttention::paddedKeys(uint32_t rows) noexcept { return roundUp(rows, SPLASH_DENSE_ATTENTION_KEYS); }
+ 
+ void DenseAttention::add(metal::CommandGraph &graph, const DenseAttentionTensors &tensors, uint32_t heads,
+-                         uint32_t dimensions, uint32_t rows, float scale) {
++                         uint32_t dimensions, uint32_t rows, uint32_t keys, float scale) {
+   const uint32_t padded = splash_dense_attention_padded(dimensions);
+   requireTensor(tensors.queries, heads, paddedQueries(rows), padded, "dense attention query");
+-  requireTensor(tensors.keys, heads, paddedKeys(rows), padded, "dense attention key");
+-  requireTensor(tensors.values, heads, paddedKeys(rows), dimensions, "dense attention value");
+-  requireTensor(tensors.output, heads, rows, dimensions, "dense attention output");
+-  const DenseAttentionParams params{rows,
++  requireTensor(tensors.keys, heads, paddedKeys(keys), padded, "dense attention key");
++  requireTensor(tensors.values, heads, paddedKeys(keys), dimensions, "dense attention value");
++  requireTensor(tensors.output, heads, keys > rows ? paddedQueries(rows) : rows, dimensions, "dense attention output");
++  const DenseAttentionParams params{keys,
+                                     scale,
+                                     tensors.queries.headStride,
+                                     tensors.keys.headStride,
+diff --git a/runtime/ops/DenseAttention.hpp b/runtime/ops/DenseAttention.hpp
+index 6d67406..04081e6 100644
+--- a/runtime/ops/DenseAttention.hpp
++++ b/runtime/ops/DenseAttention.hpp
+@@ -37,7 +37,11 @@ public:
+   // 1.5's vision towers'.
+   // Throws unless every tensor holds what the kernel reaches.
+   static void add(metal::CommandGraph &graph, const DenseAttentionTensors &tensors, uint32_t heads,
+-                  uint32_t dimensions, uint32_t rows, float scale);
++                  uint32_t dimensions, uint32_t rows, float scale) { add(graph, tensors, heads, dimensions, rows, rows, scale); }
++  // The same of `rows` rows over `keys` keys, no fewer. The output of a last
++  // tile of queries is written whole.
++  static void add(metal::CommandGraph &graph, const DenseAttentionTensors &tensors, uint32_t heads,
++                  uint32_t dimensions, uint32_t rows, uint32_t keys, float scale);
+ };
+ 
+ } // namespace splash::ops
+diff --git a/runtime/ops/Vision.cpp b/runtime/ops/Vision.cpp
+index 1b58fcf..b517987 100644
+--- a/runtime/ops/Vision.cpp
++++ b/runtime/ops/Vision.cpp
+@@ -163,6 +163,14 @@ void ImageEncoder::preparePipelines(metal::MetalBackend &backend, const VisionWe
+   backend.preparePipelines(graph.dispatches());
+ }
+ 
++uint64_t Vision::keptKeyBytes(const VisionLayout &layout, uint32_t patches) {
++  return uint64_t{layout.heads} * DenseAttention::paddedKeys(patches) * kQkDimension * kBf16Bytes;
++}
++
++uint64_t Vision::keptValueBytes(const VisionLayout &layout, uint32_t patches) {
++  return uint64_t{layout.heads} * DenseAttention::paddedKeys(patches) * layout.headDimension * kBf16Bytes;
++}
++
+ uint64_t Vision::scratchBytes(const VisionLayout &layout,
+                               uint32_t maximumPatches) {
+   requireLayout(layout);
+@@ -182,22 +190,40 @@ Vision::Vision(metal::MetalBackend &backend, const VisionWeights &model,
+   arena_ = ScratchArena(backend, scratchLayout(model.layout, maximumPatches));
+ }
+ 
+-void Vision::encode(CommandGraph &graph, ImageGrid grid,
+-                    const MetalBuffer &pixels,
+-                    const MetalBuffer &embeddings) const {
++void Vision::encode(CommandGraph &graph, ImageGrid grid, const MetalBuffer &pixels, const MetalBuffer &embeddings,
++                    std::span<const Kept> kept) const {
++  encode(graph, grid, pixels, embeddings, kept, nullptr);
++}
++
++void Vision::encodePiece(CommandGraph &graph, ImageGrid grid, const MetalBuffer &pixels, const MetalBuffer &cells,
++                         uint32_t count, const MetalBuffer &rows, const MetalBuffer &embeddings,
++                         std::span<const Kept> kept) const {
++  if (!count || count > grid.mergedTokens() || kept.empty())
++    throw std::invalid_argument("a piece holds some cells of a picture whose keys and values are kept");
++  requireBytes(cells, uint64_t{count} * sizeof(uint32_t), "image piece cell");
++  requireBytes(rows, uint64_t{count} * model_.layout.outputHiddenSize * kBf16Bytes, "image piece row");
++  const Piece piece{cells, rows, count};
++  encode(graph, grid, pixels, embeddings, kept, &piece);
++}
++
++void Vision::encode(CommandGraph &graph, ImageGrid grid, const MetalBuffer &pixels, const MetalBuffer &embeddings,
++                    std::span<const Kept> kept, const Piece *piece) const {
+   const VisionLayout &layout = model_.layout;
++  if (!kept.empty() && kept.size() != model_.blocks.size())
++    throw std::invalid_argument("kept keys and values are not those of every block");
+   if (!grid.valid() || grid.patches() > maximumPatches_) {
+     throw std::invalid_argument("image grid exceeds the vision encoder");
+   }
+   if (grid.frames != 1)
+     throw std::invalid_argument("the vision encoder takes images of one frame");
+-  const auto tokens = static_cast<uint32_t>(grid.patches());
++  const auto keys = static_cast<uint32_t>(grid.patches());
++  const uint32_t tokens = piece ? piece->count * 4 : keys;
+   requireBytes(pixels, grid.pixelBytes(layout.patchSize), "image pixel");
+   requireBytes(embeddings, uint64_t{grid.mergedTokens()} * layout.outputHiddenSize * kBf16Bytes,
+                "image embedding");
+ 
+   const uint32_t padded = DenseAttention::paddedKeys(tokens);
+-  const uint32_t merged = grid.mergedTokens();
++  const uint32_t merged = tokens / 4;
+   const uint32_t hiddenSize = layout.hiddenSize;
+   const float epsilon = static_cast<float>(SPLASH_VISION_NORM_EPSILON);
+   const VisionGridParams gridParams{grid.height, grid.width};
+@@ -209,37 +235,51 @@ void Vision::encode(CommandGraph &graph, ImageGrid grid,
+   const auto plane = [&](Scratch tensor, uint32_t width) {
+     return HeadTensor{scratch(tensor), padded * width, width};
+   };
+-  const DenseAttentionTensors attention{plane(Scratch::Queries, kQkDimension), plane(Scratch::Keys, kQkDimension),
+-                                        plane(Scratch::Values, layout.headDimension),
+-                                        {scratch(Scratch::Context), layout.headDimension, layout.hiddenSize}};
++  DenseAttentionTensors attention{plane(Scratch::Queries, kQkDimension), plane(Scratch::Keys, kQkDimension),
++                                  plane(Scratch::Values, layout.headDimension),
++                                  {scratch(Scratch::Context), layout.headDimension, layout.hiddenSize}};
++  const uint32_t paddedKeys = DenseAttention::paddedKeys(keys);
++  const VisionPieceParams pieceParams{grid.height, grid.width, tokens, padded, paddedKeys, layout.outputHiddenSize};
+   const float scale = 1.0F / std::sqrt(static_cast<float>(layout.headDimension));
+   const MetalBuffer &hidden = scratch(Scratch::Hidden);
+   const MetalBuffer &normalized = scratch(Scratch::Normalized);
+   const MetalBuffer &qkv = scratch(Scratch::Qkv);
+   const MetalBuffer &context = scratch(Scratch::Context);
+ 
+-  graph.add("vision_patchify", {pixels, scratch(Scratch::Patches)}, gridParams,
+-            {tokens, 1, 1});
+   // The positions start the residual stream the patch embedding adds to.
+-  graph.add("vision_prepare_positions",
+-            {model_.positionTable, hidden, scratch(Scratch::RopeCos),
+-             scratch(Scratch::RopeSin)},
+-            gridParams, {tokens, 1, 1});
++  if (piece) {
++    graph.add("vision_patchify_piece", {pixels, scratch(Scratch::Patches), piece->cells}, pieceParams, {tokens, 1, 1});
++    graph.add("vision_prepare_positions_piece",
++              {model_.positionTable, hidden, scratch(Scratch::RopeCos), scratch(Scratch::RopeSin), piece->cells},
++              pieceParams, {tokens, 1, 1});
++  } else {
++    graph.add("vision_patchify", {pixels, scratch(Scratch::Patches)}, gridParams, {tokens, 1, 1});
++    graph.add("vision_prepare_positions",
++              {model_.positionTable, hidden, scratch(Scratch::RopeCos), scratch(Scratch::RopeSin)}, gridParams,
++              {tokens, 1, 1});
++  }
+   dense_.add(graph, model_.patchEmbedding, hiddenSize, layout.patchDimension, scratch(Scratch::Patches),
+              hidden, tokens, DenseEpilogue::Residual);
+ 
+-  for (const VisionBlock &block : model_.blocks) {
++  for (size_t index = 0; index < model_.blocks.size(); ++index) {
++    const VisionBlock &block = model_.blocks[index];
++    if (!kept.empty()) {
++      attention.keys = {kept[index].keys, paddedKeys * kQkDimension, kQkDimension};
++      attention.values = {kept[index].values, paddedKeys * layout.headDimension, layout.headDimension};
++    }
+     Normalization::addLayer(graph, hidden, block.norm1, normalized, hiddenSize, tokens, epsilon);
+     dense_.add(graph, block.qkv, 3 * hiddenSize, hiddenSize, normalized, qkv, tokens);
+     // Padded key tokens are zeroed by the prepare pass so every 128-key tile
+     // is finite under the softmax mask.
+-    graph.add("vision_qkv_prepare",
+-              {qkv, scratch(Scratch::RopeCos), scratch(Scratch::RopeSin),
+-               scratch(Scratch::Queries), scratch(Scratch::Keys),
+-               scratch(Scratch::Values)},
+-              qkvParams, {padded, 1, 1});
++    metal::BufferList tensors{qkv, scratch(Scratch::RopeCos), scratch(Scratch::RopeSin), scratch(Scratch::Queries),
++                              attention.keys.buffer, attention.values.buffer};
++    if (piece) {
++      tensors.push_back(piece->cells);
++      graph.add("vision_qkv_piece", std::move(tensors), pieceParams, {padded, 1, 1});
++    } else
++      graph.add("vision_qkv_prepare", std::move(tensors), qkvParams, {padded, 1, 1});
+     // Every patch attends every patch of the image.
+-    DenseAttention::add(graph, attention, layout.heads, layout.headDimension, tokens, scale);
++    DenseAttention::add(graph, attention, layout.heads, layout.headDimension, tokens, keys, scale);
+     dense_.add(graph, block.projection, hiddenSize, hiddenSize, context, hidden, tokens, DenseEpilogue::Residual);
+     Normalization::addLayer(graph, hidden, block.norm2, normalized, hiddenSize, tokens, epsilon);
+     dense_.add(graph, block.upProjection, layout.paddedIntermediateSize, hiddenSize, normalized,
+@@ -254,7 +294,9 @@ void Vision::encode(CommandGraph &graph, ImageGrid grid,
+   dense_.add(graph, model_.mergerUpProjection, layout.mergedHiddenSize, layout.mergedHiddenSize, normalized,
+              qkv, merged, DenseEpilogue::GeluErf);
+   dense_.add(graph, model_.mergerDownProjection, layout.outputHiddenSize, layout.mergedHiddenSize, qkv,
+-             embeddings, merged);
++             piece ? piece->rows : embeddings, merged);
++  if (piece)
++    graph.add("vision_place_rows", {piece->rows, embeddings, piece->cells}, pieceParams, {piece->count, 1, 1});
+ }
+ 
+ } // namespace splash::ops
+diff --git a/runtime/ops/Vision.hpp b/runtime/ops/Vision.hpp
+index 1698eae..e93a3fa 100644
+--- a/runtime/ops/Vision.hpp
++++ b/runtime/ops/Vision.hpp
+@@ -322,7 +322,26 @@ public:
+ 
+   void encode(metal::CommandGraph &graph, ImageGrid grid,
+               const metal::MetalBuffer &pixels,
+-              const metal::MetalBuffer &embeddings) const override;
++              const metal::MetalBuffer &embeddings) const override {
++    encode(graph, grid, pixels, embeddings, {});
++  }
++  // The keys and values of every block of a picture, for encodes of later
++  // pieces of it (keptBytes a block and kind).
++  struct Kept final {
++    metal::MetalBuffer keys, values;
++  };
++  [[nodiscard]] static uint64_t keptKeyBytes(const VisionLayout &layout, uint32_t patches);
++  [[nodiscard]] static uint64_t keptValueBytes(const VisionLayout &layout, uint32_t patches);
++  // As encode(), leaving the keys and values in `kept`.
++  void encode(metal::CommandGraph &graph, ImageGrid grid, const metal::MetalBuffer &pixels,
++              const metal::MetalBuffer &embeddings, std::span<const Kept> kept) const;
++  // Encodes anew only `count` merged cells of the picture, those `cells` lists
++  // (uint32, row-major indices). They attend every patch of the whole, the
++  // others by what `kept` holds of them, and replace their own there; their
++  // embedding rows go to their places in `embeddings`, by way of `rows`.
++  void encodePiece(metal::CommandGraph &graph, ImageGrid grid, const metal::MetalBuffer &pixels,
++                   const metal::MetalBuffer &cells, uint32_t count, const metal::MetalBuffer &rows,
++                   const metal::MetalBuffer &embeddings, std::span<const Kept> kept) const;
+ 
+ private:
+   enum class Scratch : uint32_t {
+@@ -340,6 +359,13 @@ private:
+     Count,
+   };
+ 
++  // The cells of a piece and where their rows go; none, the whole picture.
++  struct Piece final {
++    metal::MetalBuffer cells, rows;
++    uint32_t count = 0;
++  };
++  void encode(metal::CommandGraph &graph, ImageGrid grid, const metal::MetalBuffer &pixels,
++              const metal::MetalBuffer &embeddings, std::span<const Kept> kept, const Piece *piece) const;
+   [[nodiscard]] const metal::MetalBuffer &scratch(Scratch tensor) const noexcept {
+     return arena_[static_cast<uint32_t>(tensor)];
+   }

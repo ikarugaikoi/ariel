@@ -1,13 +1,27 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AppKit
 import Carbon.HIToolbox
 import Foundation
 
-/// Global Carbon shortcuts and physical Esc / double-Esc safety controls.
+/// The shortcuts, the keys for dictation, and Esc pressed by hand, once or twice.
 public final class GlobalHotkeyMonitor {
     public var onToggleVoiceMute: (() -> Void)?
     public var onToggleFloatingBar: (() -> Void)?
     public var onToggleDrawMode: (() -> Void)?
-    public var onEscapePressed: ((Bool) -> Void)? // isDoubleEscape
+    public var onEscapePressed: ((_ twice: Bool) -> Void)?
+    public var onDictationKey: (() -> Void)?
+    /// ⌘D in a program of `dictatesInto`: start or stop Ariel's own dictation there (bundle id, name).
+    public var onDictate: ((String, String) -> Void)?
+    /// The keyboard may belong to another program now.
+    public var onKeyboardMoved: (() -> Void)?
+
+    /// Everywhere else ⌘D keeps its meaning (duplicate, bookmark, Claude's own dictation), so it is taken only while one of these
+    /// is in front.
+    public static let dictatesInto: Set<String> = ["com.openai.codex"]
+    private static let dictateID: UInt32 = 100
+    private var dictateRef: EventHotKeyRef?
+    private var frontObserver: NSObjectProtocol?
+    private var companion: CompanionEars?
 
     private var eventHandlerRef: EventHandlerRef?
     private var hotKeyRefs: [EventHotKeyRef] = []
@@ -30,10 +44,29 @@ public final class GlobalHotkeyMonitor {
         installCarbonHandler()
         if eventHandlerRef != nil { _ = registerShortcuts(shortcuts) }
         installEscapeMonitors()
+        frontObserver = NSWorkspace.shared.notificationCenter.addObserver(
+            forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main
+        ) { [weak self] note in
+            let app = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier
+            self?.takeDictationKey(front: app)
+            self?.onKeyboardMoved?()
+        }
+        let ears = CompanionEars()
+        ears.onMoved = { [weak self] in self?.onKeyboardMoved?() }
+        ears.onDictate = { [weak self] in
+            guard let self, !self.isRecording else { return }
+            self.onDictate?(KeyboardOwner.companion, "Companion")
+        }
+        companion = ears
+        takeDictationKey(front: NSWorkspace.shared.frontmostApplication?.bundleIdentifier)
     }
 
     public func stop() {
         unregisterShortcuts()
+        if let observer = frontObserver { NSWorkspace.shared.notificationCenter.removeObserver(observer) }
+        frontObserver = nil
+        companion = nil
+        takeDictationKey(front: nil)
         if let handler = eventHandlerRef {
             RemoveEventHandler(handler)
             eventHandlerRef = nil
@@ -76,6 +109,18 @@ public final class GlobalHotkeyMonitor {
         hotKeyRefs.removeAll()
     }
 
+    private func takeDictationKey(front: String?) {
+        let take = eventHandlerRef != nil && front.map(Self.dictatesInto.contains) == true
+        if take, dictateRef == nil {
+            let id = EventHotKeyID(signature: Self.signature, id: Self.dictateID)
+            let status = RegisterEventHotKey(UInt32(kVK_ANSI_D), UInt32(cmdKey), id, GetApplicationEventTarget(), 0, &dictateRef)
+            if status != noErr { msLog("Ariel: the dictation key is taken (%d)", status) }
+        } else if !take, let ref = dictateRef {
+            UnregisterEventHotKey(ref)
+            dictateRef = nil
+        }
+    }
+
     private func installCarbonHandler() {
         var eventSpec = EventTypeSpec(
             eventClass: OSType(kEventClassKeyboard),
@@ -102,6 +147,17 @@ public final class GlobalHotkeyMonitor {
                 }
                 DispatchQueue.main.async {
                     guard !monitor.isRecording else { return }
+                    if hotKeyID.id == GlobalHotkeyMonitor.dictateID {
+                        // One of Companion's bubbles over a program of the list: the key was taken from her, the words are for her.
+                        if KeyboardOwner.current() == KeyboardOwner.companion {
+                            monitor.onDictate?(KeyboardOwner.companion, "Companion")
+                            return
+                        }
+                        guard let app = NSWorkspace.shared.frontmostApplication, let id = app.bundleIdentifier,
+                              GlobalHotkeyMonitor.dictatesInto.contains(id) else { return }
+                        monitor.onDictate?(id, app.localizedName ?? id)
+                        return
+                    }
                     switch GlobalHotkeyAction(rawValue: hotKeyID.id) {
                     case .toggleVoice: monitor.onToggleVoiceMute?()
                     case .toggleBar: monitor.onToggleFloatingBar?()
@@ -146,10 +202,12 @@ public final class GlobalHotkeyMonitor {
     }
 
     private func handleKeyDown(_ event: NSEvent) {
-        guard event.keyCode == MiniSkydiveConstants.escapeKeyCode, !event.isARepeat else { return }
-        if event.cgEvent?.getIntegerValueField(.eventSourceUserData) == MiniSkydiveConstants.syntheticEventTag {
+        guard !event.isARepeat, event.cgEvent?.getIntegerValueField(.eventSourceUserData) != MiniSkydiveConstants.syntheticEventTag else { return }
+        if DictationWatch.startsDictation(keyCode: event.keyCode, modifiers: event.modifierFlags, front: KeyboardOwner.current) {
+            onDictationKey?()
             return
         }
+        guard event.keyCode == MiniSkydiveConstants.escapeKeyCode else { return }
         let now = ProcessInfo.processInfo.systemUptime
         let isDouble = (now - lastEscapeTime) <= 0.45
         lastEscapeTime = isDouble ? 0 : now

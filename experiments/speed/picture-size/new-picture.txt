@@ -1,0 +1,6 @@
+What new-picture.py printed on 28 December (median of the last six of eight pictures; every picture new, one request at a time):
+
+ width   first word   end      right   tokens in the prompt
+   960   0.13 s       0.17 s   8/8      579
+  1280   0.21 s       0.25 s   8/8      949
+  1920   0.62 s       0.66 s   8/8     2109

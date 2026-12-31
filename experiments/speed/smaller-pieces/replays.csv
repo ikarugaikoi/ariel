@@ -1,0 +1,1798 @@
+way,step,answer,seconds,seconds to the first word,tokens read anew
+"whole, again (control)",1,same,0.4,0.35,2127
+"whole, again (control)",2,same,0.81,0.62,2195
+"whole, again (control)",3,same,0.65,0.61,2181
+"whole, again (control)",4,same,0.7,0.62,2188
+"whole, again (control)",5,same,0.7,0.61,2174
+"whole, again (control)",6,same,0.48,0.29,2167
+"whole, again (control)",7,same,0.7,0.62,2215
+"whole, again (control)",8,other text,1.91,0.29,2346
+"whole, again (control)",9,same,1.15,0.65,2493
+"whole, again (control)",10,same,0.37,0.28,2204
+"whole, again (control)",11,same,0.9,0.64,2409
+"whole, again (control)",12,same,0.66,0.62,2161
+"whole, again (control)",13,same,0.36,0.31,2227
+"whole, again (control)",14,same,0.63,0.61,2121
+"whole, again (control)",15,same,0.66,0.62,2123
+"whole, again (control)",16,same,0.81,0.64,2349
+"whole, again (control)",17,same,0.74,0.63,2262
+"whole, again (control)",18,same,0.71,0.65,2248
+"whole, again (control)",19,same,0.68,0.63,2251
+"whole, again (control)",20,same,0.36,0.32,2200
+"whole, again (control)",21,same,0.66,0.64,2125
+"whole, again (control)",22,same,0.81,0.6,2156
+"whole, again (control)",23,same,0.78,0.63,2170
+"whole, again (control)",24,same,0.66,0.62,2112
+"whole, again (control)",25,same,0.82,0.62,2127
+"whole, again (control)",26,same,0.72,0.62,2183
+"whole, again (control)",27,same,0.73,0.63,2191
+"whole, again (control)",28,other place,0.99,0.6,2167
+"whole, again (control)",29,same,0.47,0.28,2263
+"whole, again (control)",30,other text,0.91,0.63,2252
+"whole, again (control)",31,same,0.71,0.63,2195
+"whole, again (control)",32,same,0.84,0.64,2220
+"whole, again (control)",33,place given or not,0.73,0.63,2140
+"whole, again (control)",34,same,0.81,0.66,2217
+"whole, again (control)",35,same,0.7,0.64,2138
+"whole, again (control)",36,same,0.81,0.6,2127
+"whole, again (control)",37,other place,0.97,0.61,2208
+"whole, again (control)",38,same,0.9,0.63,2204
+"whole, again (control)",39,same,0.75,0.65,2219
+"whole, again (control)",40,same,0.81,0.62,2118
+"whole, again (control)",41,same,0.82,0.64,2117
+"whole, again (control)",42,same,0.69,0.65,2113
+"whole, again (control)",43,same,0.7,0.63,2186
+"whole, again (control)",44,same,0.66,0.62,2189
+"whole, again (control)",45,same,0.65,0.62,2160
+"whole, again (control)",46,same,0.83,0.65,2204
+"whole, again (control)",47,same,0.72,0.62,2156
+"whole, again (control)",48,same,0.67,0.63,2202
+"whole, again (control)",49,same,0.68,0.63,2199
+"whole, again (control)",50,same,0.31,0.29,2195
+"whole, again (control)",51,same,0.66,0.62,2158
+"whole, again (control)",52,same,0.35,0.28,2181
+"whole, again (control)",53,same,0.79,0.64,2224
+"whole, again (control)",54,same,0.67,0.64,2123
+"whole, again (control)",55,same,0.48,0.28,2250
+"whole, again (control)",56,other text,1.22,0.62,2127
+"whole, again (control)",57,same,0.58,0.05,171
+"whole, again (control)",58,same,0.82,0.62,2284
+"whole, again (control)",59,same,0.67,0.65,2214
+"whole, again (control)",60,same,0.59,0.28,2169
+"whole, again (control)",61,same,0.7,0.64,2210
+"whole, again (control)",62,same,0.94,0.61,2197
+"whole, again (control)",63,same,0.72,0.61,2093
+"whole, again (control)",64,other tool,0.93,0.61,2166
+"whole, again (control)",65,same,0.98,0.62,2226
+"whole, again (control)",66,same,1.33,0.62,2192
+"whole, again (control)",67,same,0.71,0.65,2343
+"whole, again (control)",68,same,0.48,0.28,2181
+"whole, again (control)",69,same,0.68,0.63,2178
+"whole, again (control)",70,same,0.74,0.62,2213
+"whole, again (control)",71,other place,1.16,0.27,2200
+"whole, again (control)",72,same,0.7,0.63,2216
+"whole, again (control)",73,same,0.8,0.66,2748
+"whole, again (control)",74,same,0.9,0.62,2090
+"whole, again (control)",75,same,0.69,0.64,2337
+"whole, again (control)",76,other tool,1.28,0.69,2905
+"whole, again (control)",77,same,1.14,0.74,3254
+"whole, again (control)",78,other tool,0.69,0.65,2297
+"whole, again (control)",79,same,0.72,0.69,2601
+"whole, again (control)",80,same,1.04,0.63,2228
+"whole, again (control)",81,other text,1.44,0.63,2216
+"whole, again (control)",82,same,0.26,0.05,232
+"whole, again (control)",83,same,0.81,0.64,2294
+"whole, again (control)",84,same,0.45,0.29,2104
+"whole, again (control)",85,same,0.43,0.31,2311
+"whole, again (control)",86,same,0.68,0.61,2143
+"whole, again (control)",87,same,0.82,0.64,2195
+"whole, again (control)",88,same,0.89,0.64,2187
+"whole, again (control)",89,same,0.67,0.62,2184
+"whole, again (control)",90,same,0.88,0.61,2206
+"whole, again (control)",91,same,0.96,0.61,2225
+"whole, again (control)",92,same,0.89,0.63,2215
+"whole, again (control)",93,other place,1.03,0.6,2166
+"whole, again (control)",94,same,0.58,0.28,2257
+"whole, again (control)",95,same,0.81,0.63,2159
+"whole, again (control)",96,other text,1.16,0.62,2167
+"whole, again (control)",97,same,0.36,0.05,166
+"whole, again (control)",98,same,0.72,0.64,2240
+"whole, again (control)",99,same,0.71,0.63,2218
+"whole, again (control)",100,same,0.71,0.63,2200
+"whole, again (control)",101,same,0.69,0.62,2216
+"whole, again (control)",102,other text,1.03,0.62,2181
+"whole, again (control)",103,same,0.23,0.05,198
+"whole, again (control)",104,same,0.7,0.63,2192
+"whole, again (control)",105,same,0.39,0.28,2203
+"whole, again (control)",106,same,0.81,0.64,2183
+"whole, again (control)",107,other text,0.8,0.63,2132
+"whole, again (control)",108,same,0.18,0.07,161
+"whole, again (control)",109,other keys,0.77,0.61,2150
+"whole, again (control)",110,same,0.45,0.3,2166
+"whole, again (control)",111,same,0.77,0.64,2134
+"whole, again (control)",112,same,0.81,0.61,2224
+"whole, again (control)",113,same,0.95,0.61,2148
+"whole, again (control)",114,same,0.83,0.65,2211
+"whole, again (control)",115,same,0.69,0.63,2132
+"whole, again (control)",116,same,0.68,0.64,2229
+"whole, again (control)",117,same,0.97,0.61,2176
+"whole, again (control)",118,same,0.74,0.65,2226
+"whole, again (control)",119,same,0.75,0.6,2135
+"whole, again (control)",120,same,0.47,0.26,2089
+"whole, again (control)",121,same,0.79,0.65,2215
+"whole, again (control)",122,same,0.84,0.62,2145
+"whole, again (control)",123,same,0.53,0.28,2140
+"whole, again (control)",124,same,0.69,0.63,2114
+"whole, again (control)",125,same,0.77,0.61,2189
+"whole, again (control)",126,same,0.66,0.64,2231
+"whole, again (control)",127,same,0.68,0.63,2211
+"whole, again (control)",128,other place,0.92,0.63,2264
+"whole, again (control)",129,same,0.69,0.63,2204
+"whole, again (control)",130,same,0.63,0.62,2156
+"whole, again (control)",131,same,0.91,0.28,2314
+"whole, again (control)",132,same,0.77,0.64,2105
+"whole, again (control)",133,other tool,0.77,0.61,2112
+"whole, again (control)",134,same,0.98,0.61,2159
+"whole, again (control)",135,other place,0.79,0.66,2210
+"whole, again (control)",136,same,0.7,0.64,2186
+"whole, again (control)",137,other tool,0.8,0.63,2395
+"whole, again (control)",138,same,0.66,0.62,2190
+"whole, again (control)",139,other place,0.71,0.27,2239
+"whole, again (control)",140,same,0.85,0.29,2293
+"whole, again (control)",141,same,0.83,0.62,2238
+"whole, again (control)",142,same,0.67,0.63,2167
+"whole, again (control)",143,other text,1.03,0.6,2197
+"whole, again (control)",144,same,0.51,0.08,492
+"whole, again (control)",145,same,1.02,0.63,2297
+"whole, again (control)",146,same,1.21,0.61,2158
+"whole, again (control)",147,same,0.88,0.61,2185
+"whole, again (control)",148,same,0.33,0.28,2131
+"whole, again (control)",149,same,0.68,0.63,2198
+"whole, again (control)",150,same,0.69,0.63,2269
+"whole, again (control)",151,same,0.66,0.61,2168
+"whole, again (control)",152,same,0.94,0.63,2260
+"whole, again (control)",153,same,0.74,0.63,2237
+"whole, again (control)",154,same,1.04,0.62,2311
+"whole, again (control)",155,other text,0.22,0.04,120
+"whole, again (control)",156,same,0.94,0.62,2256
+"whole, again (control)",157,same,0.77,0.65,2221
+"whole, again (control)",158,same,0.78,0.64,2181
+"whole, again (control)",159,same,0.75,0.63,2112
+"whole, again (control)",160,same,0.8,0.63,2138
+"whole, again (control)",161,same,0.68,0.63,2123
+"whole, again (control)",162,other text,1.18,0.61,2185
+"whole, again (control)",163,same,0.74,0.62,2202
+"whole, again (control)",164,same,0.71,0.65,2203
+"whole, again (control)",165,same,0.67,0.63,2110
+"whole, again (control)",166,same,0.69,0.63,2120
+"whole, again (control)",167,same,0.32,0.29,2097
+"whole, again (control)",168,same,0.71,0.65,2246
+"whole, again (control)",169,same,0.97,0.63,2329
+"whole, again (control)",170,same,0.81,0.62,2252
+"whole, again (control)",171,same,0.7,0.63,2213
+"whole, again (control)",172,same,0.7,0.61,2191
+"whole, again (control)",173,same,0.45,0.27,2130
+"whole, again (control)",174,same,0.34,0.3,2193
+"whole, again (control)",175,same,0.85,0.64,2229
+"whole, again (control)",176,same,0.66,0.64,2235
+"whole, again (control)",177,same,0.67,0.64,2193
+"whole, again (control)",178,same,0.64,0.62,2184
+"whole, again (control)",179,same,0.79,0.64,2177
+"whole, again (control)",180,same,0.66,0.64,2130
+"whole, again (control)",181,same,0.04,0.03,6
+whole; nothing if nothing has changed,1,same,0.1,0.05,15
+whole; nothing if nothing has changed,2,same,0.23,0.04,19
+whole; nothing if nothing has changed,3,same,0.07,0.03,5
+whole; nothing if nothing has changed,4,same,0.14,0.06,12
+whole; nothing if nothing has changed,5,same,0.44,0.4,30
+whole; nothing if nothing has changed,6,same,0.25,0.06,23
+whole; nothing if nothing has changed,7,same,0.11,0.03,7
+whole; nothing if nothing has changed,8,other text,1.62,0.06,318
+whole; nothing if nothing has changed,9,same,0.75,0.69,2513
+whole; nothing if nothing has changed,10,same,0.15,0.06,28
+whole; nothing if nothing has changed,11,same,0.18,0.03,9
+whole; nothing if nothing has changed,12,same,0.07,0.06,17
+whole; nothing if nothing has changed,13,other keys,0.12,0.07,199
+whole; nothing if nothing has changed,14,same,0.66,0.63,2141
+whole; nothing if nothing has changed,15,same,0.67,0.64,2111
+whole; nothing if nothing has changed,16,same,0.54,0.39,13
+whole; nothing if nothing has changed,17,same,0.6,0.38,22
+whole; nothing if nothing has changed,18,same,0.1,0.04,8
+whole; nothing if nothing has changed,19,same,0.08,0.03,11
+whole; nothing if nothing has changed,20,same,0.14,0.09,172
+whole; nothing if nothing has changed,21,same,0.69,0.65,2145
+whole; nothing if nothing has changed,22,same,0.57,0.35,12
+whole; nothing if nothing has changed,23,same,0.55,0.4,26
+whole; nothing if nothing has changed,24,same,0.45,0.4,32
+whole; nothing if nothing has changed,25,same,0.61,0.39,15
+whole; nothing if nothing has changed,26,same,0.13,0.04,7
+whole; nothing if nothing has changed,27,same,0.48,0.39,15
+whole; nothing if nothing has changed,28,other place,1.0,0.61,2167
+whole; nothing if nothing has changed,29,same,0.29,0.06,235
+whole; nothing if nothing has changed,30,same,0.46,0.34,2240
+whole; nothing if nothing has changed,31,same,0.73,0.66,2215
+whole; nothing if nothing has changed,32,same,0.81,0.65,2220
+whole; nothing if nothing has changed,33,place given or not,0.75,0.64,2140
+whole; nothing if nothing has changed,34,same,0.2,0.05,9
+whole; nothing if nothing has changed,35,same,0.45,0.4,26
+whole; nothing if nothing has changed,36,same,0.56,0.36,15
+whole; nothing if nothing has changed,37,other place,0.97,0.62,2208
+whole; nothing if nothing has changed,38,same,0.86,0.62,2204
+whole; nothing if nothing has changed,39,same,0.77,0.67,2219
+whole; nothing if nothing has changed,40,same,0.79,0.62,2118
+whole; nothing if nothing has changed,41,same,0.22,0.05,5
+whole; nothing if nothing has changed,42,same,0.43,0.39,33
+whole; nothing if nothing has changed,43,same,0.1,0.03,10
+whole; nothing if nothing has changed,44,same,0.43,0.39,13
+whole; nothing if nothing has changed,45,same,0.42,0.39,16
+whole; nothing if nothing has changed,46,same,0.59,0.39,28
+whole; nothing if nothing has changed,47,same,0.47,0.38,12
+whole; nothing if nothing has changed,48,same,0.09,0.06,26
+whole; nothing if nothing has changed,49,same,0.43,0.38,23
+whole; nothing if nothing has changed,50,same,0.06,0.04,19
+whole; nothing if nothing has changed,51,same,0.09,0.06,14
+whole; nothing if nothing has changed,52,same,0.09,0.03,5
+whole; nothing if nothing has changed,53,same,0.2,0.06,16
+whole; nothing if nothing has changed,54,same,0.07,0.05,11
+whole; nothing if nothing has changed,55,same,0.15,0.1,222
+whole; nothing if nothing has changed,56,same,0.89,0.63,2211
+whole; nothing if nothing has changed,57,same,0.64,0.05,191
+whole; nothing if nothing has changed,58,same,0.82,0.63,2304
+whole; nothing if nothing has changed,59,same,0.42,0.33,2234
+whole; nothing if nothing has changed,60,other keys,0.27,0.04,129
+whole; nothing if nothing has changed,61,same,0.69,0.64,2218
+whole; nothing if nothing has changed,62,same,0.7,0.37,21
+whole; nothing if nothing has changed,63,same,0.47,0.39,13
+whole; nothing if nothing has changed,64,other tool,0.92,0.6,2166
+whole; nothing if nothing has changed,65,place given or not,1.0,0.62,2226
+whole; nothing if nothing has changed,66,other tool,0.93,0.63,2192
+whole; nothing if nothing has changed,67,same,0.72,0.66,2343
+whole; nothing if nothing has changed,68,same,0.21,0.05,153
+whole; nothing if nothing has changed,69,same,0.35,0.31,2198
+whole; nothing if nothing has changed,70,same,0.15,0.03,5
+whole; nothing if nothing has changed,71,other place,0.69,0.04,172
+whole; nothing if nothing has changed,72,same,0.69,0.64,2204
+whole; nothing if nothing has changed,73,same,0.5,0.37,28
+whole; nothing if nothing has changed,74,same,0.37,0.03,10
+whole; nothing if nothing has changed,75,same,0.45,0.4,33
+whole; nothing if nothing has changed,76,other place,2.69,0.68,2905
+whole; nothing if nothing has changed,77,same,1.14,0.74,3254
+whole; nothing if nothing has changed,78,other tool,0.45,0.4,25
+whole; nothing if nothing has changed,79,same,0.06,0.04,9
+whole; nothing if nothing has changed,80,same,0.6,0.29,2228
+whole; nothing if nothing has changed,81,other text,1.25,0.64,2216
+whole; nothing if nothing has changed,82,other text,0.28,0.05,232
+whole; nothing if nothing has changed,83,same,0.59,0.4,22
+whole; nothing if nothing has changed,84,same,0.2,0.05,24
+whole; nothing if nothing has changed,85,other tool,0.14,0.1,283
+whole; nothing if nothing has changed,86,same,0.71,0.65,2163
+whole; nothing if nothing has changed,87,same,0.55,0.38,19
+whole; nothing if nothing has changed,88,same,0.3,0.04,11
+whole; nothing if nothing has changed,89,same,0.07,0.03,8
+whole; nothing if nothing has changed,90,same,0.73,0.37,30
+whole; nothing if nothing has changed,91,same,0.71,0.36,17
+whole; nothing if nothing has changed,92,same,0.33,0.03,7
+whole; nothing if nothing has changed,93,other place,1.03,0.62,2166
+whole; nothing if nothing has changed,94,same,0.32,0.06,229
+whole; nothing if nothing has changed,95,same,0.83,0.65,2147
+whole; nothing if nothing has changed,96,other text,1.06,0.63,2187
+whole; nothing if nothing has changed,97,same,0.29,0.05,154
+whole; nothing if nothing has changed,98,same,0.74,0.66,2260
+whole; nothing if nothing has changed,99,same,0.11,0.03,10
+whole; nothing if nothing has changed,100,same,0.47,0.38,24
+whole; nothing if nothing has changed,101,same,0.08,0.03,8
+whole; nothing if nothing has changed,102,other text,1.03,0.62,2181
+whole; nothing if nothing has changed,103,same,0.15,0.02,6
+whole; nothing if nothing has changed,104,same,0.49,0.39,16
+whole; nothing if nothing has changed,105,same,0.16,0.04,27
+whole; nothing if nothing has changed,106,same,0.81,0.64,2183
+whole; nothing if nothing has changed,107,other text,0.82,0.66,2132
+whole; nothing if nothing has changed,108,same,0.2,0.08,161
+whole; nothing if nothing has changed,109,other keys,0.45,0.3,2214
+whole; nothing if nothing has changed,110,same,0.2,0.07,138
+whole; nothing if nothing has changed,111,same,0.76,0.62,2186
+whole; nothing if nothing has changed,112,same,0.82,0.62,2224
+whole; nothing if nothing has changed,113,same,0.95,0.62,2148
+whole; nothing if nothing has changed,114,same,0.56,0.4,35
+whole; nothing if nothing has changed,115,same,0.44,0.39,20
+whole; nothing if nothing has changed,116,same,0.44,0.39,21
+whole; nothing if nothing has changed,117,same,0.97,0.61,2176
+whole; nothing if nothing has changed,118,same,0.76,0.66,2226
+whole; nothing if nothing has changed,119,same,0.76,0.61,2135
+whole; nothing if nothing has changed,120,same,0.22,0.03,61
+whole; nothing if nothing has changed,121,same,0.79,0.65,2235
+whole; nothing if nothing has changed,122,same,0.8,0.67,2197
+whole; nothing if nothing has changed,123,same,0.24,0.08,196
+whole; nothing if nothing has changed,124,same,0.7,0.64,2186
+whole; nothing if nothing has changed,125,same,0.41,0.37,13
+whole; nothing if nothing has changed,126,same,0.42,0.39,23
+whole; nothing if nothing has changed,127,same,0.43,0.38,35
+whole; nothing if nothing has changed,128,other place,0.59,0.36,24
+whole; nothing if nothing has changed,129,same,0.44,0.39,28
+whole; nothing if nothing has changed,130,same,0.39,0.38,12
+whole; nothing if nothing has changed,131,other tool,0.75,0.06,286
+whole; nothing if nothing has changed,132,other tool,0.74,0.66,2317
+whole; nothing if nothing has changed,133,same,0.66,0.64,2196
+whole; nothing if nothing has changed,134,same,0.97,0.62,2115
+whole; nothing if nothing has changed,135,other place,0.79,0.66,2230
+whole; nothing if nothing has changed,136,same,0.7,0.64,2174
+whole; nothing if nothing has changed,137,same,0.52,0.37,27
+whole; nothing if nothing has changed,138,same,0.07,0.05,14
+whole; nothing if nothing has changed,139,same,0.79,0.05,211
+whole; nothing if nothing has changed,140,same,0.39,0.05,253
+whole; nothing if nothing has changed,141,same,0.85,0.62,2246
+whole; nothing if nothing has changed,142,same,0.44,0.4,23
+whole; nothing if nothing has changed,143,other text,0.73,0.28,2197
+whole; nothing if nothing has changed,144,same,0.47,0.02,12
+whole; nothing if nothing has changed,145,same,0.73,0.38,25
+whole; nothing if nothing has changed,146,same,0.92,0.37,14
+whole; nothing if nothing has changed,147,same,0.28,0.02,9
+whole; nothing if nothing has changed,148,same,0.1,0.05,103
+whole; nothing if nothing has changed,149,same,0.44,0.39,22
+whole; nothing if nothing has changed,150,same,0.45,0.39,29
+whole; nothing if nothing has changed,151,same,0.43,0.39,24
+whole; nothing if nothing has changed,152,same,0.37,0.04,20
+whole; nothing if nothing has changed,153,same,0.49,0.39,29
+whole; nothing if nothing has changed,154,same,1.04,0.63,2311
+whole; nothing if nothing has changed,155,other text,0.24,0.04,120
+whole; nothing if nothing has changed,156,same,0.95,0.63,2256
+whole; nothing if nothing has changed,157,same,0.85,0.65,2221
+whole; nothing if nothing has changed,158,same,0.79,0.64,2181
+whole; nothing if nothing has changed,159,same,0.76,0.63,2112
+whole; nothing if nothing has changed,160,same,0.81,0.63,2138
+whole; nothing if nothing has changed,161,same,0.09,0.04,11
+whole; nothing if nothing has changed,162,same,0.92,0.61,2185
+whole; nothing if nothing has changed,163,other place,0.85,0.63,2202
+whole; nothing if nothing has changed,164,same,0.72,0.66,2203
+whole; nothing if nothing has changed,165,same,0.68,0.64,2110
+whole; nothing if nothing has changed,166,same,0.11,0.05,8
+whole; nothing if nothing has changed,167,same,0.1,0.07,69
+whole; nothing if nothing has changed,168,same,0.1,0.04,6
+whole; nothing if nothing has changed,169,same,1.58,0.38,25
+whole; nothing if nothing has changed,170,same,0.22,0.05,12
+whole; nothing if nothing has changed,171,same,0.12,0.04,5
+whole; nothing if nothing has changed,172,same,0.13,0.04,15
+whole; nothing if nothing has changed,173,other tool,0.29,0.03,102
+whole; nothing if nothing has changed,174,same,0.37,0.3,2181
+whole; nothing if nothing has changed,175,same,0.6,0.39,21
+whole; nothing if nothing has changed,176,same,0.42,0.4,27
+whole; nothing if nothing has changed,177,same,0.1,0.05,17
+whole; nothing if nothing has changed,178,same,0.05,0.03,8
+whole; nothing if nothing has changed,179,same,0.55,0.4,33
+whole; nothing if nothing has changed,180,same,0.4,0.38,18
+whole; nothing if nothing has changed,181,same,0.04,0.03,6
+only the changed piece,1,same,0.11,0.06,15
+only the changed piece,2,same,0.21,0.04,19
+only the changed piece,3,same,0.14,0.1,409
+only the changed piece,4,same,0.13,0.05,12
+only the changed piece,5,same,0.42,0.39,30
+only the changed piece,6,same,0.26,0.06,23
+only the changed piece,7,same,0.16,0.08,304
+only the changed piece,8,other text,1.65,0.06,318
+only the changed piece,9,same,0.61,0.1,601
+only the changed piece,10,same,0.14,0.07,293
+only the changed piece,11,same,0.41,0.11,610
+only the changed piece,12,same,0.09,0.06,17
+only the changed piece,13,other keys,0.13,0.07,199
+only the changed piece,14,same,0.1,0.08,230
+only the changed piece,15,same,0.09,0.07,209
+only the changed piece,16,same,0.33,0.09,430
+only the changed piece,17,same,0.27,0.07,343
+only the changed piece,18,same,0.12,0.08,337
+only the changed piece,19,same,0.09,0.03,11
+only the changed piece,20,same,0.11,0.06,12
+only the changed piece,21,same,0.13,0.09,246
+only the changed piece,22,same,0.26,0.06,229
+only the changed piece,23,other place,1.02,0.14,620
+only the changed piece,24,same,0.15,0.1,373
+only the changed piece,25,same,0.61,0.39,15
+only the changed piece,26,same,0.29,0.2,801
+only the changed piece,27,same,0.27,0.19,771
+only the changed piece,28,other place,0.77,0.36,23
+only the changed piece,29,same,0.3,0.06,235
+only the changed piece,30,same,0.28,0.05,32
+only the changed piece,31,same,0.12,0.04,7
+only the changed piece,32,same,0.82,0.64,2220
+only the changed piece,33,place given or not,0.22,0.11,327
+only the changed piece,34,other place,0.24,0.1,277
+only the changed piece,35,same,0.69,0.63,2182
+only the changed piece,36,same,0.55,0.37,15
+only the changed piece,37,other place,0.6,0.12,566
+only the changed piece,38,other place,0.46,0.2,908
+only the changed piece,39,other place,0.21,0.1,277
+only the changed piece,40,other text,0.23,0.1,388
+only the changed piece,41,other place,0.37,0.21,798
+only the changed piece,42,same,0.67,0.63,2170
+only the changed piece,43,same,0.15,0.08,266
+only the changed piece,44,same,0.1,0.08,269
+only the changed piece,45,same,0.11,0.08,240
+only the changed piece,46,same,0.59,0.39,28
+only the changed piece,47,same,0.18,0.08,237
+only the changed piece,48,same,0.12,0.08,285
+only the changed piece,49,same,0.12,0.09,280
+only the changed piece,50,same,0.11,0.08,276
+only the changed piece,51,same,0.09,0.05,14
+only the changed piece,52,same,0.15,0.07,261
+only the changed piece,53,same,0.19,0.06,16
+only the changed piece,54,same,0.15,0.11,316
+only the changed piece,55,same,0.1,0.05,30
+only the changed piece,56,enter or not,0.2,0.1,292
+only the changed piece,57,same,0.75,0.04,160
+only the changed piece,58,same,0.42,0.07,380
+only the changed piece,59,place given or not,0.16,0.09,305
+only the changed piece,60,other tool,0.3,0.04,152
+only the changed piece,61,same,0.17,0.09,284
+only the changed piece,62,other place,0.52,0.18,809
+only the changed piece,63,same,0.27,0.18,713
+only the changed piece,64,other tool,0.91,0.61,2166
+only the changed piece,65,place given or not,0.36,0.14,641
+only the changed piece,66,same,0.62,0.07,288
+only the changed piece,67,same,0.16,0.1,440
+only the changed piece,68,same,0.24,0.05,170
+only the changed piece,69,same,0.14,0.09,266
+only the changed piece,70,same,0.15,0.03,5
+only the changed piece,71,same,0.77,0.02,12
+only the changed piece,72,same,0.14,0.1,306
+only the changed piece,73,same,0.3,0.14,927
+only the changed piece,74,same,0.48,0.09,420
+only the changed piece,75,other tool,1.0,0.09,498
+only the changed piece,76,other place,1.48,0.14,992
+only the changed piece,77,other place,0.53,0.18,1348
+only the changed piece,78,other tool,0.14,0.1,359
+only the changed piece,79,same,0.15,0.12,670
+only the changed piece,80,same,0.87,0.18,846
+only the changed piece,81,other place,0.82,0.21,956
+only the changed piece,82,other text,0.25,0.06,252
+only the changed piece,83,other place,0.31,0.14,610
+only the changed piece,84,same,0.37,0.21,894
+only the changed piece,85,other tool,0.14,0.09,283
+only the changed piece,86,same,0.15,0.09,264
+only the changed piece,87,other place,1.53,0.07,274
+only the changed piece,88,same,0.28,0.04,11
+only the changed piece,89,same,0.07,0.03,8
+only the changed piece,90,same,0.7,0.38,30
+only the changed piece,91,same,0.7,0.36,17
+only the changed piece,92,same,0.3,0.03,7
+only the changed piece,93,other place,0.41,0.03,22
+only the changed piece,94,same,0.31,0.06,229
+only the changed piece,95,same,0.83,0.64,2147
+only the changed piece,96,other text,1.1,0.63,2187
+only the changed piece,97,same,0.22,0.03,26
+only the changed piece,98,same,0.48,0.4,20
+only the changed piece,99,same,0.16,0.08,299
+only the changed piece,100,same,0.16,0.08,281
+only the changed piece,101,same,0.14,0.08,297
+only the changed piece,102,other text,1.01,0.63,2181
+only the changed piece,103,same,0.19,0.02,6
+only the changed piece,104,same,0.49,0.39,16
+only the changed piece,105,same,0.22,0.13,821
+only the changed piece,106,same,0.82,0.64,2183
+only the changed piece,107,other text,0.3,0.11,335
+only the changed piece,108,same,0.18,0.07,156
+only the changed piece,109,other keys,0.3,0.07,224
+only the changed piece,110,same,0.2,0.07,164
+only the changed piece,111,same,0.27,0.11,371
+only the changed piece,112,same,0.84,0.62,2224
+only the changed piece,113,place given or not,0.52,0.08,335
+only the changed piece,114,other place,0.23,0.1,303
+only the changed piece,115,same,0.69,0.63,2176
+only the changed piece,116,same,0.14,0.11,440
+only the changed piece,117,other place,0.5,0.15,712
+only the changed piece,118,other tool,0.17,0.12,381
+only the changed piece,119,other tool,0.53,0.09,399
+only the changed piece,120,same,0.29,0.04,117
+only the changed piece,121,other place,0.24,0.09,310
+only the changed piece,122,same,0.79,0.66,2192
+only the changed piece,123,other place,0.27,0.08,191
+only the changed piece,124,same,0.69,0.64,2213
+only the changed piece,125,same,0.41,0.37,13
+only the changed piece,126,same,0.13,0.1,418
+only the changed piece,127,same,0.43,0.38,35
+only the changed piece,128,other tool,0.19,0.07,353
+only the changed piece,129,same,0.71,0.64,2213
+only the changed piece,130,same,0.39,0.38,12
+only the changed piece,131,other tool,0.73,0.02,30
+only the changed piece,132,same,0.28,0.1,392
+only the changed piece,133,same,0.11,0.08,282
+only the changed piece,134,same,0.33,0.06,210
+only the changed piece,135,other place,1.37,0.09,416
+only the changed piece,136,same,0.14,0.08,275
+only the changed piece,137,same,0.19,0.17,834
+only the changed piece,138,same,0.27,0.13,629
+only the changed piece,139,other place,0.44,0.05,211
+only the changed piece,140,same,0.38,0.02,29
+only the changed piece,141,other place,0.35,0.19,804
+only the changed piece,142,same,0.44,0.41,23
+only the changed piece,143,other text,0.71,0.27,2197
+only the changed piece,144,same,0.33,0.02,12
+only the changed piece,145,same,0.41,0.1,493
+only the changed piece,146,same,0.2,0.07,241
+only the changed piece,147,same,0.29,0.02,9
+only the changed piece,148,same,0.08,0.03,7
+only the changed piece,149,same,0.44,0.39,22
+only the changed piece,150,same,0.15,0.08,357
+only the changed piece,151,same,0.43,0.38,24
+only the changed piece,152,other text,0.43,0.1,466
+only the changed piece,153,same,0.22,0.08,324
+only the changed piece,154,same,1.05,0.65,2311
+only the changed piece,155,other text,0.32,0.04,120
+only the changed piece,156,same,0.32,0.08,344
+only the changed piece,157,other place,0.24,0.11,384
+only the changed piece,158,same,0.33,0.07,310
+only the changed piece,159,other place,0.56,0.08,358
+only the changed piece,160,other place,0.27,0.1,350
+only the changed piece,161,same,0.68,0.63,2191
+only the changed piece,162,other text,0.22,0.13,388
+only the changed piece,163,other tool,0.23,0.07,285
+only the changed piece,164,same,0.17,0.12,457
+only the changed piece,165,other place,0.33,0.07,207
+only the changed piece,166,same,0.16,0.12,420
+only the changed piece,167,same,0.09,0.06,97
+only the changed piece,168,same,0.19,0.11,497
+960 overview + piece,1,same,0.09,0.05,15
+960 overview + piece,2,same,0.23,0.04,19
+960 overview + piece,3,same,0.25,0.21,916
+960 overview + piece,4,same,0.14,0.05,12
+960 overview + piece,5,same,0.44,0.4,30
+960 overview + piece,6,same,0.26,0.07,23
+960 overview + piece,7,same,0.28,0.19,811
+960 overview + piece,8,other text,1.17,0.06,318
+960 overview + piece,9,same,0.49,0.21,1108
+960 overview + piece,10,same,0.2,0.13,800
+960 overview + piece,11,other tool,0.79,0.21,1117
+960 overview + piece,12,same,0.07,0.05,17
+960 overview + piece,13,other keys,0.1,0.05,7
+960 overview + piece,14,same,0.2,0.18,737
+960 overview + piece,15,same,0.21,0.18,743
+960 overview + piece,16,same,0.33,0.19,937
+960 overview + piece,17,same,0.36,0.18,850
+960 overview + piece,18,same,0.24,0.19,844
+960 overview + piece,19,same,0.08,0.03,11
+960 overview + piece,20,same,0.11,0.05,12
+960 overview + piece,21,same,0.22,0.18,753
+960 overview + piece,22,same,0.35,0.16,736
+960 overview + piece,23,other place,0.39,0.26,1127
+960 overview + piece,24,same,0.25,0.22,875
+960 overview + piece,25,same,0.66,0.43,15
+960 overview + piece,26,same,0.4,0.29,1308
+960 overview + piece,27,same,0.37,0.29,1278
+960 overview + piece,28,other place,0.66,0.28,2167
+960 overview + piece,29,same,0.29,0.06,235
+960 overview + piece,30,same,0.31,0.05,32
+960 overview + piece,31,same,0.1,0.03,7
+960 overview + piece,32,same,0.54,0.38,12
+960 overview + piece,33,other place,0.42,0.23,834
+960 overview + piece,34,same,0.36,0.2,811
+960 overview + piece,35,same,0.7,0.65,2140
+960 overview + piece,36,same,0.58,0.37,15
+960 overview + piece,37,other place,1.14,0.22,1073
+960 overview + piece,38,other place,0.6,0.29,1410
+960 overview + piece,39,same,0.31,0.2,806
+960 overview + piece,40,other place,0.35,0.2,848
+960 overview + piece,41,other place,0.51,0.32,1317
+960 overview + piece,42,same,0.72,0.66,2145
+960 overview + piece,43,same,0.25,0.18,773
+960 overview + piece,44,same,0.21,0.18,776
+960 overview + piece,45,same,0.21,0.18,747
+960 overview + piece,46,same,0.59,0.39,28
+960 overview + piece,47,same,0.29,0.18,744
+960 overview + piece,48,same,0.22,0.18,792
+960 overview + piece,49,same,0.22,0.18,787
+960 overview + piece,50,same,0.16,0.13,783
+960 overview + piece,51,same,0.09,0.05,14
+960 overview + piece,52,same,0.2,0.12,768
+960 overview + piece,53,same,0.2,0.06,16
+960 overview + piece,54,same,0.27,0.21,823
+960 overview + piece,55,same,0.1,0.05,30
+960 overview + piece,56,same,0.3,0.2,799
+960 overview + piece,57,same,0.55,0.05,187
+960 overview + piece,58,same,0.41,0.18,882
+960 overview + piece,59,same,0.21,0.19,802
+960 overview + piece,60,other keys,0.28,0.05,169
+960 overview + piece,61,same,0.23,0.18,776
+960 overview + piece,62,other place,0.63,0.27,1316
+960 overview + piece,63,same,0.36,0.27,1215
+960 overview + piece,64,other tool,0.92,0.6,2166
+960 overview + piece,65,place given or not,0.42,0.24,1148
+960 overview + piece,66,other tool,0.49,0.17,790
+960 overview + piece,67,other tool,0.27,0.21,937
+960 overview + piece,68,same,0.22,0.05,155
+960 overview + piece,69,same,0.23,0.19,790
+960 overview + piece,70,same,0.16,0.03,5
+960 overview + piece,71,same,1.0,0.02,12
+960 overview + piece,72,same,0.23,0.2,813
+960 overview + piece,73,same,0.4,0.25,1434
+960 overview + piece,74,same,0.51,0.21,922
+960 overview + piece,75,same,0.31,0.2,1005
+960 overview + piece,76,other place,3.17,0.24,1499
+960 overview + piece,77,same,0.48,0.29,1850
+960 overview + piece,78,other tool,0.24,0.2,888
+960 overview + piece,79,same,0.25,0.22,1194
+960 overview + piece,80,same,1.16,0.28,1353
+960 overview + piece,81,other place,0.99,0.31,1458
+960 overview + piece,82,other text,0.39,0.06,242
+960 overview + piece,83,other place,0.4,0.25,1107
+960 overview + piece,84,same,0.44,0.26,1386
+960 overview + piece,85,other tool,0.15,0.09,283
+960 overview + piece,86,same,0.37,0.19,771
+960 overview + piece,87,other place,0.39,0.17,781
+960 overview + piece,88,same,0.29,0.04,11
+960 overview + piece,89,same,0.08,0.03,8
+960 overview + piece,90,same,0.77,0.41,30
+960 overview + piece,91,same,0.72,0.36,17
+960 overview + piece,92,same,0.29,0.03,7
+960 overview + piece,93,other place,0.76,0.28,2166
+960 overview + piece,94,same,0.33,0.06,229
+960 overview + piece,95,same,0.83,0.65,2147
+960 overview + piece,96,other text,1.09,0.63,2187
+960 overview + piece,97,other text,0.41,0.03,26
+960 overview + piece,98,same,0.5,0.42,20
+960 overview + piece,99,same,0.28,0.18,806
+960 overview + piece,100,same,0.26,0.19,788
+960 overview + piece,101,same,0.24,0.18,804
+960 overview + piece,102,other text,1.01,0.62,2181
+960 overview + piece,103,same,0.19,0.02,6
+960 overview + piece,104,same,0.49,0.39,16
+960 overview + piece,105,same,0.29,0.18,1328
+960 overview + piece,106,same,0.22,0.04,7
+960 overview + piece,107,other text,0.58,0.18,842
+960 overview + piece,108,same,0.17,0.08,151
+960 overview + piece,109,same,0.37,0.18,726
+960 overview + piece,110,same,0.21,0.08,154
+960 overview + piece,111,same,0.27,0.2,836
+960 overview + piece,112,same,0.63,0.38,16
+960 overview + piece,113,place given or not,0.47,0.19,842
+960 overview + piece,114,same,0.34,0.2,805
+960 overview + piece,115,same,0.35,0.3,2166
+960 overview + piece,116,same,0.25,0.21,947
+960 overview + piece,117,other place,0.57,0.26,1219
+960 overview + piece,118,other tool,0.25,0.22,915
+960 overview + piece,119,same,0.36,0.19,928
+960 overview + piece,120,same,0.28,0.04,70
+960 overview + piece,121,same,0.36,0.19,802
+960 overview + piece,122,same,0.88,0.63,2204
+960 overview + piece,123,other place,0.26,0.08,203
+960 overview + piece,124,same,0.69,0.63,2193
+960 overview + piece,125,same,0.42,0.38,13
+960 overview + piece,126,same,0.25,0.22,925
+960 overview + piece,127,same,0.43,0.38,35
+960 overview + piece,128,other place,0.41,0.18,860
+960 overview + piece,129,same,0.68,0.63,2208
+960 overview + piece,130,same,0.39,0.38,12
+960 overview + piece,131,other tool,0.57,0.02,30
+960 overview + piece,132,other tool,0.86,0.17,899
+960 overview + piece,133,same,0.21,0.18,816
+960 overview + piece,134,same,0.47,0.18,707
+960 overview + piece,135,other place,0.41,0.22,940
+960 overview + piece,136,same,0.24,0.18,762
+960 overview + piece,137,same,0.29,0.26,1341
+960 overview + piece,138,same,0.28,0.25,1136
+960 overview + piece,139,same,0.59,0.05,211
+960 overview + piece,140,same,0.41,0.02,29
+960 overview + piece,141,other place,0.49,0.27,1311
+960 overview + piece,142,same,0.43,0.4,23
+960 overview + piece,143,other text,0.71,0.28,2197
+960 overview + piece,144,same,0.5,0.02,12
+960 overview + piece,145,same,0.57,0.2,1000
+960 overview + piece,146,other tool,0.82,0.16,748
+960 overview + piece,147,same,0.28,0.02,9
+960 overview + piece,148,same,0.08,0.03,7
+960 overview + piece,149,same,0.43,0.38,22
+960 overview + piece,150,same,0.26,0.19,864
+960 overview + piece,151,same,0.43,0.39,24
+960 overview + piece,152,other text,0.47,0.2,973
+960 overview + piece,153,same,0.29,0.19,826
+960 overview + piece,154,same,1.05,0.64,2311
+960 overview + piece,155,other text,0.21,0.02,24
+960 overview + piece,156,same,0.53,0.19,851
+960 overview + piece,157,same,0.37,0.21,886
+960 overview + piece,158,same,0.32,0.19,807
+960 overview + piece,159,same,0.36,0.2,850
+960 overview + piece,160,same,0.36,0.21,869
+960 overview + piece,161,same,0.7,0.64,2166
+960 overview + piece,162,same,0.62,0.19,895
+960 overview + piece,163,other tool,0.35,0.18,819
+960 overview + piece,164,same,0.29,0.23,954
+960 overview + piece,165,same,0.27,0.16,699
+960 overview + piece,166,other tool,0.24,0.22,939
+960 overview + piece,167,same,0.09,0.07,104
+960 overview + piece,168,same,0.24,0.18,1004
+960 overview + piece,169,other tool,3.29,0.19,910
+960 overview + piece,170,same,0.29,0.2,828
+960 overview + piece,171,same,0.29,0.19,795
+960 overview + piece,172,same,0.38,0.3,1383
+960 overview + piece,173,same,0.21,0.02,6
+960 overview + piece,174,same,0.36,0.31,1373
+960 overview + piece,175,place given or not,0.33,0.19,819
+960 overview + piece,176,same,0.22,0.2,821
+960 overview + piece,177,same,0.25,0.19,783
+960 overview + piece,178,same,0.21,0.2,774
+960 overview + piece,179,other place,0.45,0.28,1182
+960 overview + piece,180,same,0.21,0.18,786
+960 overview + piece,181,same,0.16,0.14,777
+"960 overview + piece, or 1280 after a big change",1,same,0.3,0.27,967
+"960 overview + piece, or 1280 after a big change",2,same,0.4,0.24,1035
+"960 overview + piece, or 1280 after a big change",3,same,0.35,0.3,1286
+"960 overview + piece, or 1280 after a big change",4,same,0.34,0.27,1028
+"960 overview + piece, or 1280 after a big change",5,other tool,0.38,0.24,1014
+"960 overview + piece, or 1280 after a big change",6,same,0.37,0.25,1007
+"960 overview + piece, or 1280 after a big change",7,same,0.36,0.28,1181
+"960 overview + piece, or 1280 after a big change",8,other text,1.48,0.06,318
+"960 overview + piece, or 1280 after a big change",9,same,0.51,0.3,1478
+"960 overview + piece, or 1280 after a big change",10,same,0.25,0.17,1170
+"960 overview + piece, or 1280 after a big change",11,other tool,0.83,0.31,1487
+"960 overview + piece, or 1280 after a big change",12,same,0.26,0.24,1001
+"960 overview + piece, or 1280 after a big change",13,other keys,0.12,0.07,199
+"960 overview + piece, or 1280 after a big change",14,same,0.3,0.27,1107
+"960 overview + piece, or 1280 after a big change",15,same,0.3,0.27,1067
+"960 overview + piece, or 1280 after a big change",16,same,0.45,0.29,1307
+"960 overview + piece, or 1280 after a big change",17,same,0.57,0.27,1220
+"960 overview + piece, or 1280 after a big change",18,same,0.33,0.28,1214
+"960 overview + piece, or 1280 after a big change",19,same,0.31,0.26,1091
+"960 overview + piece, or 1280 after a big change",20,same,0.12,0.08,172
+"960 overview + piece, or 1280 after a big change",21,same,0.31,0.27,1123
+"960 overview + piece, or 1280 after a big change",22,same,0.46,0.26,1106
+"960 overview + piece, or 1280 after a big change",23,other place,0.53,0.35,1497
+"960 overview + piece, or 1280 after a big change",24,same,0.36,0.3,1263
+"960 overview + piece, or 1280 after a big change",25,same,0.47,0.26,967
+"960 overview + piece, or 1280 after a big change",26,same,0.47,0.38,1638
+"960 overview + piece, or 1280 after a big change",27,same,0.47,0.38,1648
+"960 overview + piece, or 1280 after a big change",28,other place,0.59,0.23,1007
+"960 overview + piece, or 1280 after a big change",29,same,0.29,0.06,227
+"960 overview + piece, or 1280 after a big change",30,place given or not,0.57,0.25,1104
+"960 overview + piece, or 1280 after a big change",31,same,0.34,0.26,1039
+"960 overview + piece, or 1280 after a big change",32,other place,0.47,0.27,1060
+"960 overview + piece, or 1280 after a big change",33,other place,0.47,0.3,1228
+"960 overview + piece, or 1280 after a big change",34,same,0.45,0.3,1159
+"960 overview + piece, or 1280 after a big change",35,same,0.3,0.24,976
+"960 overview + piece, or 1280 after a big change",36,same,0.33,0.25,967
+"960 overview + piece, or 1280 after a big change",37,other place,0.62,0.31,1443
+"960 overview + piece, or 1280 after a big change",38,other place,0.7,0.39,1798
+"960 overview + piece, or 1280 after a big change",39,same,0.4,0.29,1148
+"960 overview + piece, or 1280 after a big change",40,other place,0.4,0.3,1208
+"960 overview + piece, or 1280 after a big change",41,same,0.59,0.41,1695
+"960 overview + piece, or 1280 after a big change",42,same,0.29,0.26,1011
+"960 overview + piece, or 1280 after a big change",43,same,0.35,0.27,1143
+"960 overview + piece, or 1280 after a big change",44,same,0.3,0.28,1146
+"960 overview + piece, or 1280 after a big change",45,same,0.3,0.28,1117
+"960 overview + piece, or 1280 after a big change",46,same,0.48,0.26,1044
+"960 overview + piece, or 1280 after a big change",47,same,0.39,0.29,1170
+"960 overview + piece, or 1280 after a big change",48,same,0.35,0.28,1162
+"960 overview + piece, or 1280 after a big change",49,same,0.32,0.28,1157
+"960 overview + piece, or 1280 after a big change",50,same,0.22,0.18,1153
+"960 overview + piece, or 1280 after a big change",51,same,0.3,0.25,998
+"960 overview + piece, or 1280 after a big change",52,same,0.23,0.17,1138
+"960 overview + piece, or 1280 after a big change",53,same,0.41,0.27,1064
+"960 overview + piece, or 1280 after a big change",54,same,0.34,0.29,1217
+"960 overview + piece, or 1280 after a big change",55,same,0.14,0.09,222
+"960 overview + piece, or 1280 after a big change",56,other text,0.58,0.27,1169
+"960 overview + piece, or 1280 after a big change",57,same,0.65,0.05,173
+"960 overview + piece, or 1280 after a big change",58,same,0.49,0.27,1238
+"960 overview + piece, or 1280 after a big change",59,same,0.32,0.3,1176
+"960 overview + piece, or 1280 after a big change",60,other keys,0.27,0.05,127
+"960 overview + piece, or 1280 after a big change",61,same,0.35,0.28,1168
+"960 overview + piece, or 1280 after a big change",62,other place,0.69,0.38,1686
+"960 overview + piece, or 1280 after a big change",63,same,0.48,0.37,1603
+"960 overview + piece, or 1280 after a big change",64,place given or not,0.5,0.23,1006
+"960 overview + piece, or 1280 after a big change",65,same,0.8,0.32,1510
+"960 overview + piece, or 1280 after a big change",66,same,0.64,0.26,1138
+"960 overview + piece, or 1280 after a big change",67,same,0.36,0.29,1303
+"960 overview + piece, or 1280 after a big change",68,same,0.21,0.05,169
+"960 overview + piece, or 1280 after a big change",69,same,0.35,0.29,1142
+"960 overview + piece, or 1280 after a big change",70,same,0.41,0.25,1053
+"960 overview + piece, or 1280 after a big change",71,other place,0.62,0.04,172
+"960 overview + piece, or 1280 after a big change",72,same,0.35,0.3,1183
+"960 overview + piece, or 1280 after a big change",73,same,0.5,0.34,1804
+"960 overview + piece, or 1280 after a big change",74,same,0.49,0.21,1278
+"960 overview + piece, or 1280 after a big change",75,same,0.41,0.3,1375
+"960 overview + piece, or 1280 after a big change",76,other place,1.69,0.33,1869
+"960 overview + piece, or 1280 after a big change",77,same,0.94,0.39,2206
+"960 overview + piece, or 1280 after a big change",78,other tool,0.34,0.3,1262
+"960 overview + piece, or 1280 after a big change",79,same,0.35,0.32,1554
+"960 overview + piece, or 1280 after a big change",80,same,1.0,0.36,1723
+"960 overview + piece, or 1280 after a big change",81,other place,1.13,0.41,1846
+"960 overview + piece, or 1280 after a big change",82,other text,0.27,0.06,246
+"960 overview + piece, or 1280 after a big change",83,same,0.5,0.34,1481
+"960 overview + piece, or 1280 after a big change",84,same,0.47,0.31,1746
+"960 overview + piece, or 1280 after a big change",85,other tool,0.14,0.09,283
+"960 overview + piece, or 1280 after a big change",86,same,0.36,0.29,1141
+"960 overview + piece, or 1280 after a big change",87,same,0.46,0.29,1151
+"960 overview + piece, or 1280 after a big change",88,same,0.51,0.28,1027
+"960 overview + piece, or 1280 after a big change",89,same,0.3,0.26,1048
+"960 overview + piece, or 1280 after a big change",90,same,0.55,0.25,1046
+"960 overview + piece, or 1280 after a big change",91,same,0.55,0.24,1065
+"960 overview + piece, or 1280 after a big change",92,same,0.64,0.25,1047
+"960 overview + piece, or 1280 after a big change",93,other tool,0.35,0.14,1006
+"960 overview + piece, or 1280 after a big change",94,same,0.29,0.05,221
+"960 overview + piece, or 1280 after a big change",95,other place,0.44,0.26,1011
+"960 overview + piece, or 1280 after a big change",96,other text,0.54,0.28,1011
+"960 overview + piece, or 1280 after a big change",97,same,0.22,0.05,162
+"960 overview + piece, or 1280 after a big change",98,same,0.34,0.27,1108
+"960 overview + piece, or 1280 after a big change",99,same,0.38,0.28,1176
+"960 overview + piece, or 1280 after a big change",100,same,0.34,0.27,1158
+"960 overview + piece, or 1280 after a big change",101,other tool,1.07,0.27,1174
+"960 overview + piece, or 1280 after a big change",102,same,1.03,0.24,1021
+"960 overview + piece, or 1280 after a big change",103,same,0.3,0.06,222
+"960 overview + piece, or 1280 after a big change",104,same,0.32,0.26,1056
+"960 overview + piece, or 1280 after a big change",105,same,0.32,0.23,1698
+"960 overview + piece, or 1280 after a big change",106,same,0.45,0.26,1023
+"960 overview + piece, or 1280 after a big change",107,place given or not,0.74,0.28,1268
+"960 overview + piece, or 1280 after a big change",108,same,0.16,0.08,161
+"960 overview + piece, or 1280 after a big change",109,other keys,0.45,0.27,1170
+"960 overview + piece, or 1280 after a big change",110,same,0.22,0.07,150
+"960 overview + piece, or 1280 after a big change",111,same,0.45,0.3,1202
+"960 overview + piece, or 1280 after a big change",112,same,0.49,0.25,1064
+"960 overview + piece, or 1280 after a big change",113,other place,0.8,0.29,1268
+"960 overview + piece, or 1280 after a big change",114,same,0.45,0.29,1185
+"960 overview + piece, or 1280 after a big change",115,same,0.31,0.25,1034
+"960 overview + piece, or 1280 after a big change",116,same,0.34,0.3,1317
+"960 overview + piece, or 1280 after a big change",117,other place,0.7,0.35,1589
+"960 overview + piece, or 1280 after a big change",118,other tool,0.43,0.28,1271
+"960 overview + piece, or 1280 after a big change",119,same,0.43,0.29,1302
+"960 overview + piece, or 1280 after a big change",120,other place,0.35,0.03,60
+"960 overview + piece, or 1280 after a big change",121,same,0.45,0.28,1194
+"960 overview + piece, or 1280 after a big change",122,same,0.41,0.28,1020
+"960 overview + piece, or 1280 after a big change",123,other place,0.27,0.08,203
+"960 overview + piece, or 1280 after a big change",124,same,0.31,0.26,1033
+"960 overview + piece, or 1280 after a big change",125,other tool,0.37,0.24,1029
+"960 overview + piece, or 1280 after a big change",126,same,0.34,0.31,1295
+"960 overview + piece, or 1280 after a big change",127,same,0.28,0.26,1051
+"960 overview + piece, or 1280 after a big change",128,same,0.41,0.27,1230
+"960 overview + piece, or 1280 after a big change",129,same,0.34,0.26,1034
+"960 overview + piece, or 1280 after a big change",130,same,0.26,0.25,996
+"960 overview + piece, or 1280 after a big change",131,other tool,0.68,0.06,286
+"960 overview + piece, or 1280 after a big change",132,other tool,0.93,0.27,1269
+"960 overview + piece, or 1280 after a big change",133,other tool,0.61,0.27,1172
+"960 overview + piece, or 1280 after a big change",134,same,0.53,0.25,1113
+"960 overview + piece, or 1280 after a big change",135,same,0.83,0.29,1300
+"960 overview + piece, or 1280 after a big change",136,same,0.34,0.28,1140
+"960 overview + piece, or 1280 after a big change",137,same,0.39,0.37,1711
+"960 overview + piece, or 1280 after a big change",138,same,0.37,0.34,1506
+"960 overview + piece, or 1280 after a big change",139,same,0.82,0.05,211
+"960 overview + piece, or 1280 after a big change",140,same,0.36,0.05,253
+"960 overview + piece, or 1280 after a big change",141,other place,0.6,0.37,1681
+"960 overview + piece, or 1280 after a big change",142,same,0.3,0.26,1007
+"960 overview + piece, or 1280 after a big change",143,other text,0.78,0.14,1037
+"960 overview + piece, or 1280 after a big change",144,other text,0.49,0.08,484
+"960 overview + piece, or 1280 after a big change",145,same,0.79,0.28,1362
+"960 overview + piece, or 1280 after a big change",146,same,0.6,0.26,1118
+"960 overview + piece, or 1280 after a big change",147,other tool,0.64,0.23,1025
+"960 overview + piece, or 1280 after a big change",148,same,0.16,0.06,191
+"960 overview + piece, or 1280 after a big change",149,same,0.3,0.25,1038
+"960 overview + piece, or 1280 after a big change",150,same,0.34,0.28,1234
+"960 overview + piece, or 1280 after a big change",151,same,0.3,0.26,1008
+"960 overview + piece, or 1280 after a big change",152,other text,0.58,0.28,1343
+"960 overview + piece, or 1280 after a big change",153,same,0.37,0.28,1214
+"960 overview + piece, or 1280 after a big change",154,place given or not,0.48,0.26,1151
+"960 overview + piece, or 1280 after a big change",155,other text,0.32,0.06,240
+"960 overview + piece, or 1280 after a big change",156,other place,0.54,0.27,1213
+"960 overview + piece, or 1280 after a big change",157,same,0.5,0.3,1266
+"960 overview + piece, or 1280 after a big change",158,same,0.42,0.29,1173
+"960 overview + piece, or 1280 after a big change",159,same,0.4,0.29,1234
+"960 overview + piece, or 1280 after a big change",160,same,0.47,0.3,1239
+"960 overview + piece, or 1280 after a big change",161,same,0.33,0.26,1024
+"960 overview + piece, or 1280 after a big change",162,other text,0.4,0.31,1265
+"960 overview + piece, or 1280 after a big change",163,other tool,0.47,0.27,1175
+"960 overview + piece, or 1280 after a big change",164,same,0.36,0.33,1328
+"960 overview + piece, or 1280 after a big change",165,other tool,0.35,0.29,1091
+"960 overview + piece, or 1280 after a big change",166,same,0.37,0.33,1317
+"960 overview + piece, or 1280 after a big change",167,same,0.09,0.06,98
+"960 overview + piece, or 1280 after a big change",168,same,0.27,0.21,1374
+"960 overview + piece, or 1280 after a big change",169,other tool,1.07,0.27,1280
+"960 overview + piece, or 1280 after a big change",170,same,0.38,0.29,1216
+"960 overview + piece, or 1280 after a big change",171,same,0.35,0.29,1165
+"960 overview + piece, or 1280 after a big change",172,same,0.47,0.43,1753
+"960 overview + piece, or 1280 after a big change",173,other tool,0.26,0.03,102
+"960 overview + piece, or 1280 after a big change",174,same,0.43,0.4,1743
+"960 overview + piece, or 1280 after a big change",175,place given or not,0.44,0.29,1189
+"960 overview + piece, or 1280 after a big change",176,same,0.33,0.3,1145
+"960 overview + piece, or 1280 after a big change",177,same,0.34,0.28,1153
+"960 overview + piece, or 1280 after a big change",178,same,0.3,0.28,1144
+"960 overview + piece, or 1280 after a big change",179,same,0.52,0.37,1552
+"960 overview + piece, or 1280 after a big change",180,same,0.31,0.28,1142
+"960 overview + piece, or 1280 after a big change",181,same,0.2,0.18,1147
+"piece first + 960 overview, or 1280",1,same,0.23,0.03,7
+"piece first + 960 overview, or 1280",2,same,0.19,0.02,11
+"piece first + 960 overview, or 1280",3,same,0.25,0.2,894
+"piece first + 960 overview, or 1280",4,same,0.11,0.03,4
+"piece first + 960 overview, or 1280",5,same,0.13,0.04,22
+"piece first + 960 overview, or 1280",6,same,0.26,0.14,15
+"piece first + 960 overview, or 1280",7,same,0.26,0.18,786
+"piece first + 960 overview, or 1280",8,other text,1.42,0.06,318
+"piece first + 960 overview, or 1280",9,same,0.42,0.2,1083
+"piece first + 960 overview, or 1280",10,same,0.19,0.12,775
+"piece first + 960 overview, or 1280",11,same,0.61,0.21,1092
+"piece first + 960 overview, or 1280",12,same,0.05,0.04,9
+"piece first + 960 overview, or 1280",13,other keys,0.12,0.07,199
+"piece first + 960 overview, or 1280",14,same,0.21,0.18,712
+"piece first + 960 overview, or 1280",15,same,0.2,0.18,661
+"piece first + 960 overview, or 1280",16,same,0.31,0.19,912
+"piece first + 960 overview, or 1280",17,same,0.29,0.18,825
+"piece first + 960 overview, or 1280",18,same,0.24,0.18,819
+"piece first + 960 overview, or 1280",19,same,0.19,0.14,35
+"piece first + 960 overview, or 1280",20,same,0.11,0.05,12
+"piece first + 960 overview, or 1280",21,same,0.22,0.18,728
+"piece first + 960 overview, or 1280",22,same,0.26,0.17,713
+"piece first + 960 overview, or 1280",23,same,0.41,0.26,1104
+"piece first + 960 overview, or 1280",24,same,0.24,0.2,859
+"piece first + 960 overview, or 1280",25,same,0.27,0.04,7
+"piece first + 960 overview, or 1280",26,same,0.38,0.28,1244
+"piece first + 960 overview, or 1280",27,same,0.36,0.28,1254
+"piece first + 960 overview, or 1280",28,other place,0.48,0.13,1007
+"piece first + 960 overview, or 1280",29,same,0.28,0.05,227
+"piece first + 960 overview, or 1280",30,place given or not,0.33,0.03,16
+"piece first + 960 overview, or 1280",31,same,0.22,0.13,15
+"piece first + 960 overview, or 1280",32,other place,0.46,0.26,1060
+"piece first + 960 overview, or 1280",33,other place,0.41,0.21,833
+"piece first + 960 overview, or 1280",34,same,0.37,0.2,785
+"piece first + 960 overview, or 1280",35,same,0.22,0.16,1018
+"piece first + 960 overview, or 1280",36,same,0.12,0.03,7
+"piece first + 960 overview, or 1280",37,other place,0.7,0.21,1049
+"piece first + 960 overview, or 1280",38,other place,0.59,0.3,1394
+"piece first + 960 overview, or 1280",39,same,0.3,0.19,766
+"piece first + 960 overview, or 1280",40,other text,0.31,0.2,816
+"piece first + 960 overview, or 1280",41,same,0.46,0.31,1292
+"piece first + 960 overview, or 1280",42,same,0.31,0.25,992
+"piece first + 960 overview, or 1280",43,same,0.25,0.18,749
+"piece first + 960 overview, or 1280",44,same,0.21,0.18,752
+"piece first + 960 overview, or 1280",45,same,0.2,0.17,723
+"piece first + 960 overview, or 1280",46,same,0.39,0.15,20
+"piece first + 960 overview, or 1280",47,same,0.27,0.18,775
+"piece first + 960 overview, or 1280",48,same,0.21,0.17,767
+"piece first + 960 overview, or 1280",49,same,0.21,0.18,762
+"piece first + 960 overview, or 1280",50,same,0.15,0.13,758
+"piece first + 960 overview, or 1280",51,same,0.08,0.03,6
+"piece first + 960 overview, or 1280",52,same,0.19,0.13,744
+"piece first + 960 overview, or 1280",53,same,0.19,0.04,8
+"piece first + 960 overview, or 1280",54,same,0.23,0.21,822
+"piece first + 960 overview, or 1280",55,same,0.14,0.09,222
+"piece first + 960 overview, or 1280",56,same,0.27,0.19,774
+"piece first + 960 overview, or 1280",57,same,0.94,0.05,162
+"piece first + 960 overview, or 1280",58,same,0.38,0.18,864
+"piece first + 960 overview, or 1280",59,same,0.22,0.2,791
+"piece first + 960 overview, or 1280",60,other keys,0.27,0.05,126
+"piece first + 960 overview, or 1280",61,same,0.23,0.18,772
+"piece first + 960 overview, or 1280",62,other place,0.63,0.26,1295
+"piece first + 960 overview, or 1280",63,same,0.35,0.26,1204
+"piece first + 960 overview, or 1280",64,place given or not,1.29,0.39,1006
+"piece first + 960 overview, or 1280",65,other text,2.66,0.25,1116
+"piece first + 960 overview, or 1280",66,other tool,2.11,0.91,765
+"piece first + 960 overview, or 1280",67,other tool,0.33,0.24,919
+"piece first + 960 overview, or 1280",68,same,0.36,0.07,169
+"piece first + 960 overview, or 1280",69,same,0.91,0.22,747
+"piece first + 960 overview, or 1280",70,same,0.75,0.31,29
+"piece first + 960 overview, or 1280",71,other place,0.64,0.04,12
+"piece first + 960 overview, or 1280",72,same,0.29,0.24,789
+"piece first + 960 overview, or 1280",73,same,0.49,0.26,1409
+"piece first + 960 overview, or 1280",74,same,0.75,0.22,904
+"piece first + 960 overview, or 1280",75,same,0.42,0.24,980
+"piece first + 960 overview, or 1280",76,other place,2.49,0.25,1475
+"piece first + 960 overview, or 1280",77,same,1.8,0.32,1834
+"piece first + 960 overview, or 1280",78,other tool,0.32,0.23,848
+"piece first + 960 overview, or 1280",79,same,0.29,0.25,1162
+"piece first + 960 overview, or 1280",80,same,0.82,0.3,1329
+"piece first + 960 overview, or 1280",81,other text,0.93,0.32,1442
+"piece first + 960 overview, or 1280",82,other text,0.28,0.06,258
+"piece first + 960 overview, or 1280",83,same,0.81,0.24,1099
+"piece first + 960 overview, or 1280",84,same,0.81,0.34,1354
+"piece first + 960 overview, or 1280",85,other tool,0.21,0.12,283
+"piece first + 960 overview, or 1280",86,same,0.48,0.2,747
+"piece first + 960 overview, or 1280",87,same,0.53,0.19,760
+"piece first + 960 overview, or 1280",88,same,1.08,0.46,35
+"piece first + 960 overview, or 1280",89,same,0.34,0.08,24
+"piece first + 960 overview, or 1280",90,same,0.94,0.14,22
+"piece first + 960 overview, or 1280",91,same,0.62,0.04,9
+"piece first + 960 overview, or 1280",92,same,0.69,0.15,23
+"piece first + 960 overview, or 1280",93,other tool,1.11,0.69,1006
+"piece first + 960 overview, or 1280",94,same,0.49,0.07,221
+"piece first + 960 overview, or 1280",95,other place,0.56,0.28,1011
+"piece first + 960 overview, or 1280",96,other text,0.75,0.33,1011
+"piece first + 960 overview, or 1280",97,other text,0.78,0.05,34
+"piece first + 960 overview, or 1280",98,same,0.27,0.16,20
+"piece first + 960 overview, or 1280",99,same,0.42,0.2,781
+"piece first + 960 overview, or 1280",100,same,0.33,0.21,763
+"piece first + 960 overview, or 1280",101,same,0.36,0.23,779
+"piece first + 960 overview, or 1280",102,same,2.06,0.26,1021
+"piece first + 960 overview, or 1280",103,same,0.29,0.04,30
+"piece first + 960 overview, or 1280",104,same,0.24,0.16,32
+"piece first + 960 overview, or 1280",105,same,0.46,0.22,1304
+"piece first + 960 overview, or 1280",106,same,0.54,0.28,1023
+"piece first + 960 overview, or 1280",107,place given or not,0.7,0.25,873
+"piece first + 960 overview, or 1280",108,same,0.24,0.09,150
+"piece first + 960 overview, or 1280",109,other keys,0.38,0.17,700
+"piece first + 960 overview, or 1280",110,same,0.27,0.1,160
+"piece first + 960 overview, or 1280",111,same,0.26,0.21,817
+"piece first + 960 overview, or 1280",112,same,0.46,0.24,1064
+"piece first + 960 overview, or 1280",113,other place,0.52,0.18,873
+"piece first + 960 overview, or 1280",114,same,1.2,0.55,779
+"piece first + 960 overview, or 1280",115,same,0.36,0.29,1012
+"piece first + 960 overview, or 1280",116,same,0.32,0.24,922
+"piece first + 960 overview, or 1280",117,same,1.31,0.28,1197
+"piece first + 960 overview, or 1280",118,other tool,0.29,0.24,868
+"piece first + 960 overview, or 1280",119,same,0.66,0.21,888
+"piece first + 960 overview, or 1280",120,same,0.36,0.06,62
+"piece first + 960 overview, or 1280",121,same,0.46,0.22,801
+"piece first + 960 overview, or 1280",122,same,0.88,0.63,1043
+"piece first + 960 overview, or 1280",123,other place,0.42,0.12,194
+"piece first + 960 overview, or 1280",124,same,0.37,0.27,1056
+"piece first + 960 overview, or 1280",125,other tool,0.47,0.02,5
+"piece first + 960 overview, or 1280",126,same,0.3,0.25,900
+"piece first + 960 overview, or 1280",127,same,0.14,0.08,27
+"piece first + 960 overview, or 1280",128,other tool,0.56,0.2,837
+"piece first + 960 overview, or 1280",129,same,0.51,0.28,1025
+"piece first + 960 overview, or 1280",130,same,0.07,0.05,4
+"piece first + 960 overview, or 1280",131,other tool,1.05,0.09,286
+"piece first + 960 overview, or 1280",132,other tool,1.24,0.2,874
+"piece first + 960 overview, or 1280",133,other tool,0.37,0.17,766
+"piece first + 960 overview, or 1280",134,same,0.56,0.15,728
+"piece first + 960 overview, or 1280",135,other place,0.49,0.19,904
+"piece first + 960 overview, or 1280",136,same,0.59,0.27,733
+"piece first + 960 overview, or 1280",137,same,0.52,0.48,1318
+"piece first + 960 overview, or 1280",138,same,0.35,0.28,1113
+"piece first + 960 overview, or 1280",139,other place,0.94,0.08,211
+"piece first + 960 overview, or 1280",140,same,0.69,0.07,29
+"piece first + 960 overview, or 1280",141,other place,0.63,0.32,1289
+"piece first + 960 overview, or 1280",142,same,0.14,0.09,15
+"piece first + 960 overview, or 1280",143,other text,1.65,0.25,1037
+"piece first + 960 overview, or 1280",144,other text,0.81,0.03,4
+"piece first + 960 overview, or 1280",145,same,0.49,0.22,967
+"piece first + 960 overview, or 1280",146,other tool,0.9,0.18,723
+"piece first + 960 overview, or 1280",147,other tool,0.82,0.17,33
+"piece first + 960 overview, or 1280",148,same,0.24,0.06,31
+"piece first + 960 overview, or 1280",149,same,0.23,0.15,14
+"piece first + 960 overview, or 1280",150,same,0.33,0.21,839
+"piece first + 960 overview, or 1280",151,same,0.19,0.07,16
+"piece first + 960 overview, or 1280",152,other text,0.77,0.22,951
+"piece first + 960 overview, or 1280",153,same,0.31,0.21,811
+"piece first + 960 overview, or 1280",154,other place,0.76,0.26,1151
+"piece first + 960 overview, or 1280",155,other text,0.33,0.06,240
+"piece first + 960 overview, or 1280",156,other place,0.41,0.17,818
+"piece first + 960 overview, or 1280",157,same,0.38,0.2,860
+"piece first + 960 overview, or 1280",158,same,0.32,0.18,788
+"piece first + 960 overview, or 1280",159,same,0.88,0.53,837
+"piece first + 960 overview, or 1280",160,same,0.79,0.55,830
+"piece first + 960 overview, or 1280",161,same,0.37,0.28,1031
+"piece first + 960 overview, or 1280",162,other text,0.7,0.33,870
+"piece first + 960 overview, or 1280",163,other tool,0.7,0.19,769
+"piece first + 960 overview, or 1280",164,same,0.37,0.25,943
+"piece first + 960 overview, or 1280",165,other place,0.76,0.16,695
+"piece first + 960 overview, or 1280",166,same,0.32,0.26,910
+"piece first + 960 overview, or 1280",167,same,0.12,0.08,107
+"piece first + 960 overview, or 1280",168,same,0.3,0.19,979
+"piece first + 960 overview, or 1280",169,other tool,3.76,0.2,886
+"piece first + 960 overview, or 1280",170,same,0.33,0.22,812
+"piece first + 960 overview, or 1280",171,same,0.38,0.23,770
+"piece first + 960 overview, or 1280",172,same,0.4,0.33,1359
+"piece first + 960 overview, or 1280",173,other tool,0.43,0.03,6
+"piece first + 960 overview, or 1280",174,same,0.43,0.33,1349
+"piece first + 960 overview, or 1280",175,place given or not,0.33,0.19,794
+"piece first + 960 overview, or 1280",176,same,0.21,0.19,803
+"piece first + 960 overview, or 1280",177,same,0.24,0.18,758
+"piece first + 960 overview, or 1280",178,same,0.2,0.18,749
+"piece first + 960 overview, or 1280",179,same,0.43,0.28,1160
+"piece first + 960 overview, or 1280",180,same,0.2,0.18,739
+"piece first + 960 overview, or 1280",181,same,0.26,0.23,752
+whole at 1280,1,same,0.35,0.31,967
+whole at 1280,2,same,0.4,0.24,1035
+whole at 1280,3,same,0.29,0.25,1021
+whole at 1280,4,same,0.35,0.26,1028
+whole at 1280,5,same,0.45,0.24,1014
+whole at 1280,6,same,0.37,0.25,1007
+whole at 1280,7,same,0.34,0.26,1055
+whole at 1280,8,other place,1.09,0.13,898
+whole at 1280,9,same,0.37,0.3,1357
+whole at 1280,10,other tool,0.52,0.14,1044
+whole at 1280,11,same,0.41,0.27,1249
+whole at 1280,12,same,0.26,0.24,1001
+whole at 1280,13,other keys,0.33,0.26,1067
+whole at 1280,14,same,0.28,0.25,985
+whole at 1280,15,same,0.28,0.25,947
+whole at 1280,16,same,0.42,0.27,1189
+whole at 1280,17,same,0.5,0.24,1102
+whole at 1280,18,same,0.32,0.26,1088
+whole at 1280,19,same,0.31,0.26,1091
+whole at 1280,20,same,0.31,0.28,1040
+whole at 1280,21,same,0.29,0.28,957
+whole at 1280,22,same,0.49,0.23,996
+whole at 1280,23,same,0.42,0.25,1010
+whole at 1280,24,same,0.34,0.25,1008
+whole at 1280,25,same,0.47,0.25,967
+whole at 1280,26,same,0.36,0.25,1015
+whole at 1280,27,same,0.35,0.24,1031
+whole at 1280,28,other place,0.62,0.24,1007
+whole at 1280,29,same,0.36,0.15,1095
+whole at 1280,30,place given or not,0.58,0.25,1076
+whole at 1280,31,same,0.35,0.26,1043
+whole at 1280,32,other place,0.46,0.27,1060
+whole at 1280,33,place given or not,0.35,0.26,1004
+whole at 1280,34,same,0.44,0.27,1009
+whole at 1280,35,same,0.32,0.26,1018
+whole at 1280,36,same,0.34,0.25,967
+whole at 1280,37,other place,0.64,0.24,1048
+whole at 1280,38,other place,0.57,0.25,1036
+whole at 1280,39,same,0.38,0.28,979
+whole at 1280,40,other text,0.44,0.26,1030
+whole at 1280,41,same,0.45,0.27,1021
+whole at 1280,42,same,0.33,0.26,1009
+whole at 1280,43,same,0.32,0.25,1026
+whole at 1280,44,same,0.29,0.27,1029
+whole at 1280,45,same,0.28,0.25,1000
+whole at 1280,46,same,0.5,0.27,1044
+whole at 1280,47,same,0.36,0.26,1052
+whole at 1280,48,same,0.29,0.26,1042
+whole at 1280,49,same,0.29,0.26,1039
+whole at 1280,50,same,0.19,0.17,1035
+whole at 1280,51,same,0.29,0.25,998
+whole at 1280,52,same,0.23,0.16,1021
+whole at 1280,53,same,0.4,0.26,1064
+whole at 1280,54,same,0.31,0.26,987
+whole at 1280,55,same,0.42,0.22,898
+whole at 1280,56,same,0.44,0.25,1055
+whole at 1280,57,same,0.62,0.05,187
+whole at 1280,58,same,0.7,0.25,1140
+whole at 1280,59,same,0.31,0.28,1062
+whole at 1280,60,other keys,0.37,0.14,1009
+whole at 1280,61,same,0.33,0.26,1042
+whole at 1280,62,same,0.56,0.24,1037
+whole at 1280,63,same,0.4,0.27,1021
+whole at 1280,64,place given or not,0.52,0.23,1006
+whole at 1280,65,place given or not,0.34,0.27,1058
+whole at 1280,66,other tool,0.75,0.24,1048
+whole at 1280,67,same,0.35,0.28,1191
+whole at 1280,68,same,0.32,0.14,1021
+whole at 1280,69,same,0.31,0.27,1042
+whole at 1280,70,same,0.44,0.24,1053
+whole at 1280,71,same,0.73,0.24,1040
+whole at 1280,72,same,0.33,0.27,1048
+whole at 1280,73,same,0.52,0.3,1588
+whole at 1280,74,same,0.52,0.25,986
+whole at 1280,75,same,0.31,0.27,1177
+whole at 1280,76,other place,1.79,0.32,1745
+whole at 1280,77,same,0.99,0.37,2086
+whole at 1280,78,same,0.72,0.25,1121
+whole at 1280,79,same,0.28,0.25,1033
+whole at 1280,80,same,0.55,0.24,1068
+whole at 1280,81,other place,0.8,0.25,1048
+whole at 1280,82,other text,0.31,0.05,248
+whole at 1280,83,same,0.47,0.29,1150
+whole at 1280,84,same,0.33,0.16,1016
+whole at 1280,85,place given or not,0.32,0.15,895
+whole at 1280,86,same,0.42,0.24,1039
+whole at 1280,87,same,0.49,0.23,1035
+whole at 1280,88,same,0.5,0.27,1027
+whole at 1280,89,same,0.32,0.28,1048
+whole at 1280,90,same,0.65,0.24,1046
+whole at 1280,91,same,0.54,0.24,1065
+whole at 1280,92,same,0.62,0.24,1047
+whole at 1280,93,other tool,0.35,0.13,1006
+whole at 1280,94,same,0.37,0.15,1089
+whole at 1280,95,other place,0.44,0.26,1015
+whole at 1280,96,other text,0.54,0.28,1015
+whole at 1280,97,same,0.21,0.05,166
+whole at 1280,98,same,0.34,0.27,1080
+whole at 1280,99,same,0.34,0.25,1058
+whole at 1280,100,same,0.32,0.25,1040
+whole at 1280,101,other tool,0.5,0.24,1056
+whole at 1280,102,same,0.95,0.24,1021
+whole at 1280,103,same,0.2,0.05,222
+whole at 1280,104,same,0.31,0.25,1056
+whole at 1280,105,same,0.23,0.15,1043
+whole at 1280,106,same,0.43,0.26,1023
+whole at 1280,107,other text,0.45,0.27,1028
+whole at 1280,108,same,0.17,0.07,113
+whole at 1280,109,other keys,0.45,0.24,974
+whole at 1280,110,same,0.35,0.14,1014
+whole at 1280,111,same,0.38,0.26,1038
+whole at 1280,112,same,0.46,0.24,1064
+whole at 1280,113,other text,0.57,0.24,1044
+whole at 1280,114,same,0.44,0.27,1067
+whole at 1280,115,same,0.32,0.26,980
+whole at 1280,116,same,0.3,0.25,1069
+whole at 1280,117,same,0.56,0.24,1016
+whole at 1280,118,same,0.37,0.28,1058
+whole at 1280,119,same,0.41,0.24,1055
+whole at 1280,120,other place,0.44,0.14,1001
+whole at 1280,121,same,0.41,0.27,1055
+whole at 1280,122,same,0.41,0.27,1041
+whole at 1280,123,other place,0.35,0.18,1060
+whole at 1280,124,same,0.31,0.26,1026
+whole at 1280,125,other tool,0.38,0.24,1029
+whole at 1280,126,same,0.31,0.27,1071
+whole at 1280,127,same,0.32,0.25,1051
+whole at 1280,128,other place,0.58,0.24,1104
+whole at 1280,129,same,0.32,0.26,1036
+whole at 1280,130,same,0.26,0.25,996
+whole at 1280,131,other tool,0.73,0.22,898
+whole at 1280,132,same,0.42,0.29,1161
+whole at 1280,133,other tool,0.43,0.25,968
+whole at 1280,134,same,0.7,0.24,975
+whole at 1280,135,other place,0.39,0.27,1050
+whole at 1280,136,same,0.32,0.25,1018
+whole at 1280,137,same,0.31,0.29,1235
+whole at 1280,138,same,0.28,0.25,1030
+whole at 1280,139,other place,0.6,0.25,1079
+whole at 1280,140,other place,0.64,0.16,1125
+whole at 1280,141,same,0.46,0.25,1062
+whole at 1280,142,same,0.3,0.26,1007
+whole at 1280,143,other text,0.81,0.14,1037
+whole at 1280,144,other text,0.53,0.08,484
+whole at 1280,145,same,0.59,0.25,1129
+whole at 1280,146,same,0.88,0.23,998
+whole at 1280,147,other tool,0.64,0.24,1025
+whole at 1280,148,same,0.22,0.16,1059
+whole at 1280,149,same,0.28,0.25,1038
+whole at 1280,150,same,0.32,0.25,1109
+whole at 1280,151,same,0.28,0.25,1008
+whole at 1280,152,other place,0.56,0.25,1100
+whole at 1280,153,same,0.38,0.26,1069
+whole at 1280,154,place given or not,0.49,0.26,1151
+whole at 1280,155,other text,0.32,0.06,240
+whole at 1280,156,other place,0.51,0.25,1088
+whole at 1280,157,same,0.43,0.28,1077
+whole at 1280,158,same,0.38,0.25,1029
+whole at 1280,159,same,0.37,0.26,1016
+whole at 1280,160,same,0.45,0.26,1034
+whole at 1280,161,same,0.31,0.25,1011
+whole at 1280,162,other text,0.36,0.28,1025
+whole at 1280,163,other tool,0.46,0.25,1066
+whole at 1280,164,same,0.31,0.27,1027
+whole at 1280,165,other tool,0.32,0.27,958
+whole at 1280,166,same,0.33,0.27,1024
+whole at 1280,167,same,0.19,0.17,993
+whole at 1280,168,same,0.23,0.18,1086
+whole at 1280,169,same,0.67,0.26,1169
+whole at 1280,170,same,0.41,0.26,1084
+whole at 1280,171,same,0.33,0.27,1053
+whole at 1280,172,same,0.3,0.25,1031
+whole at 1280,173,other place,0.38,0.13,970
+whole at 1280,174,same,0.3,0.26,1025
+whole at 1280,175,same,0.44,0.26,1069
+whole at 1280,176,same,0.29,0.27,1067
+whole at 1280,177,same,0.28,0.25,1033
+whole at 1280,178,same,0.27,0.25,1024
+whole at 1280,179,same,0.42,0.26,1017
+whole at 1280,180,same,0.28,0.26,1026
+whole at 1280,181,same,0.17,0.15,1022
+whole at 1600,1,same,0.48,0.44,1487
+whole at 1600,2,same,0.59,0.39,1555
+whole at 1600,3,same,0.45,0.41,1541
+whole at 1600,4,same,0.47,0.4,1548
+whole at 1600,5,same,0.45,0.42,1534
+whole at 1600,6,same,0.48,0.41,1527
+whole at 1600,7,same,0.49,0.41,1575
+whole at 1600,8,other place,1.41,0.21,1706
+whole at 1600,9,same,0.51,0.46,1853
+whole at 1600,10,other tool,0.59,0.2,1564
+whole at 1600,11,same,0.71,0.43,1769
+whole at 1600,12,same,0.41,0.4,1521
+whole at 1600,13,other keys,0.47,0.42,1587
+whole at 1600,14,same,0.43,0.4,1481
+whole at 1600,15,same,0.44,0.4,1451
+whole at 1600,16,same,0.58,0.43,1709
+whole at 1600,17,same,0.66,0.4,1622
+whole at 1600,18,same,0.48,0.42,1608
+whole at 1600,19,same,0.46,0.41,1611
+whole at 1600,20,same,0.47,0.43,1560
+whole at 1600,21,same,0.46,0.43,1485
+whole at 1600,22,same,0.58,0.38,1516
+whole at 1600,23,same,0.56,0.41,1530
+whole at 1600,24,same,0.46,0.41,1536
+whole at 1600,25,same,0.6,0.41,1487
+whole at 1600,26,same,0.51,0.42,1479
+whole at 1600,27,same,0.5,0.41,1551
+whole at 1600,28,other place,0.89,0.38,1527
+whole at 1600,29,same,0.42,0.21,1623
+whole at 1600,30,place given or not,0.67,0.44,1612
+whole at 1600,31,same,0.51,0.43,1555
+whole at 1600,32,same,0.6,0.41,1580
+whole at 1600,33,same,0.62,0.44,1564
+whole at 1600,34,same,0.57,0.43,1513
+whole at 1600,35,same,0.47,0.41,1530
+whole at 1600,36,same,0.5,0.4,1487
+whole at 1600,37,other place,0.6,0.41,1568
+whole at 1600,38,same,0.93,0.4,1564
+whole at 1600,39,other tool,0.69,0.43,1579
+whole at 1600,40,same,0.59,0.42,1542
+whole at 1600,41,same,0.58,0.43,1477
+whole at 1600,42,same,0.48,0.42,1473
+whole at 1600,43,same,0.48,0.41,1546
+whole at 1600,44,same,0.45,0.42,1549
+whole at 1600,45,same,0.43,0.41,1520
+whole at 1600,46,same,0.58,0.41,1564
+whole at 1600,47,same,0.51,0.42,1580
+whole at 1600,48,same,0.44,0.41,1562
+whole at 1600,49,same,0.44,0.41,1559
+whole at 1600,50,same,0.23,0.21,1555
+whole at 1600,51,same,0.44,0.4,1518
+whole at 1600,52,same,0.28,0.21,1541
+whole at 1600,53,same,0.6,0.42,1584
+whole at 1600,54,same,0.46,0.43,1547
+whole at 1600,55,same,0.57,0.41,1610
+whole at 1600,56,same,0.62,0.4,1551
+whole at 1600,57,same,0.56,0.05,171
+whole at 1600,58,same,0.64,0.42,1644
+whole at 1600,59,same,0.45,0.43,1574
+whole at 1600,60,other keys,0.44,0.2,1529
+whole at 1600,61,same,0.47,0.42,1570
+whole at 1600,62,same,0.73,0.4,1557
+whole at 1600,63,same,0.53,0.42,1549
+whole at 1600,64,other place,0.75,0.39,1526
+whole at 1600,65,other tool,2.92,0.41,1586
+whole at 1600,66,other tool,0.75,0.4,1552
+whole at 1600,67,other tool,0.51,0.44,1703
+whole at 1600,68,same,0.42,0.2,1541
+whole at 1600,69,same,0.47,0.42,1538
+whole at 1600,70,same,0.56,0.42,1573
+whole at 1600,71,other place,0.55,0.43,1560
+whole at 1600,72,same,0.47,0.42,1576
+whole at 1600,73,same,0.61,0.47,2108
+whole at 1600,74,same,0.75,0.42,1514
+whole at 1600,75,same,0.49,0.44,1697
+whole at 1600,76,other tool,3.95,0.49,2265
+whole at 1600,77,same,0.67,0.54,2614
+whole at 1600,78,same,0.88,0.41,1657
+whole at 1600,79,same,0.44,0.41,1545
+whole at 1600,80,same,0.66,0.39,1588
+whole at 1600,81,other text,0.93,0.43,1576
+whole at 1600,82,other text,0.18,0.08,232
+whole at 1600,83,same,0.59,0.43,1654
+whole at 1600,84,same,0.38,0.21,1528
+whole at 1600,85,same,0.36,0.24,1671
+whole at 1600,86,same,0.55,0.39,1503
+whole at 1600,87,same,0.6,0.43,1555
+whole at 1600,88,same,0.7,0.44,1547
+whole at 1600,89,same,0.46,0.42,1544
+whole at 1600,90,same,0.69,0.39,1566
+whole at 1600,91,same,0.73,0.4,1585
+whole at 1600,92,same,0.59,0.41,1575
+whole at 1600,93,other place,0.88,0.39,1526
+whole at 1600,94,same,0.45,0.21,1617
+whole at 1600,95,same,0.59,0.42,1519
+whole at 1600,96,other text,0.69,0.44,1527
+whole at 1600,97,same,0.28,0.05,166
+whole at 1600,98,same,0.52,0.44,1600
+whole at 1600,99,same,0.5,0.42,1578
+whole at 1600,100,same,0.48,0.41,1560
+whole at 1600,101,same,0.48,0.42,1576
+whole at 1600,102,other text,0.97,0.39,1541
+whole at 1600,103,same,0.22,0.05,198
+whole at 1600,104,same,0.48,0.41,1552
+whole at 1600,105,same,0.28,0.21,1563
+whole at 1600,106,same,0.7,0.4,1543
+whole at 1600,107,other text,0.63,0.44,1524
+whole at 1600,108,same,0.19,0.08,161
+whole at 1600,109,other keys,0.55,0.39,1510
+whole at 1600,110,same,0.36,0.22,1526
+whole at 1600,111,same,0.5,0.42,1494
+whole at 1600,112,same,0.59,0.4,1584
+whole at 1600,113,other place,0.78,0.41,1572
+whole at 1600,114,same,0.59,0.43,1571
+whole at 1600,115,same,0.5,0.41,1492
+whole at 1600,116,same,0.47,0.42,1589
+whole at 1600,117,same,0.7,0.39,1536
+whole at 1600,118,same,0.52,0.43,1586
+whole at 1600,119,same,0.55,0.39,1495
+whole at 1600,120,same,0.37,0.19,1449
+whole at 1600,121,same,0.58,0.42,1575
+whole at 1600,122,same,0.64,0.41,1537
+whole at 1600,123,same,0.45,0.21,1596
+whole at 1600,124,same,0.47,0.42,1570
+whole at 1600,125,same,0.57,0.4,1549
+whole at 1600,126,same,0.45,0.42,1591
+whole at 1600,127,same,0.46,0.41,1571
+whole at 1600,128,same,0.58,0.4,1624
+whole at 1600,129,same,0.49,0.42,1564
+whole at 1600,130,same,0.41,0.4,1516
+whole at 1600,131,other tool,1.01,0.4,1674
+whole at 1600,132,same,0.56,0.45,1657
+whole at 1600,133,other tool,0.56,0.41,1472
+whole at 1600,134,same,0.7,0.39,1519
+whole at 1600,135,other place,0.59,0.43,1570
+whole at 1600,136,same,0.48,0.42,1546
+whole at 1600,137,same,0.45,0.42,1755
+whole at 1600,138,same,0.45,0.42,1550
+whole at 1600,139,same,0.82,0.4,1599
+whole at 1600,140,same,0.57,0.21,1653
+whole at 1600,141,same,0.67,0.42,1598
+whole at 1600,142,same,0.48,0.45,1527
+whole at 1600,143,other text,0.94,0.21,1557
+whole at 1600,144,other text,0.47,0.08,492
+whole at 1600,145,same,0.68,0.42,1657
+whole at 1600,146,other tool,1.15,0.39,1518
+whole at 1600,147,same,0.66,0.39,1545
+whole at 1600,148,same,0.29,0.21,1555
+whole at 1600,149,same,0.46,0.42,1558
+whole at 1600,150,same,0.48,0.41,1629
+whole at 1600,151,same,0.44,0.4,1528
+whole at 1600,152,other text,0.73,0.4,1620
+whole at 1600,153,same,0.54,0.42,1597
+whole at 1600,154,other place,0.73,0.41,1671
+whole at 1600,155,other text,0.24,0.05,216
+whole at 1600,156,same,0.66,0.41,1616
+whole at 1600,157,same,0.59,0.44,1581
+whole at 1600,158,same,0.55,0.41,1541
+whole at 1600,159,same,0.53,0.41,1536
+whole at 1600,160,same,0.62,0.43,1562
+whole at 1600,161,same,0.48,0.41,1547
+whole at 1600,162,other text,0.53,0.41,1545
+whole at 1600,163,other tool,0.58,0.41,1562
+whole at 1600,164,same,0.49,0.43,1563
+whole at 1600,165,same,0.47,0.42,1470
+whole at 1600,166,same,0.47,0.42,1480
+whole at 1600,167,same,0.25,0.23,1457
+whole at 1600,168,same,0.49,0.43,1606
+whole at 1600,169,other tool,1.29,0.41,1689
+whole at 1600,170,same,0.56,0.41,1612
+whole at 1600,171,same,0.49,0.41,1573
+whole at 1600,172,same,0.48,0.42,1551
+whole at 1600,173,other place,0.45,0.19,1490
+whole at 1600,174,same,0.47,0.42,1553
+whole at 1600,175,other place,0.65,0.41,1589
+whole at 1600,176,same,0.45,0.43,1595
+whole at 1600,177,same,0.43,0.4,1553
+whole at 1600,178,same,0.43,0.41,1544
+whole at 1600,179,same,0.57,0.42,1537
+whole at 1600,180,same,0.44,0.42,1554
+whole at 1600,181,same,0.23,0.21,1542
+"numbered pieces, coordinates by piece",1,same,1.07,0.94,2138
+"numbered pieces, coordinates by piece",2,same,0.81,0.62,2206
+"numbered pieces, coordinates by piece",3,same,0.33,0.09,391
+"numbered pieces, coordinates by piece",4,same,2.31,0.9,2211
+"numbered pieces, coordinates by piece",5,same,1.09,0.62,2197
+"numbered pieces, coordinates by piece",6,same,0.36,0.32,2202
+"numbered pieces, coordinates by piece",7,same,0.24,0.15,283
+"numbered pieces, coordinates by piece",8,other tool,2.92,0.06,319
+"numbered pieces, coordinates by piece",9,same,1.03,0.11,574
+"numbered pieces, coordinates by piece",10,same,0.17,0.08,272
+"numbered pieces, coordinates by piece",11,other tool,1.32,0.1,557
+"numbered pieces, coordinates by piece",12,same,0.94,0.59,2140
+"numbered pieces, coordinates by piece",13,same,0.43,0.37,180
+"numbered pieces, coordinates by piece",14,same,0.1,0.07,171
+"numbered pieces, coordinates by piece",15,same,0.15,0.14,142
+"numbered pieces, coordinates by piece",16,same,0.3,0.13,377
+"numbered pieces, coordinates by piece",17,same,0.95,0.06,302
+"numbered pieces, coordinates by piece",18,same,0.13,0.09,308
+"numbered pieces, coordinates by piece",19,same,0.96,0.66,2274
+"numbered pieces, coordinates by piece",20,same,0.91,0.63,185
+"numbered pieces, coordinates by piece",21,same,0.68,0.09,219
+"numbered pieces, coordinates by piece",22,same,0.55,0.09,198
+"numbered pieces, coordinates by piece",23,same,0.41,0.16,601
+"numbered pieces, coordinates by piece",24,same,0.16,0.11,358
+"numbered pieces, coordinates by piece",25,same,0.57,0.29,2138
+"numbered pieces, coordinates by piece",26,same,0.29,0.2,785
+"numbered pieces, coordinates by piece",27,same,0.27,0.19,763
+"numbered pieces, coordinates by piece",28,other place,0.98,0.6,2170
+"numbered pieces, coordinates by piece",29,same,0.31,0.06,244
+"numbered pieces, coordinates by piece",30,place given or not,1.0,0.64,2265
+"numbered pieces, coordinates by piece",31,same,0.76,0.63,2212
+"numbered pieces, coordinates by piece",32,same,0.85,0.65,2259
+"numbered pieces, coordinates by piece",33,place given or not,0.2,0.11,370
+"numbered pieces, coordinates by piece",34,other place,0.29,0.09,260
+"numbered pieces, coordinates by piece",35,same,0.7,0.65,2181
+"numbered pieces, coordinates by piece",36,same,0.69,0.64,2138
+"numbered pieces, coordinates by piece",37,other place,0.56,0.12,546
+"numbered pieces, coordinates by piece",38,same,0.53,0.19,893
+"numbered pieces, coordinates by piece",39,other place,0.22,0.1,267
+"numbered pieces, coordinates by piece",40,other place,0.23,0.1,351
+"numbered pieces, coordinates by piece",41,other place,0.39,0.2,797
+"numbered pieces, coordinates by piece",42,same,0.68,0.65,2185
+"numbered pieces, coordinates by piece",43,same,0.14,0.07,246
+"numbered pieces, coordinates by piece",44,same,0.12,0.09,261
+"numbered pieces, coordinates by piece",45,same,0.11,0.08,212
+"numbered pieces, coordinates by piece",46,same,0.89,0.64,2199
+"numbered pieces, coordinates by piece",47,same,0.2,0.1,268
+"numbered pieces, coordinates by piece",48,same,0.14,0.09,264
+"numbered pieces, coordinates by piece",49,same,0.11,0.08,239
+"numbered pieces, coordinates by piece",50,same,0.11,0.09,247
+"numbered pieces, coordinates by piece",51,same,0.66,0.63,2185
+"numbered pieces, coordinates by piece",52,same,0.15,0.08,241
+"numbered pieces, coordinates by piece",53,same,0.84,0.64,2227
+"numbered pieces, coordinates by piece",54,same,0.16,0.12,355
+"numbered pieces, coordinates by piece",55,same,0.14,0.09,235
+"numbered pieces, coordinates by piece",56,enter or not,0.23,0.09,233
+"numbered pieces, coordinates by piece",57,same,0.94,0.04,165
+"numbered pieces, coordinates by piece",58,other tool,0.32,0.07,313
+"numbered pieces, coordinates by piece",59,enter or not,0.16,0.09,262
+"numbered pieces, coordinates by piece",60,other keys,0.28,0.04,135
+"numbered pieces, coordinates by piece",61,same,0.12,0.08,227
+"numbered pieces, coordinates by piece",62,same,0.53,0.16,780
+"numbered pieces, coordinates by piece",63,same,0.28,0.18,691
+"numbered pieces, coordinates by piece",64,place given or not,0.85,0.61,2177
+"numbered pieces, coordinates by piece",65,place given or not,0.29,0.14,625
+"numbered pieces, coordinates by piece",66,place given or not,0.79,0.07,244
+"numbered pieces, coordinates by piece",67,same,0.16,0.1,400
+"numbered pieces, coordinates by piece",68,same,0.22,0.05,168
+"numbered pieces, coordinates by piece",69,same,0.14,0.09,224
+"numbered pieces, coordinates by piece",70,same,0.77,0.64,2204
+"numbered pieces, coordinates by piece",71,same,0.92,0.04,185
+"numbered pieces, coordinates by piece",72,same,0.15,0.09,292
+"numbered pieces, coordinates by piece",73,same,0.28,0.14,906
+"numbered pieces, coordinates by piece",74,same,0.53,0.09,359
+"numbered pieces, coordinates by piece",75,other tool,1.08,0.09,477
+"numbered pieces, coordinates by piece",76,other place,1.55,0.15,1092
+"numbered pieces, coordinates by piece",77,other place,0.45,0.19,1425
+"numbered pieces, coordinates by piece",78,other tool,0.16,0.1,345
+"numbered pieces, coordinates by piece",79,same,0.18,0.14,733
+"numbered pieces, coordinates by piece",80,same,0.56,0.17,826
+"numbered pieces, coordinates by piece",81,other text,0.91,0.21,941
+"numbered pieces, coordinates by piece",82,other text,0.17,0.08,249
+"numbered pieces, coordinates by piece",83,other place,0.36,0.14,580
+"numbered pieces, coordinates by piece",84,same,0.43,0.21,837
+"numbered pieces, coordinates by piece",85,other tool,0.14,0.09,296
+"numbered pieces, coordinates by piece",86,same,0.22,0.06,238
+"numbered pieces, coordinates by piece",87,other place,0.31,0.09,257
+"numbered pieces, coordinates by piece",88,same,0.89,0.64,2210
+"numbered pieces, coordinates by piece",89,same,0.7,0.66,2223
+"numbered pieces, coordinates by piece",90,same,0.96,0.62,2229
+"numbered pieces, coordinates by piece",91,same,1.01,0.62,2248
+"numbered pieces, coordinates by piece",92,same,0.89,0.65,2222
+"numbered pieces, coordinates by piece",93,other tool,0.75,0.27,2177
+"numbered pieces, coordinates by piece",94,same,0.49,0.06,246
+"numbered pieces, coordinates by piece",95,same,0.89,0.64,2168
+"numbered pieces, coordinates by piece",96,other text,1.79,0.63,2192
+"numbered pieces, coordinates by piece",97,same,0.4,0.05,171
+"numbered pieces, coordinates by piece",98,same,0.73,0.65,2261
+"numbered pieces, coordinates by piece",99,same,0.18,0.06,278
+"numbered pieces, coordinates by piece",100,same,0.16,0.09,260
+"numbered pieces, coordinates by piece",101,same,0.13,0.09,256
+"numbered pieces, coordinates by piece",102,other text,1.0,0.62,2204
+"numbered pieces, coordinates by piece",103,same,0.21,0.06,233
+"numbered pieces, coordinates by piece",104,same,0.72,0.66,2211
+"numbered pieces, coordinates by piece",105,same,0.24,0.13,801
+"numbered pieces, coordinates by piece",106,same,0.93,0.61,2206
+"numbered pieces, coordinates by piece",107,other text,0.54,0.09,362
+"numbered pieces, coordinates by piece",108,same,0.17,0.07,151
+"numbered pieces, coordinates by piece",109,other keys,0.24,0.05,179
+"numbered pieces, coordinates by piece",110,other place,0.25,0.07,145
+"numbered pieces, coordinates by piece",111,other tool,0.76,0.08,356
+"numbered pieces, coordinates by piece",112,same,0.88,0.63,2247
+"numbered pieces, coordinates by piece",113,other place,0.69,0.09,362
+"numbered pieces, coordinates by piece",114,other place,0.28,0.09,270
+"numbered pieces, coordinates by piece",115,same,0.91,0.63,2191
+"numbered pieces, coordinates by piece",116,same,0.23,0.09,399
+"numbered pieces, coordinates by piece",117,other place,0.52,0.15,694
+"numbered pieces, coordinates by piece",118,other tool,0.24,0.09,367
+"numbered pieces, coordinates by piece",119,other tool,0.25,0.09,389
+"numbered pieces, coordinates by piece",120,same,0.27,0.04,101
+"numbered pieces, coordinates by piece",121,other place,0.28,0.08,266
+"numbered pieces, coordinates by piece",122,same,0.83,0.61,2196
+"numbered pieces, coordinates by piece",123,other place,0.31,0.08,189
+"numbered pieces, coordinates by piece",124,same,0.71,0.65,2227
+"numbered pieces, coordinates by piece",125,same,0.95,0.61,2212
+"numbered pieces, coordinates by piece",126,same,0.14,0.11,377
+"numbered pieces, coordinates by piece",127,same,0.68,0.62,2234
+"numbered pieces, coordinates by piece",128,other tool,0.21,0.07,314
+"numbered pieces, coordinates by piece",129,same,0.38,0.32,2222
+"numbered pieces, coordinates by piece",130,same,0.64,0.63,2183
+"numbered pieces, coordinates by piece",131,other tool,0.94,0.06,279
+"numbered pieces, coordinates by piece",132,same,0.23,0.1,357
+"numbered pieces, coordinates by piece",133,same,0.1,0.07,155
+"numbered pieces, coordinates by piece",134,same,0.36,0.06,203
+"numbered pieces, coordinates by piece",135,same,0.35,0.12,381
+"numbered pieces, coordinates by piece",136,same,0.16,0.09,244
+"numbered pieces, coordinates by piece",137,same,0.17,0.14,815
+"numbered pieces, coordinates by piece",138,same,0.17,0.14,590
+"numbered pieces, coordinates by piece",139,same,0.61,0.05,224
+"numbered pieces, coordinates by piece",140,same,0.56,0.05,272
+"numbered pieces, coordinates by piece",141,same,0.41,0.18,766
+"numbered pieces, coordinates by piece",142,same,0.69,0.63,2206
+"numbered pieces, coordinates by piece",143,other text,0.65,0.28,2220
+"numbered pieces, coordinates by piece",144,other text,0.51,0.08,495
+"numbered pieces, coordinates by piece",145,same,0.62,0.1,468
+"numbered pieces, coordinates by piece",146,same,0.11,0.06,220
+"numbered pieces, coordinates by piece",147,same,0.87,0.62,2196
+"numbered pieces, coordinates by piece",148,same,0.22,0.05,172
+"numbered pieces, coordinates by piece",149,same,0.75,0.62,2221
+"numbered pieces, coordinates by piece",150,same,0.17,0.09,336
+"numbered pieces, coordinates by piece",151,same,0.65,0.64,2171
+"numbered pieces, coordinates by piece",152,other place,0.33,0.13,448
+"numbered pieces, coordinates by piece",153,other tool,0.63,0.07,310
+"numbered pieces, coordinates by piece",154,same,0.99,0.64,2302
+"numbered pieces, coordinates by piece",155,other text,0.37,0.06,251
+"numbered pieces, coordinates by piece",156,other place,0.47,0.07,319
+"numbered pieces, coordinates by piece",157,same,0.27,0.11,363
+"numbered pieces, coordinates by piece",158,same,0.27,0.08,261
+"numbered pieces, coordinates by piece",159,other place,0.22,0.09,312
+"numbered pieces, coordinates by piece",160,other place,0.23,0.09,339
+"numbered pieces, coordinates by piece",161,same,0.73,0.67,2196
+"numbered pieces, coordinates by piece",162,place given or not,0.42,0.12,367
+"numbered pieces, coordinates by piece",163,other tool,0.29,0.07,256
+"numbered pieces, coordinates by piece",164,same,0.18,0.13,432
+"numbered pieces, coordinates by piece",165,other place,0.38,0.06,174
+"numbered pieces, coordinates by piece",166,same,0.17,0.13,391
+"numbered pieces, coordinates by piece",167,same,0.09,0.07,62
+"numbered pieces, coordinates by piece",168,same,0.25,0.1,476
+"numbered pieces, coordinates by piece",169,other tool,0.52,0.07,383
+"numbered pieces, coordinates by piece",170,same,0.18,0.1,299
+"numbered pieces, coordinates by piece",171,same,0.16,0.09,267
+"numbered pieces, coordinates by piece",172,same,0.28,0.2,856
+"numbered pieces, coordinates by piece",173,same,0.29,0.04,115
+"numbered pieces, coordinates by piece",174,same,0.27,0.22,852
+"numbered pieces, coordinates by piece",175,place given or not,0.24,0.09,291
+"numbered pieces, coordinates by piece",176,same,0.1,0.08,238
+"numbered pieces, coordinates by piece",177,same,0.13,0.09,255
+"numbered pieces, coordinates by piece",178,same,0.1,0.09,258
+"numbered pieces, coordinates by piece",179,same,0.37,0.16,657
+"numbered pieces, coordinates by piece",180,same,0.14,0.09,238
+"numbered pieces, coordinates by piece",181,same,0.11,0.09,241
+"numbered pieces, coordinates by the newest",1,same,0.73,0.6,2127
+"numbered pieces, coordinates by the newest",2,same,0.75,0.61,2195
+"numbered pieces, coordinates by the newest",3,same,0.16,0.1,368
+"numbered pieces, coordinates by the newest",4,other tool,1.19,0.61,2188
+"numbered pieces, coordinates by the newest",5,same,0.7,0.62,2174
+"numbered pieces, coordinates by the newest",6,same,0.35,0.3,2167
+"numbered pieces, coordinates by the newest",7,same,0.14,0.06,260
+"numbered pieces, coordinates by the newest",8,other text,1.31,0.06,308
+"numbered pieces, coordinates by the newest",9,same,0.41,0.09,551
+"numbered pieces, coordinates by the newest",10,same,0.15,0.07,249
+"numbered pieces, coordinates by the newest",11,other tool,0.52,0.09,566
+"numbered pieces, coordinates by the newest",12,same,0.72,0.61,2161
+"numbered pieces, coordinates by the newest",13,same,0.13,0.1,189
+"numbered pieces, coordinates by the newest",14,same,0.1,0.07,180
+"numbered pieces, coordinates by the newest",15,same,0.09,0.08,151
+"numbered pieces, coordinates by the newest",16,same,0.25,0.09,386
+"numbered pieces, coordinates by the newest",17,same,0.44,0.07,299
+"numbered pieces, coordinates by the newest",18,same,0.13,0.08,293
+"numbered pieces, coordinates by the newest",19,same,0.69,0.64,2251
+"numbered pieces, coordinates by the newest",20,same,0.13,0.08,162
+"numbered pieces, coordinates by the newest",21,same,0.13,0.09,228
+"numbered pieces, coordinates by the newest",22,same,0.24,0.05,187
+"numbered pieces, coordinates by the newest",23,other place,0.49,0.09,578
+"numbered pieces, coordinates by the newest",24,same,0.19,0.11,355
+"numbered pieces, coordinates by the newest",25,same,0.55,0.29,2127
+"numbered pieces, coordinates by the newest",26,same,0.28,0.2,762
+"numbered pieces, coordinates by the newest",27,same,0.26,0.18,728
+"numbered pieces, coordinates by the newest",28,same,0.94,0.61,2199
+"numbered pieces, coordinates by the newest",29,same,0.3,0.06,229
+"numbered pieces, coordinates by the newest",30,place given or not,1.08,0.63,2238
+"numbered pieces, coordinates by the newest",31,same,0.77,0.64,2217
+"numbered pieces, coordinates by the newest",32,same,0.85,0.66,2252
+"numbered pieces, coordinates by the newest",33,place given or not,0.18,0.1,287
+"numbered pieces, coordinates by the newest",34,other place,0.27,0.1,261
+"numbered pieces, coordinates by the newest",35,same,0.7,0.65,2182
+"numbered pieces, coordinates by the newest",36,same,0.67,0.63,2127
+"numbered pieces, coordinates by the newest",37,other tool,0.47,0.11,523
+"numbered pieces, coordinates by the newest",38,same,0.49,0.2,870
+"numbered pieces, coordinates by the newest",39,other place,0.2,0.09,231
+"numbered pieces, coordinates by the newest",40,other place,0.25,0.09,315
+"numbered pieces, coordinates by the newest",41,same,0.36,0.2,793
+"numbered pieces, coordinates by the newest",42,same,0.68,0.65,2169
+"numbered pieces, coordinates by the newest",43,same,0.14,0.08,223
+"numbered pieces, coordinates by the newest",44,same,0.12,0.08,226
+"numbered pieces, coordinates by the newest",45,same,0.1,0.07,197
+"numbered pieces, coordinates by the newest",46,same,0.86,0.65,2204
+"numbered pieces, coordinates by the newest",47,same,0.17,0.09,261
+"numbered pieces, coordinates by the newest",48,same,0.13,0.06,241
+"numbered pieces, coordinates by the newest",49,same,0.1,0.08,236
+"numbered pieces, coordinates by the newest",50,same,0.12,0.08,232
+"numbered pieces, coordinates by the newest",51,same,0.67,0.64,2190
+"numbered pieces, coordinates by the newest",52,same,0.15,0.07,218
+"numbered pieces, coordinates by the newest",53,same,0.81,0.64,2224
+"numbered pieces, coordinates by the newest",54,same,0.13,0.1,340
+"numbered pieces, coordinates by the newest",55,same,0.13,0.08,212
+"numbered pieces, coordinates by the newest",56,enter or not,0.24,0.1,242
+"numbered pieces, coordinates by the newest",57,other text,0.82,0.05,174
+"numbered pieces, coordinates by the newest",58,same,0.29,0.07,322
+"numbered pieces, coordinates by the newest",59,enter or not,0.16,0.09,271
+"numbered pieces, coordinates by the newest",60,other keys,0.29,0.04,144
+"numbered pieces, coordinates by the newest",61,same,0.14,0.08,236
+"numbered pieces, coordinates by the newest",62,same,0.44,0.11,769
+"numbered pieces, coordinates by the newest",63,same,0.22,0.13,700
+"numbered pieces, coordinates by the newest",64,place given or not,0.87,0.61,2166
+"numbered pieces, coordinates by the newest",65,place given or not,0.28,0.14,602
+"numbered pieces, coordinates by the newest",66,place given or not,0.8,0.06,241
+"numbered pieces, coordinates by the newest",67,same,0.16,0.09,397
+"numbered pieces, coordinates by the newest",68,same,0.22,0.05,165
+"numbered pieces, coordinates by the newest",69,same,0.13,0.08,221
+"numbered pieces, coordinates by the newest",70,same,0.82,0.65,2213
+"numbered pieces, coordinates by the newest",71,same,0.67,0.04,162
+"numbered pieces, coordinates by the newest",72,same,0.14,0.09,289
+"numbered pieces, coordinates by the newest",73,same,0.24,0.12,883
+"numbered pieces, coordinates by the newest",74,same,0.63,0.08,368
+"numbered pieces, coordinates by the newest",75,same,0.92,0.08,486
+"numbered pieces, coordinates by the newest",76,other place,2.68,0.13,949
+"numbered pieces, coordinates by the newest",77,other place,0.52,0.19,1442
+"numbered pieces, coordinates by the newest",78,same,0.49,0.09,362
+"numbered pieces, coordinates by the newest",79,same,0.17,0.13,718
+"numbered pieces, coordinates by the newest",80,same,0.74,0.11,803
+"numbered pieces, coordinates by the newest",81,other place,0.93,0.21,950
+"numbered pieces, coordinates by the newest",82,same,0.73,0.06,246
+"numbered pieces, coordinates by the newest",83,same,0.34,0.14,565
+"numbered pieces, coordinates by the newest",84,same,0.36,0.22,854
+"numbered pieces, coordinates by the newest",85,other tool,0.15,0.09,273
+"numbered pieces, coordinates by the newest",86,same,0.22,0.06,247
+"numbered pieces, coordinates by the newest",87,other place,0.24,0.08,266
+"numbered pieces, coordinates by the newest",88,same,0.99,0.61,2187
+"numbered pieces, coordinates by the newest",89,same,0.78,0.63,2188
+"numbered pieces, coordinates by the newest",90,same,0.98,0.62,2206
+"numbered pieces, coordinates by the newest",91,same,0.96,0.6,2225
+"numbered pieces, coordinates by the newest",92,same,0.55,0.34,2219
+"numbered pieces, coordinates by the newest",93,other tool,0.75,0.27,2166
+"numbered pieces, coordinates by the newest",94,same,0.31,0.06,223
+"numbered pieces, coordinates by the newest",95,same,0.85,0.66,2177
+"numbered pieces, coordinates by the newest",96,other text,1.17,0.64,2189
+"numbered pieces, coordinates by the newest",97,same,0.37,0.05,156
+"numbered pieces, coordinates by the newest",98,same,0.75,0.65,2266
+"numbered pieces, coordinates by the newest",99,same,0.15,0.08,255
+"numbered pieces, coordinates by the newest",100,same,0.16,0.08,237
+"numbered pieces, coordinates by the newest",101,same,0.14,0.08,253
+"numbered pieces, coordinates by the newest",102,other text,0.98,0.61,2181
+"numbered pieces, coordinates by the newest",103,same,0.2,0.05,198
+"numbered pieces, coordinates by the newest",104,same,0.71,0.62,2196
+"numbered pieces, coordinates by the newest",105,same,0.23,0.13,810
+"numbered pieces, coordinates by the newest",106,same,0.81,0.6,2183
+"numbered pieces, coordinates by the newest",107,other text,0.27,0.11,327
+"numbered pieces, coordinates by the newest",108,same,0.17,0.07,148
+"numbered pieces, coordinates by the newest",109,other tool,0.74,0.06,176
+"numbered pieces, coordinates by the newest",110,other place,0.23,0.07,142
+"numbered pieces, coordinates by the newest",111,same,0.58,0.08,353
+"numbered pieces, coordinates by the newest",112,same,0.85,0.64,2256
+"numbered pieces, coordinates by the newest",113,other place,0.8,0.09,359
+"numbered pieces, coordinates by the newest",114,other place,0.23,0.08,255
+"numbered pieces, coordinates by the newest",115,same,0.38,0.32,2208
+"numbered pieces, coordinates by the newest",116,same,0.19,0.07,396
+"numbered pieces, coordinates by the newest",117,same,0.43,0.15,671
+"numbered pieces, coordinates by the newest",118,other tool,0.16,0.12,364
+"numbered pieces, coordinates by the newest",119,other keys,0.3,0.09,373
+"numbered pieces, coordinates by the newest",120,other place,0.37,0.04,117
+"numbered pieces, coordinates by the newest",121,same,0.26,0.08,282
+"numbered pieces, coordinates by the newest",122,same,0.91,0.66,2200
+"numbered pieces, coordinates by the newest",123,same,0.24,0.08,193
+"numbered pieces, coordinates by the newest",124,same,0.38,0.32,2219
+"numbered pieces, coordinates by the newest",125,same,0.87,0.62,2189
+"numbered pieces, coordinates by the newest",126,same,0.12,0.09,374
+"numbered pieces, coordinates by the newest",127,same,0.69,0.61,2211
+"numbered pieces, coordinates by the newest",128,other tool,0.18,0.06,311
+"numbered pieces, coordinates by the newest",129,same,0.35,0.3,2219
+"numbered pieces, coordinates by the newest",130,same,0.65,0.64,2188
+"numbered pieces, coordinates by the newest",131,other tool,0.77,0.06,276
+"numbered pieces, coordinates by the newest",132,other place,0.23,0.1,342
+"numbered pieces, coordinates by the newest",133,same,0.11,0.08,256
+"numbered pieces, coordinates by the newest",134,other place,0.35,0.06,208
+"numbered pieces, coordinates by the newest",135,same,0.25,0.1,386
+"numbered pieces, coordinates by the newest",136,same,0.13,0.08,237
+"numbered pieces, coordinates by the newest",137,same,0.13,0.11,792
+"numbered pieces, coordinates by the newest",138,same,0.14,0.1,587
+"numbered pieces, coordinates by the newest",139,same,0.53,0.05,233
+"numbered pieces, coordinates by the newest",140,other place,0.57,0.05,237
+"numbered pieces, coordinates by the newest",141,same,0.3,0.13,751
+"numbered pieces, coordinates by the newest",142,same,0.7,0.64,2199
+"numbered pieces, coordinates by the newest",143,other text,0.69,0.27,2197
+"numbered pieces, coordinates by the newest",144,other text,0.5,0.08,492
+"numbered pieces, coordinates by the newest",145,same,0.31,0.08,453
+"numbered pieces, coordinates by the newest",146,same,0.12,0.05,229
+"numbered pieces, coordinates by the newest",147,same,0.9,0.61,2217
+"numbered pieces, coordinates by the newest",148,same,0.28,0.05,161
+"numbered pieces, coordinates by the newest",149,same,0.74,0.62,2198
+"numbered pieces, coordinates by the newest",150,same,0.15,0.08,313
+"numbered pieces, coordinates by the newest",151,same,0.64,0.63,2168
+"numbered pieces, coordinates by the newest",152,other place,0.33,0.11,425
+"numbered pieces, coordinates by the newest",153,other tool,0.41,0.06,287
+"numbered pieces, coordinates by the newest",154,same,1.01,0.61,2311
+"numbered pieces, coordinates by the newest",155,other tool,0.51,0.05,216
+"numbered pieces, coordinates by the newest",156,other place,0.37,0.07,304
+"numbered pieces, coordinates by the newest",157,same,0.24,0.11,348
+"numbered pieces, coordinates by the newest",158,other place,0.26,0.08,266
+"numbered pieces, coordinates by the newest",159,same,0.25,0.09,305
+"numbered pieces, coordinates by the newest",160,other place,0.53,0.07,320
+"numbered pieces, coordinates by the newest",161,same,0.71,0.64,2209
+"numbered pieces, coordinates by the newest",162,other text,0.25,0.11,344
+"numbered pieces, coordinates by the newest",163,other tool,0.27,0.07,265
+"numbered pieces, coordinates by the newest",164,same,0.17,0.12,409
+"numbered pieces, coordinates by the newest",165,same,0.26,0.06,183
+"numbered pieces, coordinates by the newest",166,same,0.16,0.13,400
+"numbered pieces, coordinates by the newest",167,same,0.09,0.06,71
+"numbered pieces, coordinates by the newest",168,same,0.19,0.07,453
+"numbered pieces, coordinates by the newest",169,other tool,0.87,0.07,360
+"numbered pieces, coordinates by the newest",170,same,0.16,0.08,276
+"numbered pieces, coordinates by the newest",171,same,0.16,0.08,244
+"numbered pieces, coordinates by the newest",172,same,0.2,0.15,833
+"numbered pieces, coordinates by the newest",173,other place,0.39,0.04,124
+"numbered pieces, coordinates by the newest",174,same,0.19,0.15,849
+"numbered pieces, coordinates by the newest",175,place given or not,0.16,0.08,268
+"numbered pieces, coordinates by the newest",176,same,0.12,0.09,235
+"numbered pieces, coordinates by the newest",177,same,0.12,0.07,232
+"numbered pieces, coordinates by the newest",178,same,0.09,0.07,223
+"numbered pieces, coordinates by the newest",179,same,0.28,0.12,634
+"numbered pieces, coordinates by the newest",180,same,0.1,0.08,235
+"numbered pieces, coordinates by the newest",181,same,0.1,0.08,226

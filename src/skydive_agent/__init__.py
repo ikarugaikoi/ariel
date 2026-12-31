@@ -1,3 +1,7 @@
-"""skydive-agent: 7x24 local streaming computer-use agent with shared 32K KV-cache memory."""
+# Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
+"""Ariel's brain."""
+import os
 
-__version__ = "0.2.1"
+# ONNX Runtime (it finds speech in the sound and tells whose voice it is) sends usage statistics to Microsoft unless this
+# is set before it is loaded: the model's name, the hardware, errors. With a local model nothing is to leave the Mac.
+os.environ["ORT_DISABLE_TELEMETRY"] = "1"

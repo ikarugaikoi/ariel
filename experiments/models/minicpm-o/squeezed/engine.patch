@@ -1,0 +1,1594 @@
+--- a/src/llama-context.cpp
++++ b/src/llama-context.cpp
+@@ -1532,6 +1532,36 @@
+     }
+ 
+     const auto status = graph_compute(res->get_gf(), ubatch.n_tokens > 1);
++
++    if (const char * dest = std::getenv("ATTN_CAPTURE"); dest && status == GGML_STATUS_SUCCESS) {
++        auto * idx = ggml_graph_get_tensor(gf, "attn_log_keys");
++        auto * probe = ggml_graph_get_tensor(gf, "attn_log-3");
++        // Only keep the last prefill tail for each image. Earlier tails are
++        // overwritten. Optional decoder captures require the standard click XML.
++        const bool prefill = !ubatch.token && ubatch.n_tokens >= 16 &&
++                             ubatch.n_tokens < cparams.n_ubatch;
++        const bool boundary = ubatch.token && ubatch.n_tokens == 1 &&
++                              (ubatch.token[0]==731 || ubatch.token[0]==11);
++        if (idx && probe && ubatch.pos && (prefill || boundary)) {
++            ggml_backend_sched_synchronize(sched.get());
++            if (FILE * out = fopen(dest, prefill ? "wb" : "ab")) {
++                const int32_t header[] = {0x11117777, (int)ubatch.n_tokens, (int)ubatch.n_pos,
++                                          (int)probe->ne[0], (int)probe->ne[1], ubatch.token ? 1 : 0};
++                fwrite(header, sizeof(header), 1, out);
++                fwrite(idx->data, sizeof(int64_t), ubatch.n_tokens, out);
++                fwrite(ubatch.pos, sizeof(int32_t), ubatch.n_tokens * ubatch.n_pos, out);
++                if (ubatch.token) fwrite(ubatch.token, sizeof(int32_t), ubatch.n_tokens, out);
++                std::vector<float> tmp(ggml_nelements(probe));
++                for (int i=3; i < 40; i+=4) {
++                    auto * scores = ggml_graph_get_tensor(gf, ("attn_log-" + std::to_string(i)).c_str());
++                    GGML_ASSERT(scores && ggml_nelements(scores)==(int64_t)tmp.size());
++                    ggml_backend_tensor_get(scores, tmp.data(), 0, sizeof(float)*tmp.size());
++                    fwrite(tmp.data(), sizeof(float), tmp.size(), out);
++                }
++                fclose(out);
++            }
++        }
++    }
+     if (status != GGML_STATUS_SUCCESS) {
+         LLAMA_LOG_ERROR("%s: failed to compute graph, compute status: %d\n", __func__, status);
+         ret = status;
+--- a/src/llama-graph.cpp
++++ b/src/llama-graph.cpp
+@@ -2496,6 +2496,20 @@
+     k = ggml_permute(ctx0, k, 0, 2, 1, 3);
+     v = ggml_permute(ctx0, v, 0, 2, 1, 3);
+ 
++    // Side output of attention energies for just the tail, preserving Flash Attention.
++    // The only model being profiled here has 16 query heads of size 256 and 2 KV heads.
++    if (std::getenv("ATTN_CAPTURE") && (!ubatch.token || (q->ne[1]==1 && std::getenv("ATTN_DIGITS")))
++        && n_stream == 1 && q->ne[0] == 256 && q->ne[2] == 16 && k->ne[2] == 2) {
++        const int64_t nt = std::min<int64_t>(q->ne[1], 16);
++        auto * qt = ggml_view_4d(ctx0, q, q->ne[0], nt, q->ne[2], q->ne[3], q->nb[1],
++                                 q->nb[2], q->nb[3], (q->ne[1] - nt)*q->nb[1]);
++        auto * scores = ggml_mul_mat(ctx0, k, qt);
++        ggml_mul_mat_set_prec(scores, GGML_PREC_F32);
++        cb(scores, "attn_log", il);
++        ggml_set_output(scores);
++        ggml_build_forward_expand(gf, scores);
++    }
++
+     ggml_tensor * cur;
+ 
+     const bool use_flash_attn = cparams.flash_attn && kq_b == nullptr;
+--- a/src/llama-kv-cache.cpp
++++ b/src/llama-kv-cache.cpp
+@@ -1539,6 +1539,8 @@
+     const uint32_t n_tokens = ubatch.n_tokens;
+ 
+     ggml_tensor * k_idxs = ggml_new_tensor_1d(ctx, GGML_TYPE_I64, n_tokens);
++    if (std::getenv("ATTN_CAPTURE")) ggml_set_name(k_idxs, "attn_log_keys");
++
+ 
+     ggml_set_input(k_idxs);
+ 
+--- a/tools/omni/omni.cpp
++++ b/tools/omni/omni.cpp
+@@ -953,7 +953,29 @@
+     return success;
+ }
+ 
++
++// Paths in this registry have no disk backing. Only the WS thread can add
++// and release them. A decoder thread may hold its own working copy.
++namespace {
++    std::mutex inbound_mutex;
++    std::unordered_map<std::string,std::vector<uint8_t>> inbound_audio;
++}
++void o55_media_register(const std::string & k, const char * data, size_t len) {
++    std::lock_guard<std::mutex> lk(inbound_mutex);
++    inbound_audio.emplace(k,std::vector<uint8_t>(data,data+len));
++}
++void o55_media_release(const std::string & k) {
++    std::lock_guard<std::mutex> lk(inbound_mutex);
++    inbound_audio.erase(k);
++}
+ bool audition_read_binary_file(const char * fname, std::vector<uint8_t> * buf_res) {
++    if (std::strstr(fname, "/buffer_only/") != nullptr) {
++        std::lock_guard<std::mutex> lk(inbound_mutex);
++        const auto it=inbound_audio.find(fname);
++        if (it==inbound_audio.end()) return false;
++        *buf_res=it->second;
++        return true;
++    }
+     FILE * f = fopen(fname, "rb");
+     if (!f) {
+         LOG_ERR("Unable to open file %s: %s\n", fname, strerror(errno));
+@@ -2662,6 +2684,7 @@
+     return tmp;
+ }
+ 
++static std::string duplex_trace_logits(struct omni_context * ctx_omni, int k);
+ static std::string sample_with_hidden_and_token(struct common_sampler * smpl, struct omni_context * ctx_omni, common_params* params, int * n_past, float *& hidden_states, llama_token & token_id) {
+     float * logits = llama_get_logits_ith(ctx_omni->ctx_llama, -1);
+     
+@@ -2715,6 +2738,9 @@
+     
+     const llama_token id = common_sampler_sample(smpl, ctx_omni->ctx_llama, -1);
+     token_id = id;
++    if (!ctx_omni->duplex_mode && ctx_omni->turn_trace) {
++        ctx_omni->turn_top.push_back("{\"id\":" + std::to_string(id) + "," + duplex_trace_logits(ctx_omni, 5) + "}");
++    }
+     common_sampler_accept(smpl, id, true);
+     std::string ret;
+     if (llama_vocab_is_eog(llama_model_get_vocab(llama_get_model(ctx_omni->ctx_llama)), id)) {
+@@ -2722,7 +2748,10 @@
+     } else {
+         ret = common_token_to_piece(ctx_omni->ctx_llama, id);
+     }
+-    eval_id_with_hidden(ctx_omni, params, id, n_past, hidden_states);
++    if (!ctx_omni->duplex_mode && !ctx_omni->use_tts && std::getenv("OMNI_TA_LIGHT"))
++        eval_id(ctx_omni,params,id,n_past);
++    else
++        eval_id_with_hidden(ctx_omni, params, id, n_past, hidden_states);
+     return ret;
+ }
+ 
+@@ -7657,6 +7686,66 @@
+  * 
+  * 
+  */
++static bool prefill_turn_image(omni_context * c, common_params * p, const omni_embeds & e);
++
++// A single no-TTS audio request has a known suffix. Keep exactly the
++// original tokenization boundaries but batch audio delimiters, embeddings,
++// the user query and the assistant prefix in one decode call.
++static bool prefill_plain_audio(omni_context * c, common_params * p,
++                                const omni_embeds & e) {
++    const auto * model = llama_get_model(c->ctx_llama);
++    const int d = llama_model_n_embd(model);
++    if (d <= 0 || e.audio_embed.size() % d != 0) return false;
++    auto pieces = [&](const std::string & s) {
++        return common_tokenize(c->ctx_llama, s, false, true);
++    };
++    auto before = pieces("<|audio_start|>");
++    auto after = pieces("<|audio_end|>");
++    auto add = [&](const std::string & s) {
++        auto ids = pieces(s);
++        after.insert(after.end(), ids.begin(), ids.end());
++    };
++    if (!e.user_text.empty()) {
++        add("\n");
++        add(e.user_text);
++    }
++    std::string suffix = "<|im_end|>\n<|im_start|>assistant\n<think>\n";
++    if (!c->turn_think) suffix += "\n</think>\n\n";
++    add(suffix + (c->ta_budget ? "" : c->turn_prefix));
++    const int total = int(before.size() + after.size() + e.audio_embed.size()/d);
++    if (c->n_past + total + 512 > c->n_ctx_llm) return false;
++    std::vector<float> data(size_t(total)*d);
++    if (llama_model_token_embd(model,before.data(),int(before.size()),data.data()) ||
++        llama_model_token_embd(model,after.data(),int(after.size()),
++            data.data()+before.size()*d+e.audio_embed.size())) return false;
++    std::copy(e.audio_embed.begin(),e.audio_embed.end(),data.begin()+before.size()*d);
++    if (!prefill_with_emb(c,p,data.data(),total,p->n_batch,&c->n_past)) {
++        // The KV may contain a partial batch. Never append a second copy.
++        c->llm_fail_reason.store("prefill_failed");
++        c->break_event.store(true);
++    }
++    LOG_INF("Batched audio and suffix, %d positions\n",total);
++    return true;
++}
++
++// Batch user-only text and the plain assistant prefix for the second turn.
++// Tokenize separately to preserve the ordinary template boundaries.
++static bool prefill_plain_text(omni_context * c, common_params * p,
++                               const omni_embeds & e) {
++    auto ids = common_tokenize(c->ctx_llama, e.user_text, false, true);
++    std::string suffix = "<|im_end|>\n<|im_start|>assistant\n<think>\n";
++    if (!c->turn_think) suffix += "\n</think>\n\n";
++    auto after = common_tokenize(c->ctx_llama, suffix + (c->ta_budget ? "" : c->turn_prefix), false, true);
++    ids.insert(ids.end(),after.begin(),after.end());
++    if (ids.empty() || c->n_past + int(ids.size()) + 512 > c->n_ctx_llm) return false;
++    if (!eval_tokens(c,p,ids,p->n_batch,&c->n_past,false)) {
++        c->llm_fail_reason.store("prefill_failed");
++        c->break_event.store(true);
++    }
++    LOG_INF("Batched text and suffix, %zu positions\n",ids.size());
++    return true;
++}
++
+ void llm_thread_func(omni_context* ctx_omni, common_params* params){
+     print_with_timestamp("LLM thread started\n");
+     const int hidden_size = llama_n_embd(llama_get_model(ctx_omni->ctx_llama));
+@@ -7705,47 +7794,40 @@
+                 }
+                 
+                 if (embeds->vision_embed.size() > 0){
+-                    int n_chunks = (int)embeds->vision_embed.size();
+-                    int tokens_per_chunk = (int)embeds->vision_embed[0].size() / hidden_size;
+-                    int n_audio_tokens = embeds->audio_embed.size() / hidden_size;
+-                    bool has_audio = (n_audio_tokens > 0);
+-                    bool has_slices = (n_chunks > 1);
+-                    
+-                    if (ctx_omni->duplex_mode) {
+-                        eval_string(ctx_omni, params, "<unit><image>", params->n_batch, &ctx_omni->n_past, false);
+-                    } else {
+-                        eval_string(ctx_omni, params, "<image>", params->n_batch, &ctx_omni->n_past, false);
+-                    }
+-                    
+-                    prefill_with_emb(ctx_omni, params, embeds->vision_embed[0].data(), tokens_per_chunk, 
+-                                    params->n_batch, &ctx_omni->n_past);
+-                    eval_string(ctx_omni, params, "</image>", params->n_batch, &ctx_omni->n_past, false);
+-                    
+-                    if (has_slices) {
+-                        for (int i = 1; i < n_chunks; i++) {
+-                            eval_string(ctx_omni, params, "<slice>", params->n_batch, &ctx_omni->n_past, false);
+-                            prefill_with_emb(ctx_omni, params, embeds->vision_embed[i].data(), tokens_per_chunk,
+-                                            params->n_batch, &ctx_omni->n_past);
+-                            eval_string(ctx_omni, params, "</slice>", params->n_batch, &ctx_omni->n_past, false);
++                    auto & c = *ctx_omni;
++                    const int before = c.n_past;
++                    if (!prefill_turn_image(&c, params, *embeds)) {
++                        LOG_ERR("simplex vision prefill failed\n");
++                    } else if (!c.turn_cache_key.empty()) {
++                        c.turn_saved_key.clear();
++                        c.turn_saved.resize(llama_state_seq_get_size(c.ctx_llama,0));
++                        if (!c.turn_saved.empty() &&
++                            llama_state_seq_get_data(c.ctx_llama, c.turn_saved.data(),
++                                                     c.turn_saved.size(),0)==c.turn_saved.size()) {
++                            c.turn_saved_pos = c.n_past;
++                            c.turn_saved_cells = c.kv_extra_cells.empty() ? 0 : c.kv_extra_cells.back().second;
++                            c.turn_saved_key = c.turn_cache_key;
++                            LOG_INF("turn prefix stored: %zu bytes, pos %d->%d\n",
++                                    c.turn_saved.size(), before, c.n_past);
+                         }
+-                        eval_string(ctx_omni, params, "\n", params->n_batch, &ctx_omni->n_past, false);
+                     }
+-                    
+-                    print_with_timestamp("Omni mode: %d vision chunks (%d tokens each), %d audio tokens, has_slices=%d\n", 
+-                                        n_chunks, tokens_per_chunk, n_audio_tokens, has_slices);
+-                    
+-                    if (has_audio) {
+-                        if (!ctx_omni->duplex_mode) {
+-                            eval_string(ctx_omni, params, "<|audio_start|>", params->n_batch, &ctx_omni->n_past, false);
+-                        }
+-                        prefill_with_emb(ctx_omni, params, embeds->audio_embed.data(), n_audio_tokens,
+-                                        params->n_batch, &ctx_omni->n_past);
+-                        if (!ctx_omni->duplex_mode) {
+-                            eval_string(ctx_omni, params, "<|audio_end|>", params->n_batch, &ctx_omni->n_past, false);
+-                        }
+-                    }
+                 }
+-                else if (!embeds->audio_embed.empty()) {
++                ctx_omni->audio_suffix_ready = std::getenv("OMNI_TA_FUSED") &&
++                    !ctx_omni->duplex_mode && !ctx_omni->use_tts &&
++                    ctx_omni->version == omni::OmniVersion::O5 &&
++                    ctx_omni->n_past == ctx_omni->n_keep &&
++                    llm_embeds.size()==1 && embeds->vision_embed.empty() &&
++                    !embeds->audio_embed.empty() && !embeds->user_text.empty() &&
++                    prefill_plain_audio(ctx_omni,params,*embeds);
++                if (!ctx_omni->audio_suffix_ready && std::getenv("OMNI_TA_TEXT") &&
++                        !ctx_omni->duplex_mode && !ctx_omni->use_tts &&
++                        ctx_omni->version == omni::OmniVersion::O5 &&
++                        ctx_omni->n_past == ctx_omni->n_keep && llm_embeds.size() == 1 &&
++                        embeds->vision_embed.empty() && !embeds->cached_image &&
++                        embeds->audio_embed.empty() && !embeds->user_text.empty()) {
++                    ctx_omni->audio_suffix_ready = prefill_plain_text(ctx_omni,params,*embeds);
++                }
++                if (!ctx_omni->audio_suffix_ready && !embeds->audio_embed.empty()) {
+                     int n_audio_tokens = embeds->audio_embed.size() / hidden_size;
+                     print_with_timestamp("User audio: %d audio tokens\n", n_audio_tokens);
+                     
+@@ -7762,7 +7844,10 @@
+                         eval_string(ctx_omni, params, "<|audio_end|>", params->n_batch, &ctx_omni->n_past, false);
+                     }
+                 }
+-                else if (!embeds->user_text.empty()) {
++                if (!ctx_omni->audio_suffix_ready && !embeds->user_text.empty()) {
++                    if (embeds->cached_image || !embeds->vision_embed.empty() || !embeds->audio_embed.empty()) {
++                        eval_string(ctx_omni, params, "\n", params->n_batch, &ctx_omni->n_past, false);
++                    }
+                     if (ctx_omni->duplex_mode) {
+                         eval_string(ctx_omni, params, "<unit>", params->n_batch, &ctx_omni->n_past, false);
+                     }
+@@ -7790,6 +7875,8 @@
+         }
+         
+ 
++        // Publish completion under the same mutex as the reader.
++        if (!lock.owns_lock()) lock.lock();
+         if (queue.empty() && ctx_omni->need_speek){
+             ctx_omni->prefill_done = true;
+             
+@@ -12406,6 +12493,66 @@
+     return true;
+ }
+ 
++// Mirror the O5 duplex image canvas in a plain user turn. No <unit> or slot
++// tokens here. The per-tile lengths can differ from the thumbnail length.
++static bool prefill_turn_image(omni_context * c, common_params * p, const omni_embeds & e) {
++    const auto & img = e.vision_embed;
++    const auto & grid = e.vision_grid;
++    if (img.empty() || grid.size() != img.size()+1) return false;
++    const llama_model * model = llama_get_model(c->ctx_llama);
++    const int d = llama_n_embd(model);
++    DuplexTokenEmbCache cache;
++    cache.emb_tensor = duplex_find_model_tensor(model, "token_embd.weight");
++    if (!cache.emb_tensor) return false;
++    cache.hidden_size = d;
++    cache.n_vocab = cache.emb_tensor->ne[1];
++
++    // The encoder appends (rows, columns) as the last grid entry.
++    auto [rows,cols] = grid.back();
++    const bool sliced = img.size() > 1;
++    if (sliced && (cols < 1 || rows < 1 || rows * cols != int(img.size())-1)) return false;
++    auto [sh,sw] = grid[sliced ? 1 : 0];
++    const int width = sliced ? cols*sw : sw, height = sliced ? rows*sh : sh;
++    const int start = c->n_past;
++    std::vector<llama_pos> t,y,x;
++    std::vector<float> buf;
++    auto emit = [&](int i,int j) {
++        int pos = start + int(t.size());
++        t.push_back(c->turn_linear ? pos : start);
++        y.push_back(c->turn_linear ? pos : std::max(0,start+i));
++        x.push_back(c->turn_linear ? pos : std::max(0,start+j));
++    };
++    auto token = [&](const char * name, int i, int j) {
++        auto ids = common_tokenize(c->ctx_llama,name,false,true);
++        std::vector<float> row;
++        if (ids.size()!=1 || !cache.read_row(ids[0],row)) return false;
++        buf.insert(buf.end(), row.begin(), row.end());
++        emit(i,j);
++        return true;
++    };
++    for (int k=0; k<int(img.size()); ++k) {
++        auto [h,w] = grid[k];
++        if (h<1 || w<1 || img[k].size()!=size_t(h*w*d)) return false;
++        const int i0=k ? ((k-1)/cols)*sh : 0, j0=k ? ((k-1)%cols)*sw : 0;
++        if (k ? !token("<slice>",i0,j0) : !token("<image>",-1,-1)) return false;
++        buf.insert(buf.end(), img[k].begin(), img[k].end());
++        auto stretch = [k](int i,int n,int cv)->int {
++            return k ? i : n<=1 ? 0 : int(std::nearbyint(double(i)*(cv-1)/(n-1)));
++        };
++        for (int i=0;i<h;i++) for (int j=0;j<w;j++)
++            emit(i0+stretch(i,h,height), j0+stretch(j,w,width));
++        if (k ? !token("</slice>",i0+h-1,j0+w-1) : !token("</image>",height,width)) return false;
++        if (k && k%cols==0 && k<int(img.size())-1 && !token("\n",i0+h-1,width)) return false;
++    }
++    if (t.size()*d!=buf.size()) return false;
++    if (!prefill_with_emb_pos(c,p,buf.data(),int(t.size()),t,y,x)) return false;
++    const int used = c->turn_linear ? int(t.size()) : std::max(width,height)+1;
++    c->n_past += used;
++    if (int(t.size())>used) c->kv_extra_cells.push_back({start,int(t.size())-used});
++    LOG_INF("chat canvas %dx%d, %d cells at %d positions, end cursor %d\n",width,height,int(t.size()),used,c->n_past);
++    return true;
++}
++
+ static bool duplex_init_emb_cache(omni_context * ctx_omni) {
+     if (!ctx_omni || !ctx_omni->duplex) return false;
+     DuplexPipeline * dup = ctx_omni->duplex;
+@@ -12580,6 +12727,118 @@
+ // ---------------------------------------------------------------------------
+ //
+ // ---------------------------------------------------------------------------
++// Snapshots are private to one model context. They include both recurrent
++// and attention state, and are used only before a fresh decode, never as logits.
++// Only expand the cache on request. The local server serializes these
++// operations. The extra four state blobs have a 96 MiB each ceiling.
++static bool prefix_multi() {
++    const char * v = std::getenv("OMNI_CACHE_SLOTS");
++    // Four frame layouts still use three prefix slots. With native 512
++    // token microbatches the small selection sheet never takes a slot.
++    const int slots = v ? std::atoi(v) : 0;
++    return slots == 3 || slots == 4;
++}
++
++// Current, previous and least recent. Rotate the matching entry to the
++// front. On a miss clear the oldest entry before saving a replacement.
++template<typename T, typename Match>
++static bool prefix_select(T & current, T (&others)[2], Match match) {
++    if (match(current)) return true;
++    if (!prefix_multi()) return false;
++    if (!match(others[0])) std::swap(others[0], others[1]);
++    std::swap(current, others[0]);
++    if (match(current)) return true;
++    current = {};
++    return false;
++}
++
++static bool prefix_save(omni_context * c, std::vector<uint8_t> & bytes) {
++    auto llm = c->ctx_llama;
++    const size_t n = llama_state_seq_get_size(llm, 0);
++    if (n == 0 || n > (prefix_multi() ? 96u : 512u) * 1024 * 1024) {
++        bytes.clear();
++        return false;
++    }
++    if (prefix_multi() && bytes.capacity() < n) std::vector<uint8_t>(n).swap(bytes);
++    else bytes.resize(n);
++    if (llama_state_seq_get_data(llm, bytes.data(), n, 0) != n) {
++        bytes.clear();
++        return false;
++    }
++    return true;
++}
++
++static bool prefix_load(omni_context * c, const std::vector<uint8_t> & bytes) {
++    return llama_state_seq_set_data(c->ctx_llama, bytes.data(), bytes.size(), 0) == bytes.size();
++}
++
++static bool prefix_image_prefill(omni_context * c, common_params * params,
++                                 std::vector<float> & fused, int n, int img_end,
++                                 std::vector<llama_pos> & pt, std::vector<llama_pos> & py,
++                                 std::vector<llama_pos> & px) {
++    auto & p = c->prefix;
++    const int unit = c->fc_unit_index + 1;
++    auto feed = [&](int start, int end) {
++        const int d = (int) (fused.size() / n);
++        if (!start) {
++            return prefill_with_emb_pos(c, params, fused.data(), end, pt, py, px, false);
++        }
++        return prefill_with_emb_pos(c, params, fused.data() + (size_t) d * start, end - start,
++                                    {pt.begin()+start, pt.begin()+end}, {py.begin()+start, py.begin()+end},
++                                    {px.begin()+start, px.begin()+end}, false);
++    };
++    if (!c->fc_mode || p.mode < 2 || unit < 0 || unit >= 2 || p.next_unit != unit ||
++        img_end >= n || img_end < 64 || (!unit && p.n_past != c->n_past)) {
++        return feed(0, n);
++    }
++
++    // Use a native ubatch boundary if there is one inside the image. The
++    // remaining tokens (including the question) always run through the model.
++    const int ub = llama_n_ubatch(c->ctx_llama);
++    // Mode 2 preserves native graph boundaries. Mode 3 tests a full-image split.
++    if (p.mode == 2 && img_end < ub) return feed(0, n);
++    const int split = p.mode == 3 ? img_end : img_end / ub * ub;
++    if (split <= 0 || (prefix_multi() && fused.size() > 3u * 1024 * 1024)) return feed(0, n);
++    const auto off = (size_t) split * (fused.size() / n);
++    auto & old = p.images[unit];
++    std::vector<llama_pos> pos;
++    for (auto v : {&pt, &py, &px}) pos.insert(pos.end(), v->begin(), v->begin() + split);
++    auto match = [&](const auto & x) {
++        return !x.state.empty() && x.segments == p.segments && x.history == c->fc_history &&
++               x.positions == pos && x.embeddings.size() >= off &&
++               std::memcmp(x.embeddings.data(), fused.data(), off * sizeof(float)) == 0;
++    };
++    // Second-unit state can only follow the immediately preceding complete
++    // first unit, never a promoted prefix from some earlier session.
++    if (unit == 0 && !match(old)) p.images[1] = {};
++    const bool hit = unit == 0 ? prefix_select(old, p.other_first, match) : match(old);
++    if (unit == 0) {
++        // A second-unit checkpoint depends on all of the first unit's inputs.
++        // Its generated text+protocol is also checked against fc_history below.
++        std::vector<llama_pos> tail;
++        for (auto v : {&pt, &py, &px}) tail.insert(tail.end(), v->begin()+split, v->end());
++        if (!hit || old.tail != tail || old.embeddings.size() != fused.size() ||
++            std::memcmp(old.embeddings.data(), fused.data(), fused.size()*sizeof(float))) p.images[1] = {};
++        old.tail = std::move(tail);
++    }
++    const auto t0 = omni_prof_now_ms();
++    if (hit) {
++        if (!prefix_load(c, old.state)) return false;
++    } else {
++        if (!feed(0, split)) return false;
++        prefix_save(c, old.state);
++        old.positions = std::move(pos);
++        old.history = c->fc_history;
++        old.segments = p.segments;
++    }
++    if (prefix_multi() && old.embeddings.capacity() < fused.size()) std::vector<float>(fused).swap(old.embeddings);
++    else old.embeddings = fused;
++    p.next_unit++;
++    LOG_INF("[fc-prefix] image[%d] %s %d/%d, bytes=%zu time=%.1fms\n",
++            unit, hit ? "hit" : "miss", split, n, old.state.size(), omni_prof_now_ms()-t0);
++    return feed(split, n);
++}
++
+ static O5FusedPrefill duplex_do_prefill_one_fused(omni_context * ctx_omni, common_params * params,
+                                                   DuplexPrefillPacket * packet,
+                                                   int hidden_size, FcUnitInput & fc_prepared) {
+@@ -12779,7 +13038,7 @@
+         text(fused_ntok - (int) pt.size());
+         const int n_pos_used = (int) (cursor - pos_start);
+         if ((int) pt.size() != fused_ntok ||
+-            !prefill_with_emb_pos(ctx_omni, params, fused.data(), fused_ntok, pt, py, px, /*do_slide=*/false)) {
++            !prefix_image_prefill(ctx_omni, params, fused, fused_ntok, img_end, pt, py, px)) {
+             LOG_ERR("duplex_fused: canvas prefill failed\n");
+             o5_prefill_failed(ctx_omni);
+             return O5FusedPrefill::FAILED;
+@@ -13212,6 +13471,21 @@
+         softmax(cl, probs);
+         id = cand[omni::o5_sampling::multinomial(probs, ctx_omni->duplex_rng)];
+     }
++    if (const char * path = std::getenv("O55_TOKEN_FILE");
++        path && ctx_omni->fc_ns_block == omni_context::FcBlock::ToolCall &&
++        id >= 0 && id < n_vocab && std::isfinite(lg[id])) {
++        // Masked probability for the actual sampled token, no unmasking.
++        if (FILE * dest = fopen(path, "a")) {
++            double partition = 0;
++            for (const auto v : lg) if (v > lg[id]-24.) partition += std::exp(double(v-lg[id]));
++            fprintf(dest,"%d %.9g", int(id), 1./partition);
++            if (id>=15 && id<=24 && n_vocab>24) {
++                for (int d=0;d<10;++d) fprintf(dest," %.9g",lg[15+d]-lg[id]);
++            }
++            fprintf(dest,"\n");
++            fclose(dest);
++        }
++    }
+     ctx_omni->duplex_generated_tokens.push_back(id);
+     return id;
+ }
+@@ -13303,6 +13577,22 @@
+ // Only ordinary text / <|tts_pad|> / <|spoken_turn_eos|> enter the TTS
+ // condition (training condition_special_ids); everything else is protocol.
+ // ---------------------------------------------------------------------------
++
++// Batch only protocol tokens that have no intervening model decision.
++// No TTS. Disable the experiment for token-level history surgery.
++static int fc_fast_mode(omni_context * c) {
++    // Decision-only passes can open an explicit thinking block. Preserve
++    // the normal grammar and close logic in every unit of those sessions.
++    if (c->think_trial.listed || c->think_trial.limit > 0) return 0;
++    static const int flags = std::getenv("OMNI_FC_FAST") ? std::atoi(std::getenv("OMNI_FC_FAST")) : 0;
++    if (!c->fc_constrained_decoding || c->use_tts || o5_window_unit_mode(c)) return 0;
++    const auto & tools = c->fc_tool_schemas;
++    if (tools.size()==1 && tools.front().name=="do") {
++        if (const auto * v = std::getenv("O55_SPEECH_FAST")) return std::atoi(v);
++    }
++    return flags;
++}
++
+ static bool duplex_decode_spoken_fc_o5(omni_context * ctx_omni, common_params * params,
+                                        const std::string & debug_dir, int round_idx) {
+     const int n_embd  = llama_n_embd(llama_get_model(ctx_omni->ctx_llama));
+@@ -13331,7 +13621,11 @@
+         if (!ctx_omni->fc_protocol_error.empty()) return false;
+ 
+         llama_token id = -1;
+-        if (!fc_next_token(ctx_omni, params, id, "ai_spoken_slot")) {
++        if ((fc_fast_mode(ctx_omni) & 16) && j == 0 && fc_sync_history(ctx_omni)
++                && ctx_omni->fc_fsm->options().model_has(omni::fc::Sym::Listen)) {
++            id = omni::fc::token_id(ctx_omni->fc_token_ids, omni::fc::Sym::Listen);
++            ctx_omni->duplex_generated_tokens.push_back(id);
++        } else if (!fc_next_token(ctx_omni, params, id, "ai_spoken_slot")) {
+             return false;
+         }
+         sampled.push_back(id);
+@@ -13345,6 +13639,15 @@
+         turn_eos    |= symbol == omni::fc::Sym::SpokenTurnEos;
+         pad         |= symbol == omni::fc::Sym::TtsPad;
+ 
++        if (j == 0 && is_listen && ctx_omni->duplex_spoken_slot_open && (fc_fast_mode(ctx_omni) & 1)) {
++            const auto & ids = ctx_omni->fc_token_ids;
++            if (!fc_eval_ids(ctx_omni, params, {id, omni::fc::token_id(ids, omni::fc::Sym::AiSpokenSlotEnd),
++                    omni::fc::token_id(ids, omni::fc::Sym::AiNonSpokenSlotStart)})) return false;
++            ctx_omni->duplex_spoken_slot_open = false;
++            ctx_omni->fc_non_spoken_slot_open = true;
++            terminated = true;
++            break;
++        }
+         // HF collects: (is_speaking and not is_special) or tts_pad or turn_eos.
+         const bool collect =
+             want_audio && ((is_speaking && symbol == omni::fc::Sym::Ordinary) ||
+@@ -13659,10 +13962,37 @@
+     const auto t_ns0 = std::chrono::high_resolution_clock::now();
+     const int n_past_ns0 = ctx_omni->n_past;
+ 
+-    const int budget = ctx_omni->fc_budget.budget_for(ctx_omni->fc_unit_index,
++    using TS = omni::fc::Sym;
++    const auto & ids = ctx_omni->fc_token_ids;
++    auto tok = [&](TS s) { return omni::fc::token_id(ids,s); };
++    auto & trial = ctx_omni->think_trial;
++    const int cap = trial.limit;
++    const auto block_none = omni_context::FcBlock::None;
++    const int u = ctx_omni->fc_unit_index;
++    const bool scheduled = trial.listed ? std::find(trial.units.begin(),trial.units.end(),u)!=trial.units.end()
++                                        : trial.at==u || trial.at==-3;
++    const bool selected = cap > 0 && (scheduled || (!trial.listed &&
++        (trial.at == -2 || (trial.at == -1 && !trial.fired))));
++    bool suppressed = false;
++    int64_t started_us=0, think_us=0;
++    bool entered = false, closed = false, capped = false, forced_call = false;
++    bool proposed = false, took_action = false;
++    int body = 0, replay = 0, dropped = 0, after_close = 0;
++    int64_t snapshot_us = 0, replay_us = 0;
++    std::vector<uint8_t> snap;
++    const size_t hist_begin = ctx_omni->fc_history.size();
++    const size_t gen_begin = ctx_omni->duplex_generated_tokens.size();
++    std::vector<llama_token> seed;
++    if (selected && !trial.seed.empty()) {
++        seed = common_tokenize(ctx_omni->ctx_llama,trial.seed,false,false);
++    }
++
++    const int budget = cap > 0 || trial.only || trial.listed || trial.at>=0 ? 512+cap : ctx_omni->fc_budget.budget_for(ctx_omni->fc_unit_index,
+                                                       ctx_omni->fc_unit_speaking);
+     int used = 0;
+     std::string close_reason;
++    bool closed_in_batch = false;
++    const int fast = fc_fast_mode(ctx_omni);
+ 
+     while (true) {
+         if (ctx_omni->break_event.load() || ctx_omni->session_stop_event.load()) {
+@@ -13691,12 +14021,159 @@
+         }
+ 
+         llama_token id = -1;
+-        if (!fc_next_token(ctx_omni, params, id, "ai_non_spoken_slot")) {
++        bool prompted = false;
++        if (used == 0 && (fast & 64) && fc_sync_history(ctx_omni)) {
++            // Externally gated transcription experiment. Decide when the
++            // model classifies a segment, without supplying any target text.
++            const auto kind = ctx_omni->fc_unit_standalone_event_ids.empty()
++                ? omni::fc::Sym::NoAction : omni::fc::Sym::ToolCallStart;
++            if (ctx_omni->fc_fsm->options().model_has(kind)) {
++                id = omni::fc::token_id(ctx_omni->fc_token_ids, kind);
++                ctx_omni->duplex_generated_tokens.push_back(id);
++                prompted = true;
++            }
++        }
++        if (!prompted && !fc_next_token(ctx_omni, params, id, "ai_non_spoken_slot")) {
+             return false;
+         }
++        const auto block = ctx_omni->fc_ns_block;
++        const TS raw = omni::fc::symbol_of(ids, id,
++            [ctx_omni](int32_t t) { return fc_symbol_is_ordinary(ctx_omni, t); });
++        if (used == 0) {
++            proposed = raw == TS::ToolCallStart;
++            if (trial.only && !scheduled && block == block_none) {
++                const auto opts=ctx_omni->fc_fsm->options();
++                if (opts.model_has(TS::NoAction)) id=tok(TS::NoAction);
++                else if (opts.model_has(TS::NonSpokenEos)) id=tok(TS::NonSpokenEos);
++                suppressed = true;
++            } else if (selected && block == block_none &&
++                    (scheduled || proposed) &&
++                    ctx_omni->fc_fsm->options().model_has(TS::ThinkStart)) {
++                entered = true;
++                trial.fired = true;
++                if (trial.drop) {
++                    const auto t = ggml_time_us();
++                    if (o5_window_unit_mode(ctx_omni) || !prefix_save(ctx_omni,snap)) return false;
++                    snapshot_us=ggml_time_us()-t;
++                }
++                started_us=ggml_time_us();
++                id = tok(TS::ThinkStart);
++            }
++        } else if (entered && !closed && block == omni_context::FcBlock::Think) {
++            if (body >= cap) {
++                if (raw != TS::ThinkEnd) capped = true;
++                id = tok(TS::ThinkEnd);
++            } else if (body < (int)seed.size()) {
++                id = seed[body];
++            }
++            if (id == tok(TS::ThinkEnd)) {
++                closed = true;
++                after_close = used+1;
++            } else {
++                body++;
++            }
++        } else if (entered && closed && block == block_none) {
++            if (raw == TS::ThinkStart) {
++                // Do not open a second block. Sample the better remaining legal choice.
++                const float * scores = llama_get_logits_ith(ctx_omni->ctx_llama,-1);
++                auto begin = tok(TS::ToolCallStart), end = tok(TS::NonSpokenEos);
++                id = scores[begin] > scores[end] ? begin : end;
++            }
++            if (!took_action && trial.require_call && id != tok(TS::ToolCallStart)) {
++                forced_call = true;
++                id = tok(TS::ToolCallStart);
++            }
++        }
++        if (entered && closed && after_close==used) think_us=ggml_time_us()-started_us;
++        if (id == tok(TS::ToolCallStart)) took_action = true;
++        if ((entered || suppressed) && !ctx_omni->duplex_generated_tokens.empty()) {
++            ctx_omni->duplex_generated_tokens.back()=id;
++        }
+         const omni::fc::Sym symbol = omni::fc::symbol_of(
+             ctx_omni->fc_token_ids, id,
+             [ctx_omni](int32_t t) { return fc_symbol_is_ordinary(ctx_omni, t); });
++
++        using Sym = omni::fc::Sym;
++        if ((fast & (2|8)) && (symbol == Sym::NoAction || symbol == Sym::NonSpokenEos)) {
++            const auto & ids = ctx_omni->fc_token_ids;
++            const std::vector<llama_token> closing = {id,
++                omni::fc::token_id(ids, Sym::AiNonSpokenSlotEnd), omni::fc::token_id(ids, Sym::UnitEnd)};
++            auto * pipe = ctx_omni->duplex;
++            bool defer = (fast & 8) && pipe && pipe->emb_cache.initialized
++                    && pipe->deferred_tokens.empty() && ctx_omni->n_past + 32 < ctx_omni->n_ctx_llm;
++            if (defer) {
++                for (auto token : closing) {
++                    auto & cache = pipe->emb_cache;
++                    if (!cache.token_emb.count(token)) {
++                        std::vector<float> row;
++                        if (!cache.read_row(token, row)) { defer = false; break; }
++                        cache.token_emb[token] = std::move(row);
++                    }
++                }
++            }
++            if (defer) {
++                pipe->deferred_tokens = closing;
++                ctx_omni->n_past += (int) closing.size();
++                ctx_omni->fc_history.insert(ctx_omni->fc_history.end(), closing.begin(), closing.end());
++                if (!fc_sync_history(ctx_omni)) return false;
++            } else if (!fc_eval_ids(ctx_omni, params, closing)) {
++                return false;
++            }
++            used++;
++            ctx_omni->fc_non_spoken_slot_open = false;
++            closed_in_batch = true;
++            close_reason = symbol == Sym::NoAction ? "no_action" : "eos";
++            break;
++        }
++
++        // This is a grammar restriction, not a speculative approximation.
++        // Only the exact XML for a single required string or integer qualifies.
++        // The tool choice, value and decision to finish it remain model tokens.
++        if ((fast & (4|32)) && ctx_omni->fc_tool_schemas.size() == 1) {
++            const auto & schema = ctx_omni->fc_tool_schemas.front();
++            if (schema.params.size() == 1 && schema.required.size() == 1 &&
++                    (schema.params.begin()->second == omni::fc::FcParamType::String ||
++                         ((fast & 128) && schema.params.begin()->second == omni::fc::FcParamType::Integer)) &&
++                    schema.required.front() == schema.params.begin()->first) {
++                auto plain_name = [](const std::string & name) {
++                    return !name.empty() && name.size() <= 64 &&
++                        name.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz_0123456789") == std::string::npos;
++                };
++                const auto & arg = schema.required.front();
++                const bool safe = plain_name(schema.name) && plain_name(arg);
++                std::string extra;
++                bool end_tag = false;
++                if (safe && (fast & 4) && symbol == Sym::ToolCallStart) {
++                    extra = "<function name=\"" + schema.name + "\"><param name=\"" + arg + "\">";
++                } else if (safe && (fast & 32) && symbol == Sym::Ordinary &&
++                          ctx_omni->fc_ns_block == omni_context::FcBlock::ToolCall) {
++                    const std::string tag = "</param></function>";
++                    const auto part = common_token_to_piece(ctx_omni->ctx_llama, id, false);
++                    if (part.size() >= 2 && tag.compare(0, part.size(), part) == 0 &&
++                            ctx_omni->fc_ns_tool_wire.find("<![CDATA[") == std::string::npos) {
++                        extra = tag.substr(part.size());
++                        end_tag = true;
++                    }
++                }
++                if (!extra.empty()) {
++                    auto forced = common_tokenize(ctx_omni->ctx_llama, extra, false, false);
++                    if (end_tag) forced.push_back(omni::fc::token_id(ctx_omni->fc_token_ids, Sym::ToolCallEnd));
++                    forced.insert(forced.begin(), id);
++                    if (budget < 0 || used + (int)forced.size() <= budget) {
++                        if (!fc_eval_ids(ctx_omni, params, forced)) return false;
++                        ctx_omni->duplex_generated_tokens.insert(ctx_omni->duplex_generated_tokens.end(),
++                                                               forced.begin()+1, forced.end());
++                        for (auto token : forced) {
++                            const auto kind = omni::fc::symbol_of(ctx_omni->fc_token_ids, token,
++                                [ctx_omni](int32_t t) { return fc_symbol_is_ordinary(ctx_omni, t); });
++                            fc_handle_non_spoken_symbol(ctx_omni, kind, token);
++                        }
++                        used += (int)forced.size();
++                        continue;
++                    }
++                }
++            }
++        }
+         if (!eval_id(ctx_omni, params, id, &ctx_omni->n_past)) {
+             LOG_ERR("O5 FC: eval failed for non-spoken token %d\n", (int) id);
+             o5_decode_failed(ctx_omni);
+@@ -13725,6 +14202,28 @@
+         }
+     }
+ 
++    // Restore both attention and recurrent state, then teacher-force the actual
++    // decision only. Rebuild the protocol cursor, without emitting a second call.
++    if (entered && closed && trial.drop) {
++        const auto t=ggml_time_us();
++        const auto & h=ctx_omni->fc_history;
++        std::vector<llama_token> tail(h.begin()+hist_begin+after_close,h.end());
++        if (!took_action && tail.size()==1 && tail.front()==tok(TS::NonSpokenEos))
++            tail.front()=tok(TS::NoAction);
++        if (!prefix_load(ctx_omni,snap)) return false;
++        ctx_omni->n_past=n_past_ns0;
++        ctx_omni->fc_history.resize(hist_begin);
++        ctx_omni->duplex_generated_tokens.resize(gen_begin);
++        ctx_omni->duplex_generated_tokens.insert(ctx_omni->duplex_generated_tokens.end(),tail.begin(),tail.end());
++        ctx_omni->fc_fsm=std::make_unique<omni::fc::FcFsm>();
++        auto ordinary=[ctx_omni](int32_t i) { return fc_is_ordinary_token(ctx_omni,i); };
++        ctx_omni->fc_feeder=std::make_unique<omni::fc::FsmTokenFeeder>(ids,*ctx_omni->fc_fsm,ordinary);
++        ctx_omni->fc_fsm->set_tolerate_listen_during_open_turn(!ctx_omni->fc_constrained_decoding);
++        if (!fc_eval_ids(ctx_omni,params,tail)) return false;
++        replay=(int)tail.size();
++        dropped=after_close;
++        replay_us=ggml_time_us()-t;
++    }
+     // publish non-spoken step count for FC per-Unit metrics
+     ctx_omni->fc_last_non_spoken_steps.store(used, std::memory_order_relaxed);
+ 
+@@ -13739,7 +14238,7 @@
+     if (!fc_close_non_spoken_slot(ctx_omni, params)) {
+         return false;
+     }
+-    if (!fc_close_unit(ctx_omni, params)) {
++    if (!closed_in_batch && !fc_close_unit(ctx_omni, params)) {
+         return false;
+     }
+ 
+@@ -13749,6 +14248,17 @@
+     omni::fc::FcOutputEvent ev;
+     ev.type = omni::fc::FcOutputEventType::UnitCommitted;
+     ev.unit_index = ctx_omni->fc_unit_index;
++    {
++        char report[512];
++        std::snprintf(report,sizeof(report),
++            "{\"cap\":%d,\"enter\":%d,\"body\":%d,\"closed\":%d,\"capped\":%d,"
++            "\"steps\":%d,\"proposed\":%d,\"forced_call\":%d,\"called\":%d,\"dropped\":%d,"
++            "\"replay\":%d,\"snapshot_us\":%lld,\"replay_us\":%lld,\"bytes\":%zu,\"think_us\":%lld,\"suppressed\":%d}",
++            cap,(int)entered,body,(int)closed,(int)capped,used,(int)proposed,(int)forced_call,
++            (int)took_action,dropped,replay,(long long)snapshot_us,(long long)replay_us,snap.size(),(long long)think_us,(int)suppressed);
++        ev.arguments_json=report;
++        LOG_INF("[think-trial] u=%d %s\n",u,report);
++    }
+     fc_emit(ctx_omni, std::move(ev));
+     {
+         const int n_past_after_decode = ctx_omni->n_past;
+@@ -14801,7 +15311,33 @@
+         //   <|audio_end|><|im_end|>
+         
+         if (ctx_omni->duplex_mode && ctx_omni->fc_mode) {
++            auto & p = ctx_omni->prefix;
++            auto t0 = omni_prof_now_ms();
++            std::vector<std::string> segments;
++            const char * enabled = std::getenv("OMNI_FC_PREFIX");
++            p.mode = enabled && ctx_omni->n_past == 0 ? std::atoi(enabled) : 0;
++            p.next_unit = 0;
++            if (p.mode > 0) {
++                for (const auto & seg : ctx_omni->fc_system_segments) {
++                    if (seg.audio) p.mode = 0;
++                    segments.push_back(seg.text);
++                }
++                segments.push_back(ctx_omni->fc_system_tools_block);
++            }
++            if (prefix_multi() && p.mode > 0) {
++                size_t bytes = 0;
++                for (const auto & segment : segments) bytes += segment.size();
++                if (bytes > 1024u*1024 || segments.size() > 1024) p.mode = 0;
++            }
++            auto system_match = [&](const auto & x) { return !x.state.empty() && x.segments == segments; };
++            const bool hit = p.mode > 0 && prefix_select(
++                static_cast<omni_context::PrefixSystem &>(p), p.other_system, system_match);
+             bool ok = true;
++            if (hit) {
++                ctx_omni->n_past = p.n_past;
++                ctx_omni->fc_history = p.history;
++                ok = prefix_load(ctx_omni, p.state) && fc_sync_history(ctx_omni);
++            }
+             auto feed_sym = [&](omni::fc::Sym sym) {
+                 if (!ok) return;
+                 const int32_t id = omni::fc::token_id(ctx_omni->fc_token_ids, sym);
+@@ -14819,7 +15355,7 @@
+                 }
+             };
+ 
+-            feed_sym(omni::fc::Sym::ImStart);
++            if (!hit) feed_sym(omni::fc::Sym::ImStart);
+             std::vector<int32_t> text_run;
+             auto flush_text_run = [&]() -> bool {
+                 if (text_run.empty()) {
+@@ -14859,11 +15395,11 @@
+                 }
+                 return true;
+             };
+-            if (ok) {
++            if (ok && !hit) {
+                 ok = append_text("system\n");
+             }
+             for (const auto & segment : ctx_omni->fc_system_segments) {
+-                if (!ok) break;
++                if (!ok || hit) break;
+                 if (!segment.audio) {
+                     ok = append_text(segment.text);
+                     continue;
+@@ -14890,10 +15426,20 @@
+                 feed_sym(omni::fc::Sym::AudioEnd);
+             }
+             ok = ok && flush_text_run();
+-            if (ok && !ctx_omni->fc_system_tools_block.empty()) {
++            if (!hit && ok && !ctx_omni->fc_system_tools_block.empty()) {
+                 ok = append_text(ctx_omni->fc_system_tools_block) && flush_text_run();
+             }
+-            feed_sym(omni::fc::Sym::ImEnd);
++            if (!hit) feed_sym(omni::fc::Sym::ImEnd);
++            if (!hit && ok && p.mode > 0) {
++                p.segments = std::move(segments);
++                p.history = ctx_omni->fc_history;
++                p.n_past = ctx_omni->n_past;
++                if (!prefix_multi()) p.images[0] = {};
++                p.images[1] = {};
++                prefix_save(ctx_omni, p.state);
++            }
++            if (p.mode > 0) LOG_INF("[fc-prefix] system %s n=%d bytes=%zu time=%.1fms\n",
++                hit ? "hit" : "miss", p.n_past, p.state.size(), omni_prof_now_ms()-t0);
+ 
+             audition_stream_reset(ctx_omni->ctx_audio);
+             ctx_omni->duplex_generated_tokens.clear();
+@@ -14990,10 +15536,43 @@
+             if (!has_ref_audio_slot) {
+                 // Python no-TTS chat template has a plain system message, with
+                 // no ref-audio embedding in the prompt.
+-                eval_string(ctx_omni, ctx_omni->params, voice_clone_prompt.c_str(),
+-                            ctx_omni->params->n_batch, &ctx_omni->n_past, false);
+-                eval_string(ctx_omni, ctx_omni->params, assistant_prompt.c_str(),
+-                            ctx_omni->params->n_batch, &ctx_omni->n_past, false);
++                auto & c = *ctx_omni;
++                const bool cache = std::getenv("OMNI_TA_SYSCACHE") && !c.use_tts &&
++                    !c.duplex_mode && c.n_past == 0 && c.version == omni::OmniVersion::O5;
++                const std::string key = voice_clone_prompt + std::string(1, 0) + assistant_prompt;
++                // Swap on every miss. An older hit becomes the newest entry.
++                // On two misses this reuses storage from the older entry.
++                if (cache && key != c.plain_prefix_text && std::getenv("OMNI_TA_LRU")) {
++                    std::swap(c.plain_prefix_text, c.prev_prefix_text);
++                    std::swap(c.plain_prefix_size, c.prev_prefix_size);
++                    std::swap(c.plain_prefix, c.prev_prefix);
++                }
++                if (cache && key == c.plain_prefix_text && !c.plain_prefix.empty()) {
++                    if (llama_state_seq_set_data(c.ctx_llama, c.plain_prefix.data(),
++                            c.plain_prefix.size(), 0) != c.plain_prefix.size()) {
++                        c.plain_prefix_text.clear();
++                        LOG_ERR("Failed to restore plain prefix\n");
++                        return false;
++                    }
++                    c.n_past = c.plain_prefix_size;
++                    LOG_INF("Restored plain prefix %d\n", c.n_past);
++                } else {
++                    if (!eval_string(&c, c.params, voice_clone_prompt.c_str(),
++                                c.params->n_batch, &c.n_past, false) ||
++                        !eval_string(&c, c.params, assistant_prompt.c_str(),
++                                c.params->n_batch, &c.n_past, false)) return false;
++                    if (cache) {
++                        c.plain_prefix_text.clear();
++                        c.plain_prefix.resize(llama_state_seq_get_size(c.ctx_llama, 0));
++                        if (!c.plain_prefix.empty() &&
++                            llama_state_seq_get_data(c.ctx_llama, c.plain_prefix.data(),
++                                c.plain_prefix.size(), 0) == c.plain_prefix.size()) {
++                            c.plain_prefix_text = key;
++                            c.plain_prefix_size = c.n_past;
++                            LOG_INF("Saved plain prefix %d (%zu bytes)\n", c.n_past, c.plain_prefix.size());
++                        }
++                    }
++                }
+             } else {
+                 // <|im_start|>system\nprefix\n<|audio_start|>[ref_audio]<|audio_end|>suffix<|im_end|>\n
+                 std::string system_ref_audio = !aud_fname.empty()
+@@ -15176,8 +15755,24 @@
+             
+             const int hidden_size = llama_n_embd(llama_get_model(ctx_omni->ctx_llama));
+             omni_embeds * omni_embeds = new struct omni_embeds();
+-            //video
+-            if (img_fname.length() > 0) {
++            // Rehydrate exactly the same image + system prefix, up to the
++            // newline preceding the user text. No responses enter this snapshot.
++            auto & c = *ctx_omni;
++            if (!img_fname.empty() && !c.turn_cache_key.empty() &&
++                c.turn_saved_key == c.turn_cache_key && !c.turn_saved.empty()) {
++                if (llama_state_seq_set_data(c.ctx_llama,c.turn_saved.data(),
++                                             c.turn_saved.size(),0)!=c.turn_saved.size()) {
++                    c.turn_saved_key.clear();
++                    LOG_ERR("turn prefix restore failed\n");
++                    delete omni_embeds;
++                    return false;
++                }
++                if (c.turn_saved_cells > 0)
++                    c.kv_extra_cells.push_back({c.n_past,c.turn_saved_cells});
++                c.n_past = c.turn_saved_pos;
++                omni_embeds->cached_image = true;
++                LOG_INF("turn prefix restored: pos %d\n",c.n_past);
++            } else if (!img_fname.empty()) {
+                 if (ctx_omni->ctx_vision == nullptr) {
+                     LOG_WRN("%s: image provided but ctx_vision is NULL (media_type=%d), skipping: %s\n",
+                             __func__, ctx_omni->media_type, img_fname.c_str());
+@@ -15187,8 +15782,9 @@
+                         vision_set_max_slice_nums(ctx_omni->ctx_vision, max_slice_nums);
+                         LOG_INF("%s: [临时] max_slice_nums=%d for this prefill\n", __func__, max_slice_nums);
+                     }
+-                    if (!omni_image_embed_make_chunks_with_filename(ctx_omni->ctx_vision, 
+-                            ctx_omni->params->cpuparams.n_threads, img_fname, omni_embeds->vision_embed)) {
++                    if (!omni_image_embed_make_chunks_ex(ctx_omni->ctx_vision,
++                            ctx_omni->params->cpuparams.n_threads, img_fname,
++                            omni_embeds->vision_embed, &omni_embeds->vision_grid)) {
+                         LOG_ERR("%s: failed to create vision embeddings for %s\n", __func__, img_fname.c_str());
+                         delete omni_embeds;
+                         return false;
+@@ -15291,11 +15887,10 @@
+             print_with_timestamp("stream_decode: create t2w thread\n");
+         }
+         
++        std::unique_lock<std::mutex> lock(ctx_omni->llm_thread_info->mtx);
++        ctx_omni->prefill_done = false;
+         ctx_omni->need_speek = true;
+-        //ctx_omni->llm_thread.join();
+         ctx_omni->llm_thread_info->cv.notify_all();
+-        print_with_timestamp("wait prefill done\n");
+-        std::unique_lock<std::mutex> lock(ctx_omni->llm_thread_info->mtx);
+         ctx_omni->decode_cv.wait(lock, [&]{ return ctx_omni->prefill_done; });
+         ctx_omni->prefill_done = false;
+     }
+@@ -15360,12 +15955,61 @@
+             eval_string(ctx_omni, ctx_omni->params, prompt.c_str(), ctx_omni->params->n_batch, &ctx_omni->n_past, false);
+         }
+         print_with_timestamp("📍 [单工TTS] assistant prompt 完成, n_past=%d\n", ctx_omni->n_past);
++    } else if (ctx_omni->audio_suffix_ready) {
++        ctx_omni->audio_suffix_ready = false;
+     } else {
+-        std::string prompt = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n";
++        std::string prompt = "<|im_end|>\n<|im_start|>assistant\n<think>\n";
++        if (!ctx_omni->turn_think) prompt += "\n</think>\n\n";
++        if (!ctx_omni->ta_budget) prompt += ctx_omni->turn_prefix;
+         {
+             eval_string(ctx_omni, ctx_omni->params, prompt.c_str(), ctx_omni->params->n_batch, &ctx_omni->n_past, false);
+         }
+     }
++    // Generate a private chain with an explicit budget. Its only effect on the
++    // final answer is through the model's state. Do not expose its contents as
++    // text or logits. Answer decoding keeps its full independent allowance.
++    if (ctx_omni->turn_think && ctx_omni->ta_budget > 0 &&
++            !ctx_omni->duplex_mode && !ctx_omni->use_tts) {
++        auto * c = ctx_omni;
++        auto * p = c->params;
++        const auto start = std::chrono::steady_clock::now();
++        const auto close_ids = common_tokenize(c->ctx_llama, "</think>", false, true);
++        const auto * vocab = llama_model_get_vocab(llama_get_model(c->ctx_llama));
++        bool valid = close_ids.size() == 1 && c->n_past + c->ta_budget + 32 < c->n_ctx_llm;
++        for (int n = 0; valid && n < c->ta_budget; ++n) {
++            if (c->break_event.load() || c->session_stop_event.load()) {
++                valid = false;
++                break;
++            }
++            const auto token = common_sampler_sample(c->ctx_sampler, c->ctx_llama, -1);
++            if (token == close_ids.front()) {
++                c->ta_reason = "natural";
++                break;
++            }
++            if (llama_vocab_is_eog(vocab, token)) {
++                c->ta_reason = "eog";
++                break;
++            }
++            common_sampler_accept(c->ctx_sampler, token, true);
++            if (!eval_id(c, p, token, &c->n_past)) {
++                valid = false;
++                break;
++            }
++            ++c->ta_used;
++        }
++        if (valid) {
++            const std::string tail = std::string(c->ta_reason == "natural" ? "" : "\n") +
++                                     "</think>\n\n" + c->turn_prefix;
++            valid = eval_string(c,p,tail.c_str(),p->n_batch,&c->n_past,false);
++        }
++        if (!valid) {
++            c->ta_reason = "failed";
++            c->llm_fail_reason.store("private_prefill_failed");
++            c->break_event.store(true);
++        }
++        c->ta_duration = std::chrono::duration<double,std::milli>(
++                std::chrono::steady_clock::now()-start).count();
++    }
+     LOG_INF("<user>%s\n", ctx_omni->params->prompt.c_str());
+     LOG_INF("<assistant>");
+     const int max_tgt_len = ctx_omni->params->n_predict < 0 ? ctx_omni->params->n_ctx : ctx_omni->params->n_predict;
+@@ -15380,7 +16024,8 @@
+     std::vector<llama_token> audio_input_ids;
+     // TODO write to specific buffers
+     std::vector<float> tts_output;
+-    tts_output.resize(1/* batch_size */ * (ctx_omni->params->n_ctx /* seq_len */ * 2) * 256);
++    if (ctx_omni->use_tts || !std::getenv("OMNI_TA_LIGHT"))
++        tts_output.resize(1/* batch_size */ * (ctx_omni->params->n_ctx /* seq_len */ * 2) * 256);
+     bool llm_finish = false;
+     bool llm_first_token_logged = false;
+     
+@@ -15410,7 +16055,8 @@
+         bool chunk_limit_reached = (max_chunk_tokens > 0 && current_chunk_tokens >= max_chunk_tokens);
+         {
+             fflush(stdout);
+-            while (jl < step_size && !llm_finish && !ctx_omni->break_event.load() &&
++            while (jl < step_size && il + total_tokens_generated < max_tgt_len &&
++                   !llm_finish && !ctx_omni->break_event.load() &&
+                    !ctx_omni->session_stop_event.load() && !chunk_limit_reached) {
+                 // streaming llm
+                 std::string tmp;
+@@ -15423,7 +16069,7 @@
+                 }
+                 
+                 total_tokens_generated++;
+-                
++                if (!hidden_states && !ctx_omni->duplex_mode && !ctx_omni->use_tts) ++jl;
+                 if (hidden_states != nullptr) {
+                     if (is_valid_tts_token(ctx_omni, sampled_token)) {
+                         chunk_token_ids.push_back(sampled_token);
+@@ -15440,6 +16086,7 @@
+                     }
+                 }
+                 
++                free(hidden_states);
+                 // if (hidden_states != nullptr) {
+                 //     int n_embd = llama_n_embd(llama_get_model(ctx_omni->ctx_llama));
+                 //     printf("First embedding (first 5): ");
+@@ -15576,7 +16223,6 @@
+             static const std::vector<std::string> inline_token_strings = {
+                 "<|speak|>",
+                 "<think>",
+-                "</think>",
+             };
+             for (const auto & token : inline_token_strings) {
+                 size_t pos = response.find(token);
+--- a/tools/omni/omni.h
++++ b/tools/omni/omni.h
+@@ -69,6 +69,8 @@
+     int n_pos;
+ };
+ struct omni_embeds{
++    bool cached_image = false;
++    std::vector<std::pair<int,int>> vision_grid;
+ 
+     // vision_embed[0] = overview embed (64 tokens * hidden_size)
+ 
+@@ -473,6 +475,15 @@
+ };
+ 
+ struct omni_context {
++    // Snapshot of a plain system message only, before any user content.
++    std::string plain_prefix_text;
++    int plain_prefix_size = 0;
++    std::vector<uint8_t> plain_prefix;
++    // One extra plain, text-only system prompt for alternating user modes.
++    std::string prev_prefix_text;
++    int prev_prefix_size = 0;
++    std::vector<uint8_t> prev_prefix;
++
+     omni::OmniVersion version = omni::OmniVersion::O45;
+ 
+     omni::flow::T2WConfig t2w_config = omni::flow::T2WConfig::deployment_defaults();
+@@ -944,6 +955,32 @@
+     std::unique_ptr<omni::fc::FcToolCallManager> fc_tool_calls;
+     std::vector<int32_t> fc_history;
+ 
++    // Local, text-only FC system snapshots. Media state has separate keys.
++    struct PrefixSystem {
++        std::vector<std::string> segments;
++        std::vector<int32_t> history;
++        int n_past = 0;
++        std::vector<uint8_t> state;
++    };
++    struct Prefix : PrefixSystem {
++        PrefixSystem other_system[2];
++        int mode = 0, next_unit = 0;
++        struct Image {
++            std::vector<std::string> segments;
++            std::vector<float> embeddings;
++            std::vector<llama_pos> positions, tail;
++            std::vector<int32_t> history;
++            std::vector<uint8_t> state;
++        } images[2], other_first[2];
++    } prefix;
++    struct {
++        int limit=0, at=-1;
++        bool drop=false, require_call=false, fired=false;
++        std::string seed;
++        std::vector<int> units;
++        bool listed=false, only=false;
++    } think_trial;
++
+     std::mutex fc_state_mtx;
+     std::map<std::string, std::string> fc_internal_to_public;  // fc_call_* -> tc_*
+     std::map<std::string, std::string> fc_public_to_internal;
+@@ -981,6 +1018,28 @@
+     std::map<int, std::pair<int, int>>  frame_vision;
+ 
+     omni::fc::FcOutputEventCb fc_event_cb;
++
++    // Single-turn experiments. Keep these separate from the live duplex path.
++    bool audio_suffix_ready = false;
++    bool turn_think = false;
++    int ta_budget = 0;
++    int ta_used = 0;
++    std::string ta_reason;
++    double ta_duration = 0;
++    bool turn_linear = false;
++    bool turn_trace = false;
++    std::string turn_prefix;
++    std::vector<std::string> turn_top;
++
++    // Optional one-entry, per-process image prefix cache for repeated questions.
++    // Only the first pure image of a fresh non-TTS turn can opt in.
++    std::string turn_cache_key;
++    std::string turn_saved_key;
++    int turn_saved_pos = 0;
++    int turn_saved_cells = 0;
++    std::vector<uint8_t> turn_saved;
++
++
+ };
+ 
+ //
+--- a/tools/omni/vision.cpp
++++ b/tools/omni/vision.cpp
+@@ -319,6 +319,14 @@
+     // Serializes encodes on this vision_ctx (see vision_encode_mutex()).
+     std::mutex encode_mtx;
+ 
++    // One overview and up to four detailed frames under the same encode mutex.
++    struct FrameCache {
++        int cap = -1;
++        vision_image_u8 frame = {};
++        std::vector<vision_image_u8_ptr> tiles;
++        std::vector<std::vector<float>> chunks;
++    } last_vpm[5];
++
+     // CoreML / ANE model path
+     std::string coreml_model_path;
+ 
+@@ -3417,7 +3425,25 @@
+                                        ? ctx->max_slice_nums_override
+                                        : ctx->model.hparams.minicpmv_max_slice_nums;
+ 
+-        const vision_image_size grid = get_sliced_grid(max_slice_nums, original_width, original_height, slice_size);
++        vision_image_size grid = get_sliced_grid(max_slice_nums, original_width, original_height, slice_size);
++        // A controlled test of grid boundaries at fixed output resolution.
++        // O5 merges four 14px patches in each dimension. Keep both patch grids
++        // divisible by four. The overview is the original vendor geometry.
++        vision_image_size per_tile = {0, 0};
++        if (max_slice_nums > 1 && is_minicpm_o_5(ctx->model)) {
++            const std::string key = "O5_DETAIL_" + std::to_string(max_slice_nums);
++            if (const char * value = std::getenv(key.c_str())) {
++                int cols = 0, rows = 0, nx = 0, ny = 0;
++                if (std::sscanf(value, "%dx%d:%dx%d", &cols, &rows, &nx, &ny) == 4 &&
++                    cols >= 1 && cols <= 6 && rows >= 1 && rows <= 4 &&
++                    cols * rows > 1 && cols * rows <= max_slice_nums &&
++                    nx >= 4 && ny >= 4 && nx <= 14 && ny <= 14 &&
++                    cols * rows * nx * ny <= 1536) {
++                    grid = vision_image_size{cols, rows};
++                    per_tile = vision_image_size{nx*size_divisor(ctx), ny*size_divisor(ctx)};
++                }
++            }
++        }
+         if (grid.width == 0 || grid.height == 0) {
+             // Python get_sliced_grid() == None: single overview, allow_upscale=True.
+             res.overview_size = get_best_resize((double) original_width, (double) original_height,
+@@ -3431,6 +3457,9 @@
+                                             slice_size, size_divisor(ctx), false);
+         res.grid_size = grid;
+         res.refined_size = get_refine_size(original_size, grid, slice_size, patch_size, size_divisor(ctx), true);
++        if (per_tile.width > 0) {
++            res.refined_size = vision_image_size{grid.width*per_tile.width, grid.height*per_tile.height};
++        }
+ 
+         LOG_DBG("%s: original size: %d x %d, overview size: %d x %d, refined size: %d x %d, grid size: %d x %d\n",
+                 __func__, original_width, original_height,
+@@ -3909,11 +3938,8 @@
+ }
+ #endif
+ 
+-static bool vision_cpu_pack_preprocess(vision_ctx * ctx, const vision_image_u8 * img,
+-                                       const vision_preprocess_plan_internal & internal,
+-                                       const vision_image_plan & plan,
+-                                       std::vector<float> & pixels) {
+-    std::vector<vision_image_u8_ptr> imgs = llava_uhd::slice_image(img, internal.inst, /*pil_bicubic=*/true);
++static bool vision_cpu_pack_tiles(vision_ctx * ctx, const std::vector<vision_image_u8_ptr> & imgs,
++                                  const vision_image_plan & plan, std::vector<float> & pixels) {
+     if (imgs.size() != plan.chunks.size()) {
+         LOG_ERR("%s: slice count mismatch (%zu vs %zu)\n", __func__, imgs.size(), plan.chunks.size());
+         return false;
+@@ -3943,6 +3969,14 @@
+     return true;
+ }
+ 
++static bool vision_cpu_pack_preprocess(vision_ctx * ctx, const vision_image_u8 * img,
++                                       const vision_preprocess_plan_internal & internal,
++                                       const vision_image_plan & plan,
++                                       std::vector<float> & pixels) {
++    std::vector<vision_image_u8_ptr> imgs = llava_uhd::slice_image(img, internal.inst, /*pil_bicubic=*/true);
++    return vision_cpu_pack_tiles(ctx, imgs, plan, pixels);
++}
++
+ bool vision_image_packed_preprocess(struct vision_ctx * ctx, const struct vision_image_u8 * img, struct vision_packed_input * out) {
+     if (!ctx || !img || !out) {
+         return false;
+@@ -4246,6 +4280,87 @@
+ 
+ #endif
+ 
++// The packed O5 attention and positions are per tile. Encode only the changed
++// tiles, then pass all embeddings and the original plan to the LLM as usual.
++static bool vision_cached_o5(vision_ctx * ctx, int n_threads, const vision_image_u8 * img,
++                              std::vector<std::vector<float>> & chunks, vision_image_plan * plan_out) {
++    vision_preprocess_plan_internal full;
++    if (!build_preprocess_plan_internal(ctx, img->nx, img->ny, full)) return false;
++    if (plan_out) *plan_out = full.pub;
++    const auto & plan = full.pub;
++    const size_t count = plan.chunks.size();
++    const char * value = std::getenv("OMNI_CACHE_SLOTS");
++    const int requested = value ? std::atoi(value) : 0;
++    const int slots_count = requested == 4 ? 4 : requested == 3 ? 3 : 1;
++    const bool multi = slots_count > 1;
++    const bool detail = ctx->max_slice_nums_override > 1;
++    const size_t max_bytes = (slots_count == 4 ? 10u : 8u) * 1024 * 1024;
++    const int max_tokens = slots_count == 4 ? 1280 : 1024;
++    const bool oversized = multi && (img->buf.size() > max_bytes || plan.total_tokens_out > max_tokens);
++    if (multi && detail && !oversized) {
++        // Select a compatible layout before comparing pixels. A pointer move
++        // can still hit the seven clean tiles at that same layout.
++        int i = 1;
++        for (; i < slots_count; ++i) {
++            const auto & v = ctx->last_vpm[i];
++            if (v.frame.nx == img->nx && v.frame.ny == img->ny && v.cap == ctx->max_slice_nums_override) break;
++        }
++        for (; i > 1; --i) std::swap(ctx->last_vpm[i], ctx->last_vpm[i-1]);
++    }
++    vision_ctx::FrameCache transient;
++    auto & old = oversized ? transient : ctx->last_vpm[detail];
++    const bool compatible = old.frame.nx == img->nx && old.frame.ny == img->ny &&
++                            old.cap == ctx->max_slice_nums_override && old.tiles.size() == count;
++    if (compatible && old.frame.buf == img->buf) {
++        chunks = old.chunks;
++        LOG_INF("[vpm-cache] frame hits %zu/%zu\n", count, count);
++        return true;
++    }
++    auto tiles = llava_uhd::slice_image(img, full.inst, /*pil_bicubic=*/true);
++    if (tiles.size() != count) return false;
++    vision_packed_input dirty;
++    std::vector<size_t> slots;
++    std::vector<vision_image_u8_ptr> parts;
++    chunks.resize(count);
++    for (size_t i = 0; i < count; ++i) {
++        if (compatible && tiles[i]->nx == old.tiles[i]->nx && tiles[i]->ny == old.tiles[i]->ny &&
++            tiles[i]->buf == old.tiles[i]->buf) {
++            chunks[i] = old.chunks[i];
++            continue;
++        }
++        auto c = plan.chunks[i];
++        c.token_offset_in  = dirty.plan.total_tokens_in;
++        c.token_offset_ds  = dirty.plan.total_tokens_ds;
++        c.token_offset_out = dirty.plan.total_tokens_out;
++        dirty.plan.total_tokens_in  += c.tokens_in;
++        dirty.plan.total_tokens_ds  += c.tokens_ds;
++        dirty.plan.total_tokens_out += c.tokens_out;
++        dirty.plan.chunks.push_back(c);
++        slots.push_back(i);
++        parts.push_back(std::move(tiles[i]));
++    }
++    if (!parts.empty()) {
++        if (!vision_cpu_pack_tiles(ctx, parts, dirty.plan, dirty.pixels)) return false;
++        const int n = vision_n_mmproj_embd(ctx);
++        std::vector<float> flat((size_t) n * dirty.plan.total_tokens_out);
++        if (!vision_packed_encode(ctx, n_threads, &dirty, flat.data())) return false;
++        for (size_t k = 0; k < slots.size(); ++k) {
++            const auto & c = dirty.plan.chunks[k];
++            auto first = flat.begin() + (size_t) n * c.token_offset_out;
++            chunks[slots[k]].assign(first, first + (size_t) n * c.tokens_out);
++            tiles[slots[k]] = std::move(parts[k]);
++        }
++    }
++    LOG_INF("[vpm-cache] tile hits %zu/%zu\n", count - slots.size(), count);
++    if (oversized) return true;
++    if (multi && !compatible) old = {};
++    old.frame = *img;
++    old.cap = ctx->max_slice_nums_override;
++    old.tiles = std::move(tiles);
++    old.chunks = chunks;
++    return true;
++}
++
+ bool vision_image_packed_encode(struct vision_ctx * ctx, int n_threads, const struct vision_image_u8 * img,
+                                 std::vector<std::vector<float>> & chunks, struct vision_image_plan * plan_out) {
+     if (!ctx || !img) {
+@@ -4283,6 +4398,14 @@
+         return true;
+     }
+ #endif
++    const char * cache = std::getenv("OMNI_VPM_CACHE");
++    const bool use_cache = cache && std::atoi(cache) > 0 && !ctx->preprocess_device &&
++                           !ctx->debug_graph && is_minicpm_o_5(ctx->model);
++    if (use_cache) {
++        if (!vision_cached_o5(ctx, n_threads, img, chunks, plan_out)) return false;
++        if (std::atoi(cache) == 1) return true;
++        // Test mode 2 also recomputes all embeddings with the original graph.
++    }
+     vision_packed_input in;
+     if (!vision_image_packed_preprocess(ctx, img, &in)) {
+         return false;
+@@ -4291,6 +4414,17 @@
+     std::vector<float> flat((size_t) n_embd * in.plan.total_tokens_out, 0.0f);
+     if (!vision_packed_encode(ctx, n_threads, &in, flat.data())) {
+         return false;
++    }
++    if (use_cache) {
++        size_t off = 0, different = 0;
++        float max_err = 0;
++        for (const auto & chunk : chunks) for (float v : chunk) {
++            different += std::memcmp(&v, &flat[off], sizeof(float)) != 0;
++            max_err = std::max(max_err, std::abs(v - flat[off++]));
++        }
++        GGML_ASSERT(off == flat.size());
++        LOG_INF("[vpm-cache] verify %zu/%zu different, max err %.8g\n", different, off, max_err);
++        return true;
+     }
+     chunks.clear();
+     chunks.resize(in.plan.chunks.size());
+--- a/tools/server/ws_handler.cpp
++++ b/tools/server/ws_handler.cpp
+@@ -757,6 +757,16 @@
+     return path;
+ }
+ 
++
++void o55_media_register(const std::string &, const char *, size_t);
++void o55_media_release(const std::string &);
++static thread_local std::vector<std::string> o55_pending_buffers;
++struct O55AudioLifetime {
++    ~O55AudioLifetime() {
++        for(const auto & k:o55_pending_buffers) o55_media_release(k);
++        o55_pending_buffers.clear();
++    }
++};
+ std::string TempMediaFiles::write_audio_wav(const std::string & b64, const std::string & temp_dir, int counter) {
+     // Decode base64 → float32 PCM samples
+     auto pcm = b64_to_float32_pcm(b64);
+@@ -789,7 +799,11 @@
+     wr(36, "data", 4); wi(40, data_size);
+     memcpy(&wav[44], pcm.data(), data_size);
+ 
+-    return write_temp_file(temp_dir, "audio_", "." + std::to_string(counter) + ".wav", wav.data(), wav.size());
++    static std::atomic<uint64_t> serial{0};
++    const auto k=temp_dir + "/buffer_only/" + std::to_string(++serial) + ".wav";
++    o55_pending_buffers.push_back(k);
++    o55_media_register(k,wav.data(),wav.size());
++    return k;
+ }
+ 
+ std::string TempMediaFiles::write_image_jpeg(const std::string & b64, const std::string & temp_dir, int counter) {
+@@ -1045,10 +1059,25 @@
+ 
+     // Reuse the server-owned context if it matches this session's mode (avoids
+     // reloading the model); otherwise tear it down and build a fresh one.
++    // A no-TTS O5 context initialized with FC already owns both encoders,
++    // a resolved FC token table, and the queues for either session type.
++    // Switch only BETWEEN sessions. reset_octx_for_session drains the old
++    // workers, clears memories and selects duplex_mode for the new session.
++    // FC session.init or the first plain user turn supplies a fresh template.
++    const bool can_switch = std::getenv("OMNI_SWITCH_MODE") && shared_octx &&
++        !use_tts && !shared_octx->use_tts && shared_octx->version == omni::OmniVersion::O5 &&
++        shared_octx->fc_fsm && shared_octx->fc_mode == shared_octx->duplex_mode &&
++        fc_mode == duplex_mode && duplex_mode != shared_octx->duplex_mode &&
++        init.ref_audio_b64.empty();
+     if (shared_octx && shared_octx->media_type == media_type
+-        && shared_octx->duplex_mode == duplex_mode && shared_octx->use_tts == use_tts
+-        && shared_octx->fc_mode == fc_mode) {
++        && shared_octx->use_tts == use_tts
++        && (can_switch || (shared_octx->duplex_mode == duplex_mode && shared_octx->fc_mode == fc_mode))) {
+         reset_octx_for_session(shared_octx, init, output_dir);
++        if (can_switch) {
++            shared_octx->fc_mode = fc_mode;
++            audition_stream_reset(shared_octx->ctx_audio);
++            LOG_INF("Reused O5 weights for mode change, FC=%d\n", (int)fc_mode);
++        }
+         apply_o5_duplex_defaults(p, shared_octx, init);
+         apply_session_config(shared_octx, init);
+         rebuild_session_sampler(shared_octx, p);
+@@ -1621,6 +1650,7 @@
+             resume["reason"] = "unsupported";
+             json j;
+             j["type"] = "response.unit.committed";
++            if (!ev.arguments_json.empty()) j["think_trial"]=json::parse(ev.arguments_json);
+             j["unit_index"] = ev.unit_index;
+             j["resume"] = std::move(resume);
+             fc_enqueue(out, std::move(j));
+@@ -1733,6 +1763,7 @@
+     int trace_seq = 0; // per-frame timing row number, starts at 1
+     const auto t_conn_start = std::chrono::steady_clock::now();
+     std::vector<std::string> retained_media_files;
++    O55AudioLifetime audio_lifetime;
+ 
+     // All writes go through one serialized sender. The FC writer keeps a
+     // shared_ptr to it so late audio can be sent without racing the handler.
+@@ -1968,6 +1999,19 @@
+                 return;
+             }
+             octx->max_new_speak_tokens_per_chunk = parsed_init.max_spoken_tokens;
++            auto & t=octx->think_trial;
++            t={};
++            const auto & conf=parsed_init.config;
++            if (conf.is_object()) {
++                t.limit=std::clamp(conf.value("think_limit",0),0,512);
++                t.at=conf.value("think_at",-1);
++                t.drop=conf.value("think_drop",false);
++                t.require_call=conf.value("think_require_call",false);
++                t.seed=conf.value("think_seed",std::string());
++                t.listed=conf.contains("think_units") && conf.at("think_units").is_array();
++                if (t.listed) t.units=conf.at("think_units").get<std::vector<int>>();
++                t.only=conf.value("decide_only_units",false);
++            }
+             // The Python FC runtime has no force-listen window.
+             octx->force_listen_count = 0;
+             octx->force_listen_used = 0;
+@@ -2309,7 +2353,13 @@
+                 fail_fast(session_id, "mode_mismatch");
+                 return;
+             }
+-            if (parsed_input.audio_b64.empty()) {
++            // Explicit, image-only FC sessions can omit the dummy audio unit.
++            // If an audio payload was supplied, always process it normally.
++            const bool image_only = parsed_input.audio_b64.empty() &&
++                parsed_init.input_mode == "omni" && parsed_input.video_frames_b64.size() == 1 &&
++                parsed_init.config.is_object() && parsed_init.config.contains("fc_image_only") &&
++                parsed_init.config.at("fc_image_only") == true;
++            if (parsed_input.audio_b64.empty() && !image_only) {
+                 fail_fast(session_id, "missing_audio");
+                 return;
+             }
+@@ -2329,9 +2379,10 @@
+ 
+             stamp_input(); // frame queued: /live can tell idle from stalled
+             const int input_index = ++msg_counter;
+-            std::string audio_path = TempMediaFiles::write_audio_wav(
++            std::string audio_path;
++            if (!image_only) audio_path = TempMediaFiles::write_audio_wav(
+                 parsed_input.audio_b64, temp_dir, input_index);
+-            if (audio_path.empty()) {
++            if (!image_only && audio_path.empty()) {
+                 fail_fast(session_id, "audio_decode_failed");
+                 return;
+             }
+@@ -2340,12 +2391,12 @@
+                 image_path = TempMediaFiles::write_image_jpeg(
+                     parsed_input.video_frames_b64[0], temp_dir, input_index);
+                 if (image_path.empty()) {
+-                    fs::remove(audio_path);
++                    if (!audio_path.empty()) fs::remove(audio_path);
+                     fail_fast(session_id, "video_decode_failed");
+                     return;
+                 }
+             }
+-            retained_media_files.push_back(audio_path);
++            if (!audio_path.empty()) retained_media_files.push_back(audio_path);
+             if (!image_path.empty()) {
+                 retained_media_files.push_back(image_path);
+             }
+@@ -2574,6 +2625,26 @@
+                     octx->params->n_predict = parsed_input.max_new_tokens;
+                 }
+                 octx->length_penalty = parsed_input.length_penalty;
++                octx->turn_think = parsed_input.enable_thinking;
++                octx->turn_top.clear();
++                octx->turn_cache_key.clear();
++                const auto & cfg = parsed_init.config;
++                octx->ta_budget = octx->turn_think && cfg.is_object()
++                    ? std::clamp(cfg.value("ta_budget",0),0,2048) : 0;
++                octx->ta_used = 0;
++                octx->ta_reason = octx->ta_budget > 0 ? "limit" : "off";
++                octx->ta_duration = 0;
++                octx->turn_trace = std::getenv("OMNI_CHAT_TRACE") || (cfg.is_object() && cfg.value("turn_trace", false));
++                octx->turn_linear = cfg.is_object() && cfg.value("turn_linear", false);
++                octx->turn_prefix = cfg.is_object() ? cfg.value("turn_prefix", std::string()) : std::string();
++
++                if (!octx->system_prompt_initialized && !parsed_input.use_tts_template &&
++                    cfg.is_object() && cfg.value("turn_cache",false) && last_user_msg &&
++                    last_user_msg->image_b64s.size()==1 && tmp_files.audio_path.empty() &&
++                    last_user_msg->video_b64s.empty() && parsed_input.max_slice_nums > 0) {
++                    octx->turn_cache_key = std::to_string(parsed_input.max_slice_nums) +
++                        (octx->turn_linear ? "L" : "C") + system_text + "\n" + last_user_msg->image_b64s.at(0);
++                }
+                 const bool prev_use_tts = octx->use_tts;
+                 octx->use_tts = parsed_input.use_tts_template;
+                 configure_turn_based_prompt(octx, parsed_input.use_tts_template, system_text);
+@@ -2745,9 +2816,15 @@
+             append_frame_metrics(metrics_csv, ++trace_seq, "speak", done_metrics);
+             // reason is a turn-completion reason (network §6.6); the listen
+             // decision is conveyed via the kind=listen delta above, not here.
+-            send_event(make_response_done(session_id, response_id, full_text,
+-                                          full_audio_b64, "turn_end",
+-                                          done_metrics));
++            auto reply = make_response_done(session_id, response_id, full_text,
++                                             full_audio_b64, "turn_end", done_metrics);
++            reply["ta_used"] = octx->ta_used;
++            reply["ta_reason"] = octx->ta_reason;
++            reply["ta_duration"] = octx->ta_duration;
++            if (octx->turn_trace) {
++                for (const auto & s : octx->turn_top) reply["logits"].push_back(json::parse(s));
++            }
++            send_event(reply);
+ 
+         } else {
+             // ================================================================

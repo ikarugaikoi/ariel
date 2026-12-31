@@ -1,87 +1,61 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AppKit
 import Combine
 import MiniSkydiveKit
+import ServiceManagement
 import SwiftUI
-
-/// Borderless, draggable, non-activating floating NSPanel hosting the MiniSkydive Companion Bar.
-final class FloatingBarPanel: NSPanel {
-    override var canBecomeKey: Bool { true }
-    override var canBecomeMain: Bool { false }
-
-    init(contentRect: NSRect) {
-        super.init(
-            contentRect: contentRect,
-            styleMask: [.borderless, .nonactivatingPanel],
-            backing: .buffered,
-            defer: false
-        )
-        level = .floating
-        sharingType = .readOnly
-        isOpaque = false
-        backgroundColor = .clear
-        hasShadow = false
-        hidesOnDeactivate = false
-        isReleasedWhenClosed = false
-        collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
-    }
-}
 
 @MainActor
 final class MiniSkydiveAppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
-    private static let floatingBarOriginKey = "ms.floatingBarOrigin"
-    private static let collapsedBarSize = NSSize(width: 596, height: 86)
     private let vm = MiniSkydiveViewModel()
     private var statusItem: NSStatusItem?
-    private var statusMenu: NSMenu?
-    private var floatingPanel: FloatingBarPanel?
-    private var floatingBarOrigin: NSPoint?
+    private var ball: BallPanelController?
     private var settingsWindow: NSWindow?
     private var historyWindow: NSWindow?
+    private var commandsWindow: NSWindow?
     private var editKeyMonitor: Any?
     private var cancellables = Set<AnyCancellable>()
 
+    private var terminationSignal: DispatchSourceSignal?
+
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // `kill` and logout tools should end like a normal quit: microphone closed first.
+        signal(SIGTERM, SIG_IGN)
+        let term = DispatchSource.makeSignalSource(signal: SIGTERM, queue: .main)
+        term.setEventHandler { NSApp.terminate(nil) }
+        term.resume()
+        terminationSignal = term
         NSApp.setActivationPolicy(.accessory)
         setupMainMenu()
         installEditShortcutMonitor()
         setupMenuBar()
-        setupFloatingPanel()
+        setupBall()
 
-        vm.overlay.floatingBarWindow = floatingPanel
-        vm.onToggleBarRequested = { [weak self] in
-            self?.toggleFloatingPanel(focus: true)
+        vm.overlay.ball = ball?.panel
+        vm.onToggleBall = { [weak self] in self?.ball?.toggle() }
+        // The ball stays within reach above the canvas while the user draws.
+        vm.overlay.onDrawing = { [weak self] drawing in
+            self?.ball?.panel.level = drawing ? NSWindow.Level(rawValue: NSWindow.Level.screenSaver.rawValue + 1) : .floating
         }
 
-        // Keep the floating bar clickable above the full-screen Metal ink canvas during drawing.
-        vm.overlay.model.$drawModeActive
+        vm.$working
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] drawing in
-                self?.floatingPanel?.level = drawing
-                    ? NSWindow.Level(rawValue: NSWindow.Level.screenSaver.rawValue + 1)
-                    : .floating
-            }
-            .store(in: &cancellables)
-
-        // Reflect active/idle state on menu bar accessibility label
-        vm.$phase
-            .receive(on: DispatchQueue.main)
-            .sink { [weak self] phase in
-                self?.statusItem?.button?.setAccessibilityLabel(
-                    phase == .idle ? "MiniSkydive" : "MiniSkydive, \(phase.displayTitle)"
-                )
-            }
+            .sink { [weak self] working in self?.statusItem?.button?.setAccessibilityLabel(working ? "Ariel，操作中" : "Ariel") }
             .store(in: &cancellables)
 
         NotificationCenter.default.publisher(for: NSApplication.didChangeScreenParametersNotification)
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] _ in self?.fitFloatingPanelToDisplays() }
+            .sink { [weak self] _ in
+                self?.ball?.displaysChanged()
+                self?.vm.objectWillChange.send()  // the settings list the displays
+            }
             .store(in: &cancellables)
 
         vm.startApp()
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        showFloatingPanel(focus: true)
+        ball?.show(focus: true)
         return true
     }
 
@@ -104,23 +78,23 @@ final class MiniSkydiveAppDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
         let appMenuItem = NSMenuItem()
         mainMenu.addItem(appMenuItem)
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: String(localized: "Settings…"), action: #selector(menuOpenSettings), keyEquivalent: ",")
+        appMenu.addItem(withTitle: "设置…", action: #selector(menuOpenSettings), keyEquivalent: ",")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: String(localized: "Quit MiniSkydive"), action: #selector(menuQuit), keyEquivalent: "q")
+        appMenu.addItem(withTitle: "退出 Ariel", action: #selector(menuQuit), keyEquivalent: "q")
         appMenuItem.submenu = appMenu
 
         let editMenuItem = NSMenuItem()
         mainMenu.addItem(editMenuItem)
-        let editMenu = NSMenu(title: String(localized: "Edit"))
-        editMenu.addItem(withTitle: String(localized: "Undo"), action: Selector(("undo:")), keyEquivalent: "z")
-        let redo = NSMenuItem(title: String(localized: "Redo"), action: Selector(("redo:")), keyEquivalent: "Z")
+        let editMenu = NSMenu(title: "编辑")
+        editMenu.addItem(withTitle: "撤销", action: Selector(("undo:")), keyEquivalent: "z")
+        let redo = NSMenuItem(title: "重做", action: Selector(("redo:")), keyEquivalent: "Z")
         redo.keyEquivalentModifierMask = [.command, .shift]
         editMenu.addItem(redo)
         editMenu.addItem(.separator())
-        editMenu.addItem(withTitle: String(localized: "Cut"), action: #selector(NSText.cut(_:)), keyEquivalent: "x")
-        editMenu.addItem(withTitle: String(localized: "Copy"), action: #selector(NSText.copy(_:)), keyEquivalent: "c")
-        editMenu.addItem(withTitle: String(localized: "Paste"), action: #selector(NSText.paste(_:)), keyEquivalent: "v")
-        editMenu.addItem(withTitle: String(localized: "Select All"), action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
+        editMenu.addItem(withTitle: "剪切", action: #selector(NSText.cut(_:)), keyEquivalent: "x")
+        editMenu.addItem(withTitle: "复制", action: #selector(NSText.copy(_:)), keyEquivalent: "c")
+        editMenu.addItem(withTitle: "粘贴", action: #selector(NSText.paste(_:)), keyEquivalent: "v")
+        editMenu.addItem(withTitle: "全选", action: #selector(NSText.selectAll(_:)), keyEquivalent: "a")
         editMenuItem.submenu = editMenu
 
         NSApp.mainMenu = mainMenu
@@ -168,212 +142,161 @@ final class MiniSkydiveAppDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
 
     private func setupMenuBar() {
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        if let btn = item.button {
-            if let img = loadBrandMenuIcon() {
-                btn.image = img
-            } else {
-                btn.image = NSImage(systemSymbolName: "waveform.circle.fill", accessibilityDescription: "MiniSkydive")
-            }
-            btn.target = self
-            btn.action = #selector(statusItemClicked(_:))
-            btn.sendAction(on: [.leftMouseUp, .rightMouseUp])
-            btn.setAccessibilityLabel("MiniSkydive")
-        }
+        let icon = Bundle.main.url(forResource: "BrandMark", withExtension: "png").flatMap(NSImage.init(contentsOf:))
+        icon?.size = NSSize(width: 18, height: 18)
+        item.button?.image = icon ?? NSImage(systemSymbolName: "waveform.circle.fill", accessibilityDescription: "Ariel")
+        item.button?.setAccessibilityLabel("Ariel")
 
         let menu = NSMenu()
         menu.delegate = self
-        let toggleBar = NSMenuItem(title: String(localized: "Show / Hide Floating Bar"), action: #selector(menuToggleBar), keyEquivalent: "")
-        toggleBar.target = self
-        menu.addItem(toggleBar)
-
-        let toggleLive = NSMenuItem(title: String(localized: "Toggle Live Voice"), action: #selector(menuToggleLive), keyEquivalent: "")
-        toggleLive.target = self
-        menu.addItem(toggleLive)
-
-        let toggleDraw = NSMenuItem(title: String(localized: "Draw on Screen"), action: #selector(menuToggleDraw), keyEquivalent: "")
-        toggleDraw.target = self
-        menu.addItem(toggleDraw)
-
+        @discardableResult func add(_ title: String, _ action: Selector?, key: String = "", tag: Int = 0, to menu: NSMenu = menu) -> NSMenuItem {
+            let new = NSMenuItem(title: title, action: action, keyEquivalent: key)
+            (new.target, new.tag) = (self, tag)
+            menu.addItem(new)
+            return new
+        }
+        add("", #selector(menuToggleBar))  // these three are named when the menu opens, with their shortcuts
+        add("", #selector(menuToggleLive))
+        add("", #selector(menuToggleDraw))
+        add("每秒看屏幕", nil).submenu = looksMenu
+        for n in ScreenCaptureEngine.lookChoices { add("\(n) 次\([60: "（反应最快）", 8: "（最省电）"][n] ?? "")", #selector(menuSetLooks), tag: n, to: looksMenu) }
+        showLooks()
         menu.addItem(.separator())
-
-        let settingsItem = NSMenuItem(title: String(localized: "Settings & API…"), action: #selector(menuOpenSettings), keyEquivalent: ",")
-        settingsItem.target = self
-        menu.addItem(settingsItem)
-
-        let historyItem = NSMenuItem(title: String(localized: "Task History…"), action: #selector(menuOpenHistory), keyEquivalent: "")
-        historyItem.target = self
-        menu.addItem(historyItem)
-
+        add("设置与 API…", #selector(menuOpenSettings), key: ",")
+        for n in 0..<2 { add("", #selector(menuSetModel), tag: n).indentationLevel = 1 }  // and these too: the user's own model, and the one of a service
+        add("我的命令…", #selector(menuOpenCommands))
+        add("开机自动启动", #selector(menuToggleLogin))
+        add("任务历史…", #selector(menuOpenHistory))
         menu.addItem(.separator())
-
-        let quitItem = NSMenuItem(title: String(localized: "Quit MiniSkydive"), action: #selector(menuQuit), keyEquivalent: "q")
-        quitItem.target = self
-        menu.addItem(quitItem)
-
-        self.statusMenu = menu
+        add("退出 Ariel", #selector(menuQuit), key: "q")
         item.menu = menu
-        self.statusItem = item
+        statusItem = item
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
-        let shortcuts: [(Selector, String, GlobalHotkeyAction)] = [
-            (#selector(menuToggleBar), String(localized: "Show / Hide Floating Bar"), .toggleBar),
-            (#selector(menuToggleLive), String(localized: "Toggle Live Voice"), .toggleVoice),
-            (#selector(menuToggleDraw), String(localized: "Draw on Screen"), .toggleDraw),
-        ]
-        for (selector, title, action) in shortcuts {
+        menu.items.first { $0.action == #selector(menuToggleLogin) }?.state = LoginItem.isOn ? .on : .off
+        for (selector, title, action) in [(#selector(menuToggleBar), "显示／隐藏悬浮条", GlobalHotkeyAction.toggleBar), (#selector(menuToggleLive), "开启／暂停实时语音", .toggleVoice),
+                                          (#selector(menuToggleDraw), "屏幕标注", .toggleDraw)] {
             menu.items.first { $0.action == selector }?.title = "\(title) (\(vm.shortcut(for: action).displayName))"
         }
-    }
-
-    @objc private func statusItemClicked(_ sender: NSStatusBarButton) {
-        toggleFloatingPanel(focus: true)
-    }
-
-    private func loadBrandMenuIcon() -> NSImage? {
-        if let url = Bundle.main.url(forResource: "BrandMark", withExtension: "png"),
-           let img = NSImage(contentsOf: url) {
-            img.size = NSSize(width: 18, height: 18)
-            return img
+        showModel(in: menu)
+        Task {
+            await vm.sync()  // scripts/switch_brain.sh may have changed it meanwhile
+            showModel(in: menu)
         }
-        return nil
     }
 
-    private func setupFloatingPanel() {
-        let size = Self.collapsedBarSize
-        let saved = UserDefaults.standard.string(forKey: Self.floatingBarOriginKey).map(NSPointFromString)
-        let rect = NSRect(origin: fittedOrigin(saved, size: size), size: size)
-        floatingBarOrigin = rect.origin
-        let panel = FloatingBarPanel(contentRect: rect)
+    /// The one in use is the one the brain says it uses, not what stands in a file.
+    private func showModel(in menu: NSMenu) {
+        let models = vm.models
+        for choice in menu.items where choice.action == #selector(menuSetModel) {
+            choice.title = vm.title(of: models[choice.tag])
+            choice.state = vm.applied?.llm.isSame(as: models[choice.tag]) == true ? .on : .off
+        }
+    }
 
-        let contentView = FloatingCompanionView(
+    private func setupBall() {
+        let ball = BallPanelController(
             vm: vm,
             openSettings: { [weak self] in self?.openSettingsWindow() },
-            openHistory: { [weak self] in self?.openHistoryWindow() },
-            onHeightChange: { [weak self] newHeight in
-                self?.resizeFloatingPanel(toHeight: newHeight)
-            },
-            onMove: { [weak self] origin in self?.saveFloatingBarOrigin(origin) }
+            openHistory: { [weak self] in self?.openHistoryWindow() }
         )
-        let hostView = NSHostingView(rootView: contentView)
-        hostView.frame = NSRect(origin: .zero, size: rect.size)
-        hostView.autoresizingMask = [.width, .height]
-        hostView.wantsLayer = true
-        hostView.layer?.backgroundColor = NSColor.clear.cgColor
-        panel.contentView = hostView
-        panel.setFrame(rect, display: true)
-        self.floatingPanel = panel
-        panel.orderFrontRegardless()
-    }
-
-    private func saveFloatingBarOrigin(_ origin: NSPoint) {
-        let fitted = fittedOrigin(origin, size: Self.collapsedBarSize)
-        floatingBarOrigin = fitted
-        UserDefaults.standard.set(NSStringFromPoint(fitted), forKey: Self.floatingBarOriginKey)
-        fitFloatingPanelToDisplays()
-    }
-
-    private func fittedOrigin(_ origin: NSPoint?, size: NSSize) -> NSPoint {
-        let primary = (NSScreen.main ?? NSScreen.screens.first)?.visibleFrame
-            ?? NSRect(x: 0, y: 0, width: 1440, height: 900)
-        return FloatingBarPlacement.origin(
-            for: origin, size: size, primary: primary, displays: NSScreen.screens.map(\.visibleFrame),
-            anchorSize: Self.collapsedBarSize
-        )
-    }
-
-    private func fitFloatingPanelToDisplays() {
-        guard let panel = floatingPanel else { return }
-        let frame = panel.frame
-        let anchor = fittedOrigin(floatingBarOrigin ?? frame.origin, size: Self.collapsedBarSize)
-        floatingBarOrigin = anchor
-        let origin = fittedOrigin(anchor, size: frame.size)
-        if origin != frame.origin { panel.setFrameOrigin(origin) }
-    }
-
-    private func resizeFloatingPanel(toHeight targetHeight: CGFloat) {
-        guard let panel = floatingPanel else { return }
-        let clamped = max(82, min(680, ceil(targetHeight)))
-        var frame = panel.frame
-        let widthChanged = abs(frame.size.width - Self.collapsedBarSize.width) > 1
-        guard widthChanged || abs(frame.size.height - clamped) > 1 else { return }
-        // Let drawers grow above the saved bar position, while keeping them on-screen.
-        frame.size.width = Self.collapsedBarSize.width
-        frame.size.height = clamped
-        frame.origin = fittedOrigin(floatingBarOrigin ?? frame.origin, size: frame.size)
-        panel.setFrame(frame, display: true, animate: false)
-    }
-
-    func showFloatingPanel(focus: Bool = false) {
-        guard let panel = floatingPanel else { return }
-        panel.orderFrontRegardless()
-        if focus {
-            panel.makeKey()
-        }
-    }
-
-    func toggleFloatingPanel(focus: Bool = false) {
-        guard let panel = floatingPanel else { return }
-        if panel.isVisible {
-            panel.orderOut(nil)
-        } else {
-            showFloatingPanel(focus: focus)
-        }
+        self.ball = ball
+        vm.onReleaseKeyboard = { [weak ball] in ball?.releaseKeyboard() }
+        ball.show()
     }
 
     func openSettingsWindow() {
-        if let win = settingsWindow {
-            win.makeKeyAndOrderFront(nil)
-            NSApp.activate(ignoringOtherApps: true)
-            return
-        }
-        let win = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 680, height: 500),
-            styleMask: [.titled, .closable, .miniaturizable],
-            backing: .buffered,
-            defer: false
-        )
-        win.title = String(localized: "MiniSkydive Settings")
-        win.isReleasedWhenClosed = false
-        win.center()
-        win.contentView = NSHostingView(rootView: SettingsWindowView(vm: vm))
-        win.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
-        self.settingsWindow = win
+        settingsWindow = settingsWindow ?? window("Ariel 设置", 680, 500, .miniaturizable, SettingsWindowView(vm: vm))
+        settingsWindow.map(bringForward)
+    }
+
+    func openCommandsWindow() {
+        commandsWindow = commandsWindow ?? window("Ariel · 我的命令", 680, 380, .resizable, CommandsWindowView())
+        commandsWindow.map(bringForward)
     }
 
     func openHistoryWindow() {
-        if let win = historyWindow {
-            win.makeKeyAndOrderFront(nil)
-            NSApp.activate(ignoringOtherApps: true)
-            return
-        }
-        let win = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 540, height: 480),
-            styleMask: [.titled, .closable, .resizable],
-            backing: .buffered,
-            defer: false
-        )
-        win.title = String(localized: "MiniSkydive Task History")
-        win.isReleasedWhenClosed = false
-        win.center()
-        win.contentView = NSHostingView(rootView: HistoryWindowView(vm: vm))
-        win.makeKeyAndOrderFront(nil)
-        NSApp.activate(ignoringOtherApps: true)
-        self.historyWindow = win
+        historyWindow = historyWindow ?? window("Ariel 任务历史", 540, 480, .resizable, HistoryWindowView(vm: vm))
+        historyWindow.map(bringForward)
     }
 
-    @objc private func menuToggleBar() { toggleFloatingPanel(focus: true) }
+    private func window(_ title: String, _ width: CGFloat, _ height: CGFloat, _ style: NSWindow.StyleMask, _ content: some View) -> NSWindow {
+        let new = NSWindow(contentRect: NSRect(x: 0, y: 0, width: width, height: height), styleMask: [.titled, .closable, style], backing: .buffered, defer: false)
+        new.title = title
+        new.isReleasedWhenClosed = false
+        new.center()
+        new.contentView = NSHostingView(rootView: content)
+        return new
+    }
+
+    private func bringForward(_ window: NSWindow) {
+        window.makeKeyAndOrderFront(nil)
+        NSApp.activate(ignoringOtherApps: true)
+    }
+
+    /// How often the screen is looked at; remembered for the next start.
+    private let looksMenu = NSMenu()
+    private static let looksKey = "ms.looksPerSecond"
+
+    private func showLooks() {
+        let saved = UserDefaults.standard.integer(forKey: Self.looksKey)
+        let now = ScreenCaptureEngine.lookChoices.contains(saved) ? saved : 60
+        for choice in looksMenu.items { choice.state = choice.tag == now ? .on : .off }
+        vm.session.screenCapture.updateLooksPerSecond(now)
+    }
+
+    @objc private func menuSetLooks(_ sender: NSMenuItem) {
+        UserDefaults.standard.set(sender.tag, forKey: Self.looksKey)
+        showLooks()
+    }
+
+    /// One click changes the model that thinks for Ariel, at once and for the next start.
+    @objc private func menuSetModel(_ sender: NSMenuItem) {
+        if vm.models.indices.contains(sender.tag) { vm.think(with: vm.models[sender.tag]) }
+    }
+
+    @objc private func menuToggleLogin() {
+        if let problem = LoginItem.set(!LoginItem.isOn) { vm.overlay.showCaption(problem, ttlMs: 3500) }
+    }
+
+    @objc private func menuToggleBar() { ball?.toggle() }
     @objc private func menuToggleLive() { vm.toggleLive() }
-    @objc private func menuToggleDraw() { vm.overlay.toggleDrawMode() }
+    @objc private func menuToggleDraw() { vm.overlay.toggleDrawing() }
     @objc private func menuOpenSettings() { openSettingsWindow() }
+    @objc private func menuOpenCommands() { openCommandsWindow() }
     @objc private func menuOpenHistory() { openHistoryWindow() }
     @objc private func menuQuit() { NSApp.terminate(nil) }
 }
 
+/// Ariel opens when the user logs in. macOS keeps the list (System Settings > General > Login Items), so nothing is
+/// saved here and a change made there shows here too.
+@MainActor
+enum LoginItem {
+    static var isOn: Bool { SMAppService.mainApp.status == .enabled }
+
+    /// What to tell the user if it did not work.
+    static func set(_ on: Bool) -> String? {
+        var reason = ""
+        do {
+            if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
+        } catch { reason = error.localizedDescription }
+        if on, SMAppService.mainApp.status == .requiresApproval {
+            SMAppService.openSystemSettingsLoginItems()
+            return "请在刚打开的列表里允许 Ariel"
+        }
+        return isOn == on ? nil : "没改成。\(reason)"
+    }
+}
+
 @main
 struct MiniSkydiveEntrypoint {
-    static func main() {
+    @MainActor static func main() {
+#if DEBUG
+        if CommandLine.arguments.count == 3, CommandLine.arguments[1] == "--render-previews" {
+            return BallPreviews.render(to: URL(fileURLWithPath: CommandLine.arguments[2]))
+        }
+#endif
         let app = NSApplication.shared
         let delegate = MiniSkydiveAppDelegate()
         app.delegate = delegate

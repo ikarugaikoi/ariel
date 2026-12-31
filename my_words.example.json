@@ -1,0 +1,55 @@
+{
+ "听写纠错（左边是正则，不分大小写；右边是正确写法）": {
+  "\\b(?:cloud|claud|clod|crowd|clode)\\s*(?:code|god|cod|coat|co)\\b": "Claude Code",
+  "\\bhugging\\s*(?:phase|fase)\\b": "Hugging Face",
+  "\\bgit\\s*(?:hop|hob)\\b": "GitHub",
+  "(这个|那个|新|新建一?个|当前|上一个|下一个|刚才的?|的)绘画(?=的标题|的名字|名字|标题|里|列表|归档|置顶|吧|。|$)": "\\1会话",
+  "\\bmini\\s*sky\\s*dive\\b": "MiniSkydive"
+ },
+ "应用别名（左边是你说的，右边是 Mac 上的应用名）": {
+  "claude": "Claude",
+  "claude code": "Claude",
+  "codex": "ChatGPT",
+  "chatgpt": "ChatGPT",
+  "ppt": "Microsoft PowerPoint",
+  "powerpoint": "Microsoft PowerPoint",
+  "word": "Microsoft Word",
+  "excel": "Microsoft Excel"
+ },
+ "热词（常说的名字，听写时会优先认）": [
+  "Ariel",
+  "Claude",
+  "Claude Code",
+  "Codex",
+  "ChatGPT",
+  "GitHub",
+  "Safari",
+  "程序坞"
+ ],
+ "只给快速字幕用的纠错（准的那个模型不需要）": {
+  "(?<!google )(?<!i)\\b(?:cloud|claud|clode)\\b(?!\\s*(?:storage|drive|flare))": "Claude",
+  "\\bcode\\s*(?:ex|x|eax|eex|ax|base)\\b|\\bcodecs\\b": "Codex"
+ },
+ "它的名字（第一个是正名，其余是可能听错的写法；只在句首句尾叫它时才算）": [
+  "Ariel",
+  "艾瑞尔",
+  "艾瑞儿",
+  "爱瑞尔",
+  "爱丽儿",
+  "艾丽儿",
+  "艾莉尔",
+  "艾丽尔",
+  "阿瑞尔",
+  "阿里尔",
+  "aerial",
+  "arial",
+  "ariell",
+  "arriel",
+  "ariiel",
+  "eriel",
+  "airel",
+  "アリエル",
+  "エアリエル",
+  "エリアル"
+ ]
+}

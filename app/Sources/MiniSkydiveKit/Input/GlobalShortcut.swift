@@ -1,3 +1,4 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AppKit
 import Carbon.HIToolbox
 
@@ -9,7 +10,8 @@ public enum GlobalHotkeyAction: UInt32, CaseIterable, Codable {
     public var defaultShortcut: GlobalShortcut {
         switch self {
         case .toggleVoice: return GlobalShortcut(keyCode: kVK_Space, modifiers: controlKey, key: "Space")
-        case .toggleBar: return GlobalShortcut(keyCode: kVK_Space, modifiers: optionKey, key: "Space")
+        // Option-Space belongs to other launchers (ChatGPT); it kept hiding the ball by accident.
+        case .toggleBar: return GlobalShortcut(keyCode: kVK_Space, modifiers: controlKey | optionKey, key: "Space")
         case .toggleDraw: return GlobalShortcut(keyCode: kVK_ANSI_D, modifiers: optionKey, key: "D")
         }
     }

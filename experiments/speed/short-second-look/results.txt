@@ -1,0 +1,6 @@
+set A as it is: first guess 127, after the look 131 of 140, no box 1, 0.472s, 46 tokens
+set A numbers only: first guess 127, after the look 127 of 140, no box 2, 0.286s, 20 tokens
+set A short JSON: first guess 127, after the look 120 of 140, no box 0, 0.286s, 19 tokens
+set B as it is: first guess 151, after the look 161 of 172, no box 0, 0.716s, 46 tokens
+set B numbers only: first guess 151, after the look 154 of 172, no box 0, 0.184s, 19 tokens
+set B short JSON: first guess 151, after the look 155 of 172, no box 0, 0.151s, 20 tokens

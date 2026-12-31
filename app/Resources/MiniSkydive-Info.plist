@@ -3,19 +3,19 @@
 <plist version="1.0">
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
+	<string>zh-Hans</string>
 	<key>CFBundleDisplayName</key>
-	<string>MiniSkydive</string>
+	<string>Ariel</string>
 	<key>CFBundleExecutable</key>
-	<string>MiniSkydive</string>
+	<string>Ariel</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>ai.miniskydive.app</string>
+	<string>io.github.ikarugaikoi.ariel</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>MiniSkydive</string>
+	<string>Ariel</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -25,7 +25,7 @@
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.productivity</string>
 	<key>LSMinimumSystemVersion</key>
-	<string>13.0</string>
+	<string>14.0</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSHighResolutionCapable</key>
@@ -33,14 +33,18 @@
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>MiniSkydive observes your screen so it can understand your visual context and verify actions.</string>
+	<string>Ariel observes your screen so it can understand your visual context and verify actions.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>MiniSkydive listens to your voice so you can speak naturally and trigger desktop actions.</string>
+	<string>Ariel listens to your voice so you can speak naturally and trigger desktop actions.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Your own commands may talk to other computers at home, such as waking one, and Ariel can use a model that runs on one of them.</string>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>MiniSkydive uses Apple Events to launch and coordinate apps on your Mac.</string>
+	<string>Ariel uses Apple Events to launch and coordinate apps on your Mac.</string>
 	<key>NSAccessibilityUsageDescription</key>
-	<string>MiniSkydive uses Accessibility to click, type, and draw on macOS while stopping immediately when you take over.</string>
+	<string>Ariel uses Accessibility to click, type, and draw on macOS while stopping immediately when you take over.</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Apache-2.0 License</string>
+	<key>CFBundleIconName</key>
+	<string>Ariel</string>
 </dict>
 </plist>

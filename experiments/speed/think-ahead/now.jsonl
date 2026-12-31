@@ -1,0 +1,357 @@
+{"run": "four at once", "set": "set4", "id": "w01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 5.96, "act": 2.21, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.8, "act": 2.7, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w05", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.75, "act": 2.69, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w10", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.61, "act": 2.01, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w12", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 2.77, "act": 1.92, "draft_right": true}, {"sentence": 2, "s": 2.93, "act": 1.75, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w20", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.49, "act": 0.92, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w22", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 16.04, "act": 5.64, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w24", "ok": false, "steps": 5, "R": [{"sentence": 1, "s": 9.350000000000001, "act": 2.08, "draft_right": false}, {"sentence": 2, "s": 6.0, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w26", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 9.06, "act": 3.42, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w30", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.78, "act": 2.43, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w32", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.98, "act": 2.57, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w34", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 9.39, "act": 1.88, "draft_right": false}, {"sentence": 2, "s": 2.08, "act": null, "draft_right": true}, {"sentence": 3, "s": 11.799999999999999, "act": 7.26, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w36", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.71, "act": 2.36, "draft_right": true}, {"sentence": 2, "s": 6.42, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w41", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.37, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w43", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 1.9, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w50", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 5.42, "act": 3.02, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6a", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.6, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6c", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.97, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6e", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.65, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6g", "ok": false, "steps": 1, "R": [{"sentence": 1, "s": 3.68, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w6i", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.05, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w6k", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.91, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w70", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 4.82, "act": 2.22, "draft_right": true}, {"sentence": 2, "s": 1.14, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.83, "act": 1.47, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w04", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.64, "act": 2.11, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w06", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.51, "act": 2.86, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w11", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 4.85, "act": 2.07, "draft_right": true}, {"sentence": 2, "s": 3.52, "act": 2.02, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w13", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 3.85, "act": 2.82, "draft_right": true}, {"sentence": 2, "s": 2.34, "act": 1.56, "draft_right": true}, {"sentence": 3, "s": 3.05, "act": 1.85, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w21", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 11.6, "act": 4.77, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w23", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 10.35, "act": 3.36, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w25", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 4.28, "act": 3.33, "draft_right": false}, {"sentence": 2, "s": 6.86, "act": 2.87, "draft_right": true}, {"sentence": 3, "s": 33.11, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w27", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 3.81, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w31", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.3, "act": 2.36, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w33", "ok": false, "steps": 3, "R": [{"sentence": 1, "s": 3.79, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w35", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 9.44, "act": 3.12, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w40", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 5.91, "act": 3.54, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w42", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 5.5, "act": 3.66, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w44", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 0.45, "act": null, "draft_right": true}, {"sentence": 2, "s": 0.5, "act": null, "draft_right": true}, {"sentence": 3, "s": 1.5, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w51", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.47, "act": 1.33, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6b", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.05, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6d", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.8, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6f", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.36, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6h", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.81, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w6j", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.46, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set4", "id": "w6l", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.37, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set4", "id": "w71", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.23, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "v01", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 3.66, "act": 2.62, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "v03", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.55, "act": 1.29, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "v05", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 14.43, "act": 2.57, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "v07", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.6, "act": 3.01, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "x02", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 7.53, "act": 2.4, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "x04", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 8.719999999999999, "act": 2.36, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "x06", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 12.6, "act": 3.42, "draft_right": false}]}
+{"run": "four at once", "set": "set5", "id": "x08", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 8.78, "act": 3.22, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "y02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 7.26, "act": 5.59, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "y04", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 9.92, "act": 2.43, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "z01", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 8.39, "act": 2.51, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "z03", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.56, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "z05", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 21.33, "act": 3.82, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "n01", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.88, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "n03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.93, "act": 3.38, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "n05", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 4.48, "act": 3.24, "draft_right": true}, {"sentence": 2, "s": 3.35, "act": 2.06, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "m01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 9.76, "act": 4.25, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "m03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.37, "act": 0.78, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "s01", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 3.76, "act": 2.32, "draft_right": true}, {"sentence": 2, "s": 3.9, "act": 2.32, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "s03", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.09, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "s05", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.06, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "v02", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.7, "act": 1.47, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "v04", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 8.57, "act": 5.27, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "v06", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.43, "act": 1.67, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "x01", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 8.69, "act": 2.46, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "x03", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 8.62, "act": 2.71, "draft_right": true}, {"sentence": 2, "s": 2.35, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "x05", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.57, "act": 1.68, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "x07", "ok": false, "steps": 4, "R": [{"sentence": 1, "s": 9.75, "act": 2.28, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "y01", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 14.58, "act": 4.16, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "y03", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.31, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set5", "id": "y05", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 5.72, "act": 2.34, "draft_right": true}, {"sentence": 2, "s": 2.48, "act": 1.67, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "z02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 7.58, "act": 4.97, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "z04", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.77, "act": 2.28, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "z06", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 1.84, "act": null, "draft_right": true}, {"sentence": 2, "s": 15.62, "act": 6.06, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "n02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.45, "act": 3.21, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "n04", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.07, "act": 3.17, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "n06", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 3.66, "act": 1.71, "draft_right": false}]}
+{"run": "four at once", "set": "set5", "id": "m02", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.56, "act": 1.91, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "m04", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.64, "act": 2.26, "draft_right": true}]}
+{"run": "four at once", "set": "set5", "id": "s02", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.3, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set5", "id": "s04", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 3.97, "act": 1.95, "draft_right": true}, {"sentence": 2, "s": 3.71, "act": 2.63, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "A1", "ok": true, "steps": 10, "R": [{"sentence": 1, "s": 0.41, "act": 0.37, "draft_right": true}, {"sentence": 2, "s": 3.49, "act": 1.96, "draft_right": true}, {"sentence": 3, "s": 7.2, "act": 2.61, "draft_right": true}, {"sentence": 4, "s": 1.74, "act": null, "draft_right": true}, {"sentence": 5, "s": 5.07, "act": 3.38, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "A3", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 3.88, "act": 2.36, "draft_right": true}, {"sentence": 2, "s": 1.15, "act": null, "draft_right": true}, {"sentence": 3, "s": 2.98, "act": 1.76, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "A5", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 2.6, "act": 2.04, "draft_right": true}, {"sentence": 2, "s": 4.74, "act": 2.8, "draft_right": false}, {"sentence": 3, "s": 5.99, "act": 2.88, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "A7", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 7.35, "act": 2.14, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "B2", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 1.71, "act": null, "draft_right": true}, {"sentence": 2, "s": 8.03, "act": 4.24, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "B4", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 4.56, "act": 3.4, "draft_right": true}, {"sentence": 2, "s": 9.7, "act": 2.12, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "C1", "ok": true, "steps": 12, "R": [{"sentence": 1, "s": 1.76, "act": null, "draft_right": true}, {"sentence": 2, "s": 20.15, "act": 9.17, "draft_right": true}, {"sentence": 3, "s": 11.46, "act": 4.8, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "C3", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 13.82, "act": 3.82, "draft_right": true}, {"sentence": 2, "s": 6.33, "act": 3.6, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "D1", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 4.43, "act": 2.49, "draft_right": true}, {"sentence": 2, "s": 5.84, "act": 2.55, "draft_right": true}, {"sentence": 3, "s": 2.93, "act": 1.93, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "D3", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 27.88, "act": 4.24, "draft_right": false}]}
+{"run": "four at once", "set": "set6", "id": "E1", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 8.18, "act": 4.38, "draft_right": true}, {"sentence": 2, "s": 6.72, "act": 1.88, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "E3", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 18.03, "act": 5.23, "draft_right": true}, {"sentence": 2, "s": 12.17, "act": 3.64, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "E5", "ok": true, "steps": 14, "R": [{"sentence": 1, "s": 5.46, "act": 3.59, "draft_right": true}, {"sentence": 2, "s": 45.47, "act": 5.56, "draft_right": true}, {"sentence": 3, "s": 5.1, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "F2", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.42, "act": 3.95, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "F4", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.72, "act": 2.4, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "G2", "ok": true, "steps": 14, "R": [{"sentence": 1, "s": 9.91, "act": 2.35, "draft_right": false}, {"sentence": 2, "s": 15.72, "act": 1.95, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "H2", "ok": true, "steps": 31, "R": [{"sentence": 1, "s": 36.98, "act": 3.23, "draft_right": true}, {"sentence": 2, "s": 37.03, "act": 4.27, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "H4", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 4.02, "act": 2.39, "draft_right": true}, {"sentence": 2, "s": 1.97, "act": 1.16, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "I1", "ok": false, "steps": 3, "R": [{"sentence": 1, "s": 7.84, "act": 2.18, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "I3", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.5, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "I5", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 2.35, "act": 1.5, "draft_right": false}, {"sentence": 2, "s": 3.01, "act": 1.81, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "A2", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 9.5, "act": 3.28, "draft_right": false}, {"sentence": 2, "s": 5.92, "act": 3.34, "draft_right": false}, {"sentence": 3, "s": 8.85, "act": 2.79, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "A4", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 8.87, "act": 1.99, "draft_right": true}, {"sentence": 2, "s": 1.46, "act": null, "draft_right": true}, {"sentence": 3, "s": 7.33, "act": 3.61, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "A6", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.98, "act": 2.11, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "B1", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 3.33, "act": 2.19, "draft_right": true}, {"sentence": 2, "s": 6.2, "act": 3.66, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "B3", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 9.14, "act": 3.78, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "B5", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 9.03, "act": 4.32, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "C2", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.81, "act": 3.49, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "C4", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.74, "act": 4.74, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "D2", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 23.34, "act": 4.91, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "D4", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 18.24, "act": 2.6, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "E2", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 4.35, "act": 2.29, "draft_right": true}, {"sentence": 2, "s": 1.68, "act": null, "draft_right": true}, {"sentence": 3, "s": 8.04, "act": 4.27, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "E4", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 15.25, "act": 6.16, "draft_right": false}]}
+{"run": "four at once", "set": "set6", "id": "F1", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 10.19, "act": null, "draft_right": true}, {"sentence": 2, "s": 3.24, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "F3", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 4.82, "act": 1.56, "draft_right": false}, {"sentence": 2, "s": 1.96, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "G1", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 12.69, "act": 5.85, "draft_right": true}, {"sentence": 2, "s": 8.4, "act": 4.18, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "H1", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.3, "act": 4.28, "draft_right": true}, {"sentence": 2, "s": 1.87, "act": null, "draft_right": true}, {"sentence": 3, "s": 1.24, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set6", "id": "H3", "ok": false, "steps": 0, "R": [{"sentence": 1, "s": 60.83, "act": 3.29, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "H5", "ok": false, "steps": 0, "R": [{"sentence": 1, "s": 61.03, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "I2", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 2.59, "act": null, "draft_right": true}, {"sentence": 2, "s": 2.32, "act": null, "draft_right": true}, {"sentence": 3, "s": 17.34, "act": 5.4, "draft_right": true}]}
+{"run": "four at once", "set": "set6", "id": "I4", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.45, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "m01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.87, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.54, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "m05", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.24, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "m07", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.11, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m09", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.04, "act": 3.21, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m11", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 1.59, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.62, "act": 2.21, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.74, "act": 1.96, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i05", "ok": false, "steps": 4, "R": [{"sentence": 1, "s": 8.08, "act": 2.7, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "i07", "ok": false, "steps": 4, "R": [{"sentence": 1, "s": 10.52, "act": 3.08, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i09", "ok": false, "steps": 7, "R": [{"sentence": 1, "s": 2.39, "act": null, "draft_right": true}, {"sentence": 2, "s": 10.11, "act": 1.38, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i11", "ok": false, "steps": 4, "R": [{"sentence": 1, "s": 9.65, "act": 1.93, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "i13", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.39, "act": 5.19, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "k01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.91, "act": 2.78, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "k03", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.56, "act": 1.37, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "k05", "ok": false, "steps": 5, "R": [{"sentence": 1, "s": 10.67, "act": 3.63, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "k07", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.43, "act": 2.61, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.69, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m04", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.44, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m06", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.25, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m08", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.87, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m10", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.42, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "m12", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.11, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.78, "act": 2.56, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i04", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.62, "act": 2.72, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i06", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 8.85, "act": 4.82, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "i08", "ok": false, "steps": 4, "R": [{"sentence": 1, "s": 7.6, "act": 2.87, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "i10", "ok": false, "steps": 6, "R": [{"sentence": 1, "s": 1.44, "act": null, "draft_right": true}, {"sentence": 2, "s": 10.0, "act": 3.43, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i12", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 3.58, "act": 2.06, "draft_right": false}, {"sentence": 2, "s": 7.68, "act": 3.25, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "i14", "ok": false, "steps": 4, "R": [{"sentence": 1, "s": 10.530000000000001, "act": 2.83, "draft_right": false}]}
+{"run": "four at once", "set": "set9", "id": "k02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 5.6, "act": 3.56, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "k04", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.56, "act": 2.43, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "k06", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 10.14, "act": 3.43, "draft_right": true}]}
+{"run": "four at once", "set": "set9", "id": "k08", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.4, "act": 2.65, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "a01", "ok": true, "steps": 26, "R": [{"sentence": 1, "s": 6.48, "act": 0.92, "draft_right": true}, {"sentence": 2, "s": 3.63, "act": 2.84, "draft_right": true}, {"sentence": 3, "s": 26.29, "act": 4.42, "draft_right": true}, {"sentence": 4, "s": 12.89, "act": 3.52, "draft_right": true}, {"sentence": 5, "s": 2.68, "act": 1.1, "draft_right": true}, {"sentence": 6, "s": 13.95, "act": 4.54, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "a03", "ok": true, "steps": 13, "R": [{"sentence": 1, "s": 2.12, "act": 1.03, "draft_right": true}, {"sentence": 2, "s": 2.0, "act": null, "draft_right": true}, {"sentence": 3, "s": 1.84, "act": null, "draft_right": true}, {"sentence": 4, "s": 9.04, "act": 4.38, "draft_right": true}, {"sentence": 5, "s": 19.28, "act": 5.62, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "a05", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 7.13, "act": 4.03, "draft_right": true}, {"sentence": 2, "s": 8.03, "act": 4.13, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "b01", "ok": false, "steps": 12, "R": [{"sentence": 1, "s": 3.88, "act": 2.76, "draft_right": true}, {"sentence": 2, "s": 7.78, "act": 1.49, "draft_right": true}, {"sentence": 3, "s": 8.74, "act": 3.36, "draft_right": true}, {"sentence": 4, "s": 3.36, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "b03", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 4.41, "act": 2.54, "draft_right": true}, {"sentence": 2, "s": 7.38, "act": 2.18, "draft_right": true}, {"sentence": 3, "s": 1.45, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "c01", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.26, "act": 4.08, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "c03", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 15.4, "act": 4.11, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "c05", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.81, "act": 2.97, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "c07", "ok": false, "steps": 0, "R": [{"sentence": 1, "s": 61.03, "act": 3.11, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "d02", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 13.86, "act": 2.76, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "d04", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.66, "act": 1.5, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "e02", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.28, "act": 3.66, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "e04", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.77, "act": 2.86, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "e06", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.4, "act": 3.11, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "f02", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 8.18, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "f04", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 9.3, "act": 5.95, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "f06", "ok": false, "steps": 1, "R": [{"sentence": 1, "s": 2.42, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "g02", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 8.28, "act": 3.87, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "g04", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 18.15, "act": 6.26, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "h01", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 13.35, "act": 3.09, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "h03", "ok": false, "steps": 5, "R": [{"sentence": 1, "s": 14.1, "act": 2.14, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "h05", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 8.41, "act": 4.51, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "i01", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.91, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "i03", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 21.06, "act": 4.57, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "i05", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 5.88, "act": 4.01, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "j01", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.78, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "j03", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.7, "act": 1.95, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "k01", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.26, "act": 1.81, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "k03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 5.36, "act": 3.37, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "l01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.69, "act": 2.23, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "l03", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.86, "act": 2.28, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "l05", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 6.78, "act": 0.79, "draft_right": true}, {"sentence": 2, "s": 6.65, "act": 2.85, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "l07", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 8.96, "act": 2.37, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "a02", "ok": true, "steps": 15, "R": [{"sentence": 1, "s": 6.4, "act": 1.93, "draft_right": false}, {"sentence": 2, "s": 2.92, "act": null, "draft_right": false}, {"sentence": 3, "s": 12.93, "act": 3.63, "draft_right": true}, {"sentence": 4, "s": 12.73, "act": 8.2, "draft_right": true}, {"sentence": 5, "s": 5.33, "act": 4.2, "draft_right": true}, {"sentence": 6, "s": 2.48, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "a04", "ok": true, "steps": 10, "R": [{"sentence": 1, "s": 4.05, "act": 3.18, "draft_right": true}, {"sentence": 2, "s": 4.6, "act": 2.94, "draft_right": true}, {"sentence": 3, "s": 5.56, "act": 4.41, "draft_right": true}, {"sentence": 4, "s": 7.01, "act": 4.29, "draft_right": true}, {"sentence": 5, "s": 1.1, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "a06", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 0.92, "act": null, "draft_right": true}, {"sentence": 2, "s": 11.71, "act": 8.95, "draft_right": true}, {"sentence": 3, "s": 19.85, "act": 6.7, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "b02", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 2.8, "act": null, "draft_right": true}, {"sentence": 2, "s": 8.85, "act": 3.83, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "b04", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 3.52, "act": 2.61, "draft_right": true}, {"sentence": 2, "s": 5.63, "act": 1.64, "draft_right": true}, {"sentence": 3, "s": 1.72, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "c02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.72, "act": 2.01, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "c04", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.52, "act": 2.73, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "c06", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.14, "act": 2.18, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "d01", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 8.21, "act": 2.83, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "d03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.57, "act": 2.24, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "e01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.84, "act": 3.84, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "e03", "ok": false, "steps": 6, "R": [{"sentence": 1, "s": 14.51, "act": 2.76, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "e05", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.72, "act": 2.82, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "f01", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 4.35, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "f03", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 12.05, "act": 3.04, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "f05", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 6.06, "act": 3.54, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "g01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 7.9, "act": 5.77, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "g03", "ok": true, "steps": 10, "R": [{"sentence": 1, "s": 28.03, "act": 4.8, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "g05", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.1, "act": null, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "h02", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 15.58, "act": 4.58, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "h04", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 7.59, "act": 3.2, "draft_right": false}, {"sentence": 2, "s": 4.11, "act": 2.96, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "h06", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 20.67, "act": 2.4, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "i02", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.33, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "i04", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 8.01, "act": 2.14, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "i06", "ok": true, "steps": 11, "R": [{"sentence": 1, "s": 28.24, "act": 5.26, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "j02", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.36, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "j04", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.36, "act": 0.36, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "k02", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 11.93, "act": 3.65, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "k04", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.8, "act": 2.97, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "l02", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 17.29, "act": 4.45, "draft_right": true}]}
+{"run": "four at once", "set": "set2", "id": "l04", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 21.76, "act": 1.77, "draft_right": false}]}
+{"run": "four at once", "set": "set2", "id": "l06", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 13.58, "act": 1.77, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1a0", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 7.33, "act": 2.51, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "1a2", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 12.26, "act": 1.26, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "1a4", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.77, "act": 1.72, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1b1", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 8.22, "act": 3.25, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1b3", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 18.36, "act": 2.93, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1c0", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 15.58, "act": 4.29, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "1c2", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 9.8, "act": 4.45, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1c4", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 9.68, "act": 3.46, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1d1", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.29, "act": 2.02, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "1d3", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 5.73, "act": 3.23, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1e0", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.68, "act": 1.64, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1e2", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 21.979999999999997, "act": 8.61, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1e4", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 7.08, "act": 2.25, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "202", "ok": true, "steps": 11, "R": [{"sentence": 1, "s": 29.9, "act": 4.59, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "204", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.33, "act": 3.59, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "206", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 10.68, "act": 3.76, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "301", "ok": false, "steps": 13, "R": [{"sentence": 1, "s": 6.93, "act": 3.1, "draft_right": true}, {"sentence": 2, "s": 3.42, "act": 1.86, "draft_right": true}, {"sentence": 3, "s": 16.6, "act": 2.71, "draft_right": true}, {"sentence": 4, "s": 6.65, "act": 4.08, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "303", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 6.23, "act": 2.27, "draft_right": false}, {"sentence": 2, "s": 3.64, "act": 2.3, "draft_right": true}, {"sentence": 3, "s": 3.27, "act": 1.61, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "305", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 3.18, "act": 2.3, "draft_right": true}, {"sentence": 2, "s": 4.52, "act": 2.98, "draft_right": true}, {"sentence": 3, "s": 7.32, "act": 5.3, "draft_right": true}, {"sentence": 4, "s": 5.1, "act": 3.45, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "307", "ok": false, "steps": 21, "R": [{"sentence": 1, "s": 11.25, "act": 2.94, "draft_right": true}, {"sentence": 2, "s": 23.74, "act": 2.4, "draft_right": true}, {"sentence": 3, "s": 23.98, "act": 8.22, "draft_right": true}, {"sentence": 4, "s": 2.98, "act": 1.98, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "402", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 19.16, "act": 4.48, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "404", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.53, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "406", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.29, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "408", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.65, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "502", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 10.31, "act": 3.22, "draft_right": true}, {"sentence": 2, "s": 4.99, "act": 0.5, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "504", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.54, "act": 2.54, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "506", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 8.03, "act": 3.29, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "601", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 5.99, "act": 2.92, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "603", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.39, "act": 1.56, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "605", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.78, "act": 3.04, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "607", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.38, "act": 3.3, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1a1", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.2, "act": 1.7, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1a3", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.53, "act": 1.47, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1b0", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.83, "act": 2.97, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1b2", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 11.14, "act": 4.34, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1b4", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.96, "act": 3.0, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1c1", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 16.3, "act": 5.82, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1c3", "ok": true, "steps": 10, "R": [{"sentence": 1, "s": 21.23, "act": 2.82, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1d0", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 3.8, "act": 1.88, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1d2", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 5.74, "act": 3.6, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1d4", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 3.62, "act": 1.99, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1e1", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.07, "act": 1.11, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "1e3", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 7.36, "act": 2.94, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "201", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 8.52, "act": 2.68, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "203", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 20.35, "act": 2.55, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "205", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 20.1, "act": 6.58, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "207", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 12.87, "act": 2.26, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "302", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 3.58, "act": 2.27, "draft_right": true}, {"sentence": 2, "s": 4.62, "act": 3.19, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "304", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 6.2, "act": 3.4, "draft_right": true}, {"sentence": 2, "s": 7.95, "act": 4.21, "draft_right": true}, {"sentence": 3, "s": 2.82, "act": 1.73, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "306", "ok": true, "steps": 15, "R": [{"sentence": 1, "s": 0.5, "act": null, "draft_right": true}, {"sentence": 2, "s": 6.0, "act": null, "draft_right": true}, {"sentence": 3, "s": 53.7, "act": 7.11, "draft_right": true}, {"sentence": 4, "s": 1.03, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "401", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.62, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "403", "ok": false, "steps": 1, "R": [{"sentence": 1, "s": 0.64, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "405", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.52, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "407", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 2.32, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "501", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.24, "act": 3.32, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "503", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 16.35, "act": 3.97, "draft_right": true}, {"sentence": 2, "s": 2.68, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "505", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 8.43, "act": 2.64, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "507", "ok": false, "steps": 17, "R": [{"sentence": 1, "s": 100.45, "act": 23.06, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "602", "ok": true, "steps": 9, "R": [{"sentence": 1, "s": 13.21, "act": 1.76, "draft_right": true}]}
+{"run": "four at once", "set": "set3", "id": "604", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.26, "act": 1.43, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "606", "ok": true, "steps": 13, "R": [{"sentence": 1, "s": 11.63, "act": 2.64, "draft_right": false}]}
+{"run": "four at once", "set": "set3", "id": "608", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 11.79, "act": 2.27, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p01", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 7.15, "act": 2.25, "draft_right": false}]}
+{"run": "four at once", "set": "set7", "id": "p03", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 4.3, "act": 2.54, "draft_right": false}, {"sentence": 2, "s": 9.0, "act": 2.79, "draft_right": true}, {"sentence": 3, "s": 3.66, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p05", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 13.719999999999999, "act": 4.2, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p07", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.21, "act": 3.63, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p09", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 13.1, "act": 3.58, "draft_right": false}]}
+{"run": "four at once", "set": "set7", "id": "q01", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 17.16, "act": 3.11, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "q03", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 13.68, "act": 2.69, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "q05", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 2.98, "act": null, "draft_right": true}, {"sentence": 2, "s": 4.81, "act": 2.87, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "r02", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 3.74, "act": 2.23, "draft_right": true}, {"sentence": 2, "s": 7.71, "act": 3.43, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "r04", "ok": true, "steps": 10, "R": [{"sentence": 1, "s": 25.01, "act": 1.41, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "s01", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 5.31, "act": 0.94, "draft_right": true}, {"sentence": 2, "s": 4.88, "act": 2.41, "draft_right": false}, {"sentence": 3, "s": 3.28, "act": 1.84, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "s03", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 6.78, "act": 4.3, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "t01", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 8.49, "act": 4.12, "draft_right": true}, {"sentence": 2, "s": 2.19, "act": null, "draft_right": true}, {"sentence": 3, "s": 9.8, "act": 7.74, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "t03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 6.13, "act": 4.24, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "t05", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 6.88, "act": 2.07, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "t07", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 13.47, "act": 1.92, "draft_right": false}]}
+{"run": "four at once", "set": "set7", "id": "u02", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.99, "act": 1.84, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "u04", "ok": false, "steps": 7, "R": [{"sentence": 1, "s": 12.25, "act": 5.45, "draft_right": true}, {"sentence": 2, "s": 30.31, "act": 3.44, "draft_right": true}, {"sentence": 3, "s": 1.18, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "w01", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 5.27, "act": 2.72, "draft_right": true}, {"sentence": 2, "s": 2.1, "act": 0.36, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "w03", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 1.28, "act": 1.27, "draft_right": true}, {"sentence": 2, "s": 1.04, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "w05", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.75, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p02", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 7.49, "act": 1.58, "draft_right": false}]}
+{"run": "four at once", "set": "set7", "id": "p04", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 6.75, "act": 0.96, "draft_right": true}, {"sentence": 2, "s": 8.84, "act": 2.87, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p06", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 18.54, "act": 1.94, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p08", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 4.1, "act": 3.32, "draft_right": true}, {"sentence": 2, "s": 6.4, "act": 1.77, "draft_right": true}, {"sentence": 3, "s": 2.81, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "p10", "ok": true, "steps": 14, "R": [{"sentence": 1, "s": 3.02, "act": 2.01, "draft_right": true}, {"sentence": 2, "s": 37.03, "act": 4.4, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "q02", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 0.77, "act": null, "draft_right": true}, {"sentence": 2, "s": 10.1, "act": 4.66, "draft_right": false}]}
+{"run": "four at once", "set": "set7", "id": "q04", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.79, "act": 1.81, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "r01", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.62, "act": 2.67, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "r03", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 8.25, "act": 3.33, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "r05", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.67, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "s02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 5.59, "act": 3.66, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "s04", "ok": false, "steps": 7, "R": [{"sentence": 1, "s": 30.23, "act": 3.58, "draft_right": true}, {"sentence": 2, "s": 61.03, "act": 7.48, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "t02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.38, "act": 1.42, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "t04", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 4.01, "act": 1.86, "draft_right": true}, {"sentence": 2, "s": 3.8, "act": 1.25, "draft_right": false}, {"sentence": 3, "s": 4.77, "act": 3.53, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "t06", "ok": true, "steps": 8, "R": [{"sentence": 1, "s": 9.53, "act": 2.94, "draft_right": true}, {"sentence": 2, "s": 4.67, "act": 1.5, "draft_right": true}, {"sentence": 3, "s": 1.71, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "u01", "ok": false, "steps": 2, "R": [{"sentence": 1, "s": 1.69, "act": null, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "u03", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 2.53, "act": 1.98, "draft_right": true}, {"sentence": 2, "s": 2.73, "act": 1.91, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "u05", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 6.71, "act": 2.4, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "w02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 1.74, "act": 1.74, "draft_right": true}, {"sentence": 2, "s": 1.56, "act": 0.5, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "w04", "ok": false, "steps": 5, "R": [{"sentence": 1, "s": 6.09, "act": 2.15, "draft_right": true}]}
+{"run": "four at once", "set": "set7", "id": "w06", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 0.37, "act": 0.36, "draft_right": true}, {"sentence": 2, "s": 0.68, "act": null, "draft_right": true}, {"sentence": 3, "s": 0.81, "act": null, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "v01", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 3.48, "act": 2.16, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "v02", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 7.05, "act": 1.54, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "v03", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 3.83, "act": 1.65, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "v04", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 5.31, "act": 3.39, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "v05", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 8.69, "act": 2.4, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "v06", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 4.1, "act": 1.63, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "v07", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 2.76, "act": 1.6, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "x01", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 6.84, "act": 2.2, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "x02", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.33, "act": 1.67, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "x03", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 5.21, "act": 1.41, "draft_right": true}, {"sentence": 2, "s": 2.3, "act": null, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "x04", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.66, "act": 2.01, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "x05", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.289999999999999, "act": 1.25, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "x06", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 7.0600000000000005, "act": 2.38, "draft_right": false}]}
+{"run": "alone", "set": "set5", "id": "x07", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 7.28, "act": 1.87, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "x08", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 4.93, "act": 1.98, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "y01", "ok": true, "steps": 11, "R": [{"sentence": 1, "s": 15.4, "act": 2.97, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "y02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 3.96, "act": 2.58, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "y03", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 1.6, "act": null, "draft_right": false}]}
+{"run": "alone", "set": "set5", "id": "y04", "ok": true, "steps": 6, "R": [{"sentence": 1, "s": 10.38, "act": 2.78, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "y05", "ok": true, "steps": 5, "R": [{"sentence": 1, "s": 6.68, "act": 3.79, "draft_right": true}, {"sentence": 2, "s": 2.49, "act": 1.77, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "z01", "ok": true, "steps": 4, "R": [{"sentence": 1, "s": 5.92, "act": 2.04, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "z02", "ok": true, "steps": 2, "R": [{"sentence": 1, "s": 4.49, "act": 2.97, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "z03", "ok": true, "steps": 1, "R": [{"sentence": 1, "s": 0.57, "act": null, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "z04", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 5.24, "act": 2.6, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "z05", "ok": true, "steps": 3, "R": [{"sentence": 1, "s": 7.26, "act": 2.72, "draft_right": true}]}
+{"run": "alone", "set": "set5", "id": "z06", "ok": true, "steps": 7, "R": [{"sentence": 1, "s": 0.84, "act": null, "draft_right": true}, {"sentence": 2, "s": 8.72, "act": 2.66, "draft_right": true}]}

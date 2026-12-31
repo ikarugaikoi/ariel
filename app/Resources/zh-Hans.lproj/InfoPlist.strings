@@ -1,4 +1,6 @@
-"NSScreenCaptureUsageDescription" = "MiniSkydive 需要观察屏幕，以理解当前画面并确认操作结果。";
-"NSMicrophoneUsageDescription" = "MiniSkydive 需要使用麦克风，以接收你的语音指令并执行桌面操作。";
-"NSAppleEventsUsageDescription" = "MiniSkydive 通过 Apple 事件启动和协调 Mac 上的应用。";
-"NSAccessibilityUsageDescription" = "MiniSkydive 使用辅助功能在 macOS 上点击、输入和标注，并在你接手时立即停止。";
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
+"NSScreenCaptureUsageDescription" = "Ariel 需要观察屏幕，以理解当前画面并确认操作结果。";
+"NSMicrophoneUsageDescription" = "Ariel 需要使用麦克风，以接收你的语音指令并执行桌面操作。";
+"NSAppleEventsUsageDescription" = "Ariel 通过 Apple 事件启动和协调 Mac 上的应用。";
+"NSAccessibilityUsageDescription" = "Ariel 使用辅助功能在 macOS 上点击、输入和标注，并在你接手时立即停止。";
+"NSLocalNetworkUsageDescription" = "你让 Ariel 执行的命令可能要访问家里的其他电脑，比如叫醒另一台；它也可以用家里另一台电脑上的模型。";

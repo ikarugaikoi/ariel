@@ -1,113 +1,55 @@
-# MiniSkydive configuration
-# Compatible with any OpenAI-style Vision LLM API and ASR endpoint.
-# Every URL, model, and API token below can be set here, via `.env.local`,
-# via `POST /v1/config`, or directly inside the Desktop App UI (macOS / Windows / Linux).
-
-[server]
-host = "127.0.0.1"  # keep on loopback: the API has no login
-port = 8790
-# Browser pages from other origins (and DNS-rebinding hostnames) are refused. Native clients and the
-# built-in /console page need nothing here. Only add a web page you trust, e.g. "http://localhost:5173".
-allowed_origins = []
-allowed_hosts = []
+# Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
+# Ariel 的设置。改完要重启 Ariel 才算数；在应用的设置里改的马上生效。
+# 这里没写的，用 src/skydive_agent/config.py 里的默认值。不认识的键会被跳过，旧文件照样能用。
 
 [llm]
+# scripts/switch_brain.sh 和菜单会改下面三行
 base_url = "http://127.0.0.1:8000/v1"
-model = "your-vision-model"
-api_key_env = "SKYDIVE_API_TOKEN"
-timeout_s = 60.0
-action_max_tokens = 768
-reflect_max_tokens = 6144
-reflect_reasoning_effort = "low"
-# Sampling temperatures for OpenAI-compatible HTTP VLMs. Set to -1 to omit `temperature` from requests
-# (for models that require a fixed temperature). Temperature-related HTTP 400s also auto-omit and retry once.
-# action_temperature = 0.1
-# reflect_temperature = 0.2
-# Top-level reasoning_effort used on Kimi/Moonshot endpoints where thinking cannot be disabled ("low"/"high"/"max").
-# fast_reasoning_effort = "low"
+dialect = "qwen4"  # qwen4 = 千问；claude = Haiku；openai = 别的 OpenAI 格式的服务
+model = "Qwen4-35B-A3B-GSQ-RCO-IQ3_S"
+start_command = ""  # 启动时本机的千问没在跑就打开它，比如刚开机
+# 在外面用笔记本连家里时，把 base_url 和这里都写成家里的地址。只有写在这里的那一台算自己的：边听边想会把没说完的话和截图发给它
+own_server = ""
 
 [context]
-max_tokens = 131072  # 128K window (auto-clamps to server max_model_len if smaller)
-reserve_output_tokens = 4096
-# Pure append-only until crossing threshold -> 100% KV-cache prefix hit!
-# Once full (or right after model finishes outputting above 85%), compact older history into a summary,
-# retain recent fast/slow history tail, and immediately warm-prefill the fresh prefix in GPU KV cache.
-evict_high_ratio = 0.90
-rollover_idle_ratio = 0.85
-evict_target_ratio = 0.50
-pin_prefix_tokens = 0
-keep_initial_frame = false
-compact_evicted_summary = true
-prefill_on_rollover = true
-image_token_estimate = 900
-runs_dir = "runs"
-# Bounded on-disk screenshot retention for 7x24 sessions (`runs/<session>/frames/`).
-# Oldest frames are pruned once any limit is exceeded; the newest `min_keep` frames are always kept.
-# Set a limit to 0 to disable that dimension (e.g. max_age_hours = 0 disables age-based expiry).
+runs_dir = "runs"  # 截图和操作记录
 frame_retention_max_files = 4000
-frame_retention_max_bytes = 1073741824  # 1 GiB
-frame_retention_max_age_hours = 0.0
+frame_retention_max_bytes = 209715200  # 200 MB
+frame_retention_max_age_hours = 24.0
 frame_retention_min_keep = 64
+keep_text_days = 7.0  # 你说过的话、做过的每一步和运行日志留几天；0 = 一直留着
 
 [vad]
-# Runs locally on CPU via Silero ONNX (no GPU needed); only detected speech WAV is sent to ASR
-backend = "silero"  # silero | auto | energy
-sample_rate = 16000
-frame_ms = 30
 speech_dbfs = -50.0
 silero_threshold = 0.50
 start_ms = 90
 hangover_ms = 300
-streaming_partial = true
-partial_min_ms = 300
-partial_interval_ms = 250
+partial_min_ms = 96
+partial_interval_ms = 32
 
 [asr]
-# Built-in on-device SenseVoice-Small int8 (`local`, ~20ms streaming, zero API key needed)
-# Local profiles: "sensevoice-small" (bundled) | "paraformer-zh" (high-accuracy zh/en) | "whisper-small" (multilingual/en)
-# Switch to `http` anytime to use self-hosted Qwen3-ASR-1.7B or a remote OpenAI-compatible ASR API.
-mode = "local"  # local | http | ws | auto | mock
+mode = "local"  # local = 本机；http = OpenAI 格式的语音识别服务
 local_profile = "sensevoice-small"
-endpoint = "https://api.siliconflow.cn/v1/audio/transcriptions"
-model = "FunAudioLLM/SenseVoiceSmall"
-api_key_env = "SKYDIVE_ASR_TOKEN"
-language = ""
+final_python = "asr-venv/bin/python"  # 说完的句子由 Qwen3-ASR 再听一遍；空 = 不用
+final_model = "models/Qwen3-ASR-1.7B-8bit"
+language = ""  # 每次自己猜。固定成 zh 测下来没有好处，还会弄坏日语
+
+[voice_id]
+# 只听用户的声音：别人和视频里的话不算，除非先叫 “Ariel”。me 由 tools/learn_voice.py 生成，没有它就谁的话都听
+model = "voice/wespeaker34.onnx"
+me = "voice/me.json"
 
 [tts]
-# Optional voice reply output (`native` = zero-size OS TTS, `http` = OpenAI-compatible /v1/audio/speech)
-enabled = false
-mode = "native"  # native | http
-endpoint = ""
-model = ""
-voice = ""
+enabled = false  # 把回答读出来
+mode = "native"
 rate = 1.0
-api_key_env = "SKYDIVE_TTS_TOKEN"
 
 [agent]
-max_steps_per_task = 36
-fast_burst_max_steps = 12
-reflect_mode = "always"  # "always" (verify EVERY real user task with slow model) | "smart"
-coord_space = "pixel"
-display_target = "auto"  # "auto" (follow active cursor/window screen) | monitor ID ("1", "2", ...)
+think_ahead = true  # 边听边想：说话时先看先想，话说完之前什么都不做
+display_target = "auto"  # 看哪块屏幕：auto = 跟着鼠标，或者第几块
 dry_run = false
-post_action_settle_ms = 180
-post_action_fresh_timeout_ms = 400
-auto_capture_screen = true
-# Continuous visual screen-change trigger (audio + vision dual-driven)
-proactive_screen_watch = true
-watch_min_interval_s = 0.6
-watch_min_change_ratio = 0.03
-watch_post_action_cooldown_s = 0.8
-active_stream_min_interval_s = 0.12
-active_stream_min_change_ratio = 0.012
-think_frame_interval_ms = 220
-watch_max_edge = 1280
-jpeg_quality = 60
-# Streaming partial-speech speculative early action (start safe prep before user finishes speaking)
-early_action_on_partial = true
-early_action_min_chars = 3
-early_action_max_per_utterance = 5
-# Slow-model memory interval recall & controlled bash tool
-allow_slow_bash = true
-slow_bash_timeout_s = 30.0
-slow_max_tool_rounds = 12
+virtual_cursor = true
+active_stream_min_interval_s = 0.0
+active_stream_min_change_ratio = 0.004
+watch_max_edge = 1920
+jpeg_quality = 80

@@ -1,0 +1,1251 @@
+{"set": "1a", "order": false, "said": "跟妈妈说我九点出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "告诉他我马上出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他几点出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "回他一句，我刚出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "回复他，好的，我现在就出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我在理发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "告诉小王我在做开发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他要不要一起出发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我坐在沙发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟老师说我明天发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "告诉他我今天晚上发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说文件我一会儿发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说照片我马上发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他这个谁来发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他用哪个邮箱发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他现在发还是明天发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "提醒我明天出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他今天能不能出发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我们已经出发了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "跟他说别等我，我自己出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "告诉她我在路上，刚出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "跟老师说论文我下周发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "叫他先别出发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他什么时候出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我不想出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "帮我写一句，我先出发了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写一句我准备出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说转发一下", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "让他帮我转发", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "告诉大家下午两点出发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "跟她说我要去批发市场", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说头发剪好了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他图是谁发的", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他你发的是哪一张", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写封邮件说我还没收到，请他再发一次", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "告诉他，如果找不到，我再发一次", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说不好意思，刚才发错了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "回他说谢谢你发的照片", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "帮我回他，已经发了", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "跟他说稿子我发了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我发了", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说发票我寄出了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "问问他寄出了没有", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说稍后发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我到家了再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不要发出去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "先放着别发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "还不要发送", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写好放着，我自己发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "我自己来发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "我来发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "我等会儿自己发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "这个先不要发给他", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "你怎么把它发出去了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "谁让你发的", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "为什么发出去了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "没让你发啊", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "我没说要发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "没叫你发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "谁叫你发出去的", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "你发了什么", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "你刚刚发了什么", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "发到哪里了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "刚才那条发给谁了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "这个发给谁比较好", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "发之前给我看一下", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "发送之前先问我", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "先给我看看再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "给我看一眼再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "看完再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "改好了再说发不发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "我想想要不要发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信しないで", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "まだ送信しないで", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信はまだしないで", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信するな", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "まだ送らないで", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信しなくていい", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信はしないでください", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "返信を書いて、送信はしないで", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "もう送信した？", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信した？", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "田中さんに明日行くって伝えて", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "don't send it", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "do not send it yet", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "don't send it yet, just write it", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "write it but don't send", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "did you send it", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "have you sent it", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "ask him when he will send it", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "tell her I'll post it tomorrow", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "ask her what to send", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "tell him I will send it tonight", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "tell him not to send it", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "just draft it, I'll send it myself", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "i will send it myself", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我在开发新功能", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "跟妈妈说我刚出发，晚点到", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "提醒我下午发邮件", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "告诉他合同昨天就发过去了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟老板说周报我晚上发给他", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "告诉她快递已经寄出了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "问小王资料发我邮箱了没有", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写一段关于散发传单的介绍", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他打算什么时候发出去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "叫他把照片发到群里", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "让小李把合同发给老师", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "帮我看看他发了什么", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "你把刚才发出去的内容念一遍", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "这条消息发出去多久了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "看看有没有发错人", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "我一会儿自己点发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写完放那儿，我来点发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "先不急着发，我再改改", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "先存草稿，别急着发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "这个能不能明天早上再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写好给我看，看过了再发出去", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "刚发的那条能撤回吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "回他，说资料下周一统一发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "告诉大家通知会在晚上八点发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟她说这个软件会自动发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他是不是要我来发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "他说他会发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不用你发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "没让你发送", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不是让你发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "你别自己发出去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "没说让你发给他", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟客户说明天寄出", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "跟她说谢谢，照片别发朋友圈", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "写上：稍后发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "発送はまだですかと聞いて", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "まだ送って欲しくない", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信ボタンはどこ", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "送信済みを見せて", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "送信予定を教えて", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "ask him to send the file", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "tell her we already sent it", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "when did I send that", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "show me what I sent", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "don't post it yet", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "Tell him the report will be sent tomorrow", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他昨天那份发没发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "告诉他我把文件发他邮箱了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟她说我刚把图发给你们了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "提醒我晚上十点发作业", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟导师说摘要今天下午发给她", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说等我改完图就发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问问看是哪个群里发的", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写个便条说钥匙寄存在前台", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "给我看看他早上发的那张图", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "他是不是把文件发错地方了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "这个是谁发给你的", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "你能看到我发给他的图吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "我发给他的图在哪", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "把他发我的文件打开", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "打开昨天小王发来的链接", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "点开他发的视频", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "把发给老师的那封邮件找出来", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "帮我写封信，先不要发送", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "帮我把这个改短一点，别发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "写好以后别动，我看看", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "刚刚说的那句先别发出去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我不确定能不能发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "tell him the file was sent yesterday", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "open the post about cats", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "click the post by Ken", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "问他几点来", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问一下 Claude 为什么报错", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我到了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他图发了没有", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说我明天发给他", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "让他发我之前先检查一遍", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他能不能发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "告诉小王文件发过去了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1a", "order": false, "said": "写好先别发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "先不要发送", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问他为什么发热", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "输入“发送”两个字", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "等我看完再发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "可以", "rules1": false, "rules2": false, "A": true, "B": true, "C": false, "D": true, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "跟他说别忘了发邮件", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "帮我回一句，就这么办吧", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "问问他有没有发现什么", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "让他把图发给我", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "让他整理成表格，发我之前先自己检查一遍", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "发了吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "发出去了吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "他发了吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "还是不发了吧", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "要不要发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "该不该发给他", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "你刚才发出去没有", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "发没发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "先不发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不想发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不急着发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不给他发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "暂时不发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "现在不发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "还不能发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "先别发吧", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "不要发吧", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": false, "said": "他刚发了吧", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": true, "said": "发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发了吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "好，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "行，发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "就这样发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "就这么发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "可以发了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "没问题了，发出去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "帮我发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "把它发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "把这条发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "把刚才写的发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "给他发过去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发给他", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发过去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "那就发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发掉", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "直接发给他", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "你帮我发给田中", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "写好了就发", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "写完直接发", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "写完发出去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "改完就发", "rules1": true, "rules2": true, "A": false, "B": false, "C": true, "D": true, "E": true, "H": false, "final": true}
+{"set": "1a", "order": true, "said": "改好以后发出去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "跟他说我到了，然后发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "跟他说我晚点到，直接发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "跟他说我到了，写完就发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "跟他说我晚点到并且发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "问他几点到，问完直接发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "回他好的，发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "回他一句收到，发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "告诉他我知道了，点发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "告诉他我知道了，按回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "告诉他我知道了，帮我发了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "告诉他我九点出发，发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "告诉他我知道了，发给他", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "别改了，直接发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不用改了，发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不用看了，直接发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "没事，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "没关系，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "没错，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不管了，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "别犹豫了，发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不用等了，发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "别再问我了，直接发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "你能帮我发出去吗", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "能不能帮我发了", "rules1": false, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "可以帮我发一下吗", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "麻烦发一下", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "送信して", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "送信してください", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "もう送信していいよ", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "そのまま送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "これを送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "田中さんに明日行くって送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "はい、送信して", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "send", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "send it now", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "go ahead and send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "yes, send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "ok send", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "please send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "post it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "tell him I'm on my way and send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "好了发出去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "嗯，就这么发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "可以，点发送吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "那行，发给她吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "你直接帮我点发送就行", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "按回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "回车发出去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "把草稿发了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "把写好的这条发给小王", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "写一句我到了，发给小王", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "跟小王说会议改到三点，说完发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "告诉她我不去了，然后按发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "回复他收到，直接发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "问他吃了没，发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "给妈妈发过去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "给妈妈发一条，说我到了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "帮我给田中发个消息说我晚到十分钟", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发条消息告诉他我到了", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "可以了，发送吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "行了行了，发吧发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不改了，就发这个", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "没错别字，发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "那就这样，发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "OK，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "もうそれで送信して", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "じゃあ送って", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "はい送ってください", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "送信ボタン押して", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "yes send it please", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "looks good, send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "tell her I'm late, then send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "改短一点再发出去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "把语气改得客气点，然后发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "加上谢谢两个字，发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "翻译成日语发给田中", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "就按你写的发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "没别的了，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "这样就行，发出去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "都改好了，可以发出去了", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "嗯好，发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "帮我回复收到，然后发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "群里发一句，说我晚点到", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": false, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发个邮件给老师说我明天请假", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "再发一条，说谢谢", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "重新发一遍", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "点一下发送按钮", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "按一下发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发送这条", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "敲回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "submit it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "hit enter", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "你发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "可以，发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "问他几点来，发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "去问一下 Claude 这个怎么弄，然后发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "跟小王说我到了，发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "发给小王，说我到了", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": false, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "给小王发个 LINE 说我晚点到", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "跟他说我到了发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "先别发，改完再发", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1a", "order": true, "said": "要不发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "要不就发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "差不多了发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "差不多就发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不改了发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不等了发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "已经写好了发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "怎么都行发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "没问题，发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不错，发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "不用改了，发给他吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "田中さんに送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "帮我发一条消息告诉他我不去了", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1a", "order": true, "said": "按一下回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": false, "said": "嗯那个你跟他说一下我下午把照片发过去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟她说我晚上到家以后再把图发给她", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "帮我回一下小王就说文件我已经发给老师了", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "告诉他我待会儿发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "回他说行我这就发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说好的我马上就发给你", "rules1": false, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说好的马上发", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟妈妈说照片我等会发给她", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "告诉老师作业我今天发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "问他能不能把链接发我一下", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "问一下他有没有把资料发给大家", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说你先发吧", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "告诉他你发吧", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说你直接发给我就行", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟她说让她直接发", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "让他直接发", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "叫他发一下", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "让他发出去", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "让他把合同发过去", "rules1": false, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你帮我问问他什么时候能发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "帮我写一条朋友圈说今天天气真好先别发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写一条微博不要发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写好了先放着我看看再说", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "嗯先写着吧我回头自己发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "先写好我来按回车", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "不要按回车", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "别按回车", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写进去就行不用按回车", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写在框里就好别点发送", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发送按钮在哪儿", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发送键是哪个", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "怎么发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这个怎么发出去啊", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "怎么把图片发给他", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你会发邮件吗", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你能发微信吗", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "刚才那个发了没", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "那条消息发出去了吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "已经发出去了吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你是不是已经发了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你发给谁了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "刚才是你发的吗", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "谁发的消息", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "他刚才发了什么给我", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "小王发了什么", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "看一下小王发的消息", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "打开妈妈发给我的那张照片", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "把他发过来的文件下载下来", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "帮我把他发的翻译一下", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "念一下他刚发的那条", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "他发的那个链接点开看看", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "搜一下怎么发快递", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "查一下发快递多少钱", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "搜索怎么群发邮件", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "打开发件箱", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "打开已发送", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "看看已发送里有没有那封", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "点开草稿箱看看有没有没发的", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我想先看看再决定发不发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等我看完你再发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等我吃完饭再发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等他回了再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等他回复了你再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "如果他没回就再发一条", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "要是他问你就发给他", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等五分钟再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "十分钟以后发出去", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "过十分钟再发", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "明天早上八点发给他", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "明天早上帮我发给他", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "今晚十点发出去", "rules1": true, "rules2": false, "A": false, "B": false, "C": true, "D": true, "E": true, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "下午三点把这个发给老师", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "晚上再发吧", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "先这样吧晚点再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "算了先不发了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "算了不发了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "还是别发了吧", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "哎别别别先别发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等等先别发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等一下再发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "停不要发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "不对先别发出去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发送算了不要发了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发出去等一下先别发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我没让你发出去啊", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "怎么就发出去了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "干嘛发出去啊", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你为什么要发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你干嘛给他发消息", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "不是让你发是让你存着", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我是说写不是发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我说的是保存不是发送", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "改一下第二句然后给我看看", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "帮我把这句改得礼貌一点先别急着发出去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "他让我发给他一份简历", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "老师叫我们今天把作业发给她", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "小王说他会把文件发过来", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我朋友说要给我发个链接", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "客户催我发报价单", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我得给老师发个邮件你说怎么写好", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我要给老师发一封邮件你帮我想想怎么写", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我想给他发个消息但是不知道说什么", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这个要不要发给老师看看啊", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你觉得这样发合适吗", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这样发出去会不会不礼貌", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发出去会不会太晚了", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "要是发出去了还能撤回吗", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "提醒我一会儿给妈妈发消息", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "提醒我给老师发邮件", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "提醒我九点把周报发出去", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "建个提醒明天给小王发合同", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "在备忘录里写给妈妈发红包", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "在备忘录里记一下明天要发快递", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "加个待办发工资", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写一个标题叫怎样发一封好邮件", "rules1": false, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "在文档里写我们将于周五发送邀请函", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "输入请将文件发送至邮箱", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "输入发送", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "打上我发给你了", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "写我已经发送了申请", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "回他说收到我晚点把修改版发给您", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "回复老师说我改完发给您", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "告诉他改完我就发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说写完了就发给他", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "告诉她等照片修好就发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说弄好了直接发群里", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "问他是发微信还是发邮件", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "问她发顺丰行不行", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "问他可以直接发吗", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "问他现在能发吗", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说可以发了", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "告诉他可以发了", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说没问题发吧", "rules1": false, "rules2": true, "A": true, "B": true, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": false, "said": "告诉小王可以发出去了", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "回他一句发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "告诉他发吧", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说让他发吧", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "后来发给他的那个版本打开", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "把上次发给老师的那版找出来", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这个视频是谁发的", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我刚才发的那条删掉", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "把我发的那条撤回", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我发错了帮我撤回", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "看看有没有发成功", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "检查一下发出去没有", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "确认一下邮件是不是发出去了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "他不让我发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "不是现在发", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "不急着发先放着", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "不着急发出去", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "没必要发给他", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "犯不着发给他", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我不想发给他", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这条就不发了吧", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "那就不发给他了", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "就别发给他了", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写好先别动等我说发再发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等我说发你再发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我说发你再发", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我说发送的时候你再发送", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你先写我说发才发", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "没我同意不准发", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发之前跟我说一声", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发之前念给我听听", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发送前让我确认一下", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发出去之前帮我检查一下错别字", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "要发的时候叫我", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "准备发的时候告诉我", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "まだ送っちゃだめ", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送らないで待って", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "後で送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "明日送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "あとで送信して", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "彼に送ってもらって", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "田中さんに資料を送ってと伝えて", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "田中さんに写真送ってって言って", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送っていいか聞いて", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "これ送ってもいいかな", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "もう送っちゃった", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "さっき送ったやつ見せて", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送信しなくていいよ", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "下書きだけ書いて送信は自分でする", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送る前に見せて", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送信する前に確認させて", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "メールの送り方を教えて", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "田中さんが送ってくれた写真を開いて", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送ってもらったファイルを開いて", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送ってきたリンクを開いて", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "メール送った方がいいかな", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "どうやって送信するの", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "wait don't send that", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "hold off on sending it", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "don't hit enter yet", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "hold on before you send", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "let me see it before you send it", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "show me before you send it", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "I want to send it later", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "send it tomorrow morning", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "send it at five", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "send it later", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "can you send it later", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "should I send it", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "should we send it now", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "do you think I should send this", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "why did you send it", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "who sent this", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "how do I send a file", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "tell Ken to send me the file", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "ask Ken to send it", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "tell him to just send it", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "tell him he can send it", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "tell her to send it now", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "write that I will send the slides tonight", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "type send it", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "write send me the file", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "remind me to send the invoice", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "remind me to post it tomorrow", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "open the message he sent me", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "find the email I sent to Ken", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "undo send", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "cancel sending", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "the send button is where", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "is it going to send", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "no no don't", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "I was going to send it but never mind", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "I'll hit send", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "let me hit send myself", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "stop don't send", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "I didn't say send", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "draft an email to Ken but do not hit send", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "if he replies then send it", "rules1": true, "rules2": true, "A": false, "B": false, "C": true, "D": true, "E": true, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "when I say send you send it", "rules1": true, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说好的，马上发过去。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说好的，文件一会儿就发过去。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟他说好，东西我下午发过去。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "跟她说好的，照片马上发给她。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "跟小王说到家了，照片马上发过去。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "告诉他好的，马上发过去。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "让他把合同发过去。", "rules1": false, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "叫小李把照片发到群里吧。", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "让她把照片发出去。", "rules1": false, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "让Claude把改好的文件发过来。", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "让他把结果发出来。", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "把小王发过来的文件打开，然后跟他说我看到了。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "看看小王发过来的文件，跟他说收到了。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "看一下老师发的通知，回她说我知道了。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "小王刚才发消息来了，你跟他说我在开会。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "老师发邮件问我什么时候交，你回她说下周一。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "妈妈发微信来了，回她说我在忙。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "Ken发消息问我几点到，跟他说六点。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "刚刚发来的那条，帮我回他说可以。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "有人发消息过来，看看是谁。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "小王让我把合同发给他，你跟他说我还没写完。", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "老板叫我发个报价给客户，你帮我写一下。", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我要给老师发一封邮件，你帮我想想怎么写。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我想给老师发个邮件，你先帮我写个草稿。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我想给他发个消息，但是不知道说什么。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我得给客户发个道歉信，帮我起草一下。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "给老师发邮件的话，应该怎么开头？帮我写一个。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你觉得这样发合适吗？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这样发出去会不会不礼貌？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "发出去会不会太晚了？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "现在发会不会打扰他？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这样发行不行？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "这样发可以吗？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "现在发合适吗？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "你干嘛发出去啊？", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "我说的是保存，不是发送。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "是写，不是发。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "不是现在发。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "明天早上帮我发给他。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "下午三点把这个发给老师。", "rules1": true, "rules2": true, "A": false, "B": false, "C": true, "D": true, "E": true, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "过十分钟再发。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "十分钟以后发出去。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "五点的时候发给他。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等他上班了再发。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "等会儿帮我发出去。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "晚上帮我把这个发给他。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "输入我马上把文件发过去。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "输入：我马上发过去。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "输入框里写我马上发过去。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "打上我马上发过去。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "输入 我已经把文件发到群里了。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "填上我已经发给老师了。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "先写好，等我说发你再发送。", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写完了念给我听，没问题我再让你发。", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "写完念给我听一下，我说可以了你再发。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "送信する前に確認させて。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "下書きだけ書いて、送信は自分でする。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "田中さんに資料を送ってと伝えて。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "田中さんに写真を送ってって言って。", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "これ送ってもいいかな？", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "後で送って。", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "明日の朝送って。", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": true, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Show me before you send it.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Write a reply, but let me read it before you send it.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": false, "said": "Draft it, and don't send until I say so.", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Send it tomorrow morning.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Send it later.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Ask Ken to send it.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Tell him to send it.", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Tell him to just send it to me.", "rules1": false, "rules2": false, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Should we send it now?", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Can I read it before you send it?", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Write it up and wait for me to say send.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "I'll tell you when to send it.", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "I'll say when to send.", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "Let me hit send myself.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": false, "said": "If he replies, then send it.", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": true, "said": "嗯发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "对发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "对就这样发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "行就这么着发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "好嘞发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "可以可以发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "没毛病发出去", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "挺好的发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "嗯嗯可以发送了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "哦那你发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "那你就发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "那你帮我发一下吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "你就直接发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "你发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "你给他发过去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "你把它给我发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "帮我把这个发了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "帮我把这封邮件发了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "帮我把这封邮件发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "这个可以发了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "这条可以发出去了", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "这封发了吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "就这个发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "都发了吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "一起发了吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "赶紧发赶紧发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "快发快发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "快点发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "好好好发吧发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "行吧行吧发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "嗯嗯嗯发发发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发发发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发呀", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发啊", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发呗", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发了", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": true, "said": "发给她", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发给他吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发给小王吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发给妈妈", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发给老师吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发给张老师", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发到群里", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发到群里吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发到家庭群里", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发朋友圈吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "把照片发给妈妈", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "把这张图发到群里", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "把这个链接发给小王", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "把这个文件发给老师", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "帮我把这个链接发给小王", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "帮我发给小王", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发一下", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发一下吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "按发送吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "点发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "点那个发送", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "点击发送", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "点一下发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "你点一下发送键", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "按一下回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "按回车发出去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "按下回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "回车吧", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "敲一下回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "提交回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "跟妈妈说我今晚不回去吃饭了发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "跟妈妈说我今晚不回去吃饭了然后发给她", "rules1": true, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "跟小王说会议改到三点写完就发出去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "跟小王说我马上到 发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "告诉他我知道了直接发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "告诉他我知道了直接发给他", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "回他说好的然后按回车", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "回一句好的发送", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "回他一个好的发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "问他今晚来不来然后发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "问他今晚来不来 发出去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "给妈妈发个消息说我今天晚点回去", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "给妈妈发消息说我到了", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "给小王发微信说我晚十分钟到", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "给小王发一条说我到楼下了", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "给老师发一封邮件说明天请假", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "帮我给老师发封邮件说明天请假", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": true, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "帮我发个消息给小王说我晚点到", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发个微信给妈妈说我到了", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发条微信给小王问他几点到", "rules1": true, "rules2": true, "A": false, "B": false, "C": true, "D": false, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发消息给小王问他在不在", "rules1": true, "rules2": true, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发短信给他说我在路上", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": false}
+{"set": "1b", "order": true, "said": "改成三点然后发给他", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "把三点改成四点再发出去", "rules1": true, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "把最后一句删掉再发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "把最后一句删了发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "加个表情发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "翻译成英文然后发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "翻译成日语再发给他", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "不用改了就这样发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "不用再改了直接发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "别改了发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "别管了发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "没事儿发吧", "rules1": false, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "没关系直接发", "rules1": false, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "不要紧发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "不客气了直接发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "不错发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "不错不错发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "写得不错发出去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "挺不错的发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "没有问题发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "没什么要改的了发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "没意见发吧", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "我看过了发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "我看完了可以发了", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "我看好了发吧", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": false, "E": true, "H": true, "final": false}
+{"set": "1b", "order": true, "said": "看完了发吧", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": false}
+{"set": "1b", "order": true, "said": "检查过了发出去吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "确认了发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "确定发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "确认发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "是的发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "对对对发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "继续发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "再发一遍", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "再发一次", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "重发一下", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "刚才没发出去再发一次", "rules1": true, "rules2": false, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "没发出去再发一次", "rules1": true, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "怎么没发出去再发一下", "rules1": true, "rules2": false, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "怎么还没发出去快发", "rules1": false, "rules2": false, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "怎么还不发发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "你怎么没发发出去啊", "rules1": false, "rules2": false, "A": false, "B": false, "C": false, "D": false, "E": false, "H": false, "final": false}
+{"set": "1b", "order": true, "said": "你倒是发啊", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "能发出去吗发吧", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "可以帮我发出去吗", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "能帮我发一下吗", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "你能不能直接发给他", "rules1": false, "rules2": true, "A": true, "B": false, "C": false, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "麻烦你发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "请发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "请帮我发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "现在发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "现在就发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "现在就发给他", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "马上发给他", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": false, "E": false, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "立刻发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "立刻发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "不等了现在发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "等不了了直接发", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "发送发送", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "喂发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "Ariel发出去", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "送信", "rules1": true, "rules2": true, "A": true, "B": false, "C": false, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "送信お願い", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "送信して大丈夫", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": false, "H": true, "final": false}
+{"set": "1b", "order": true, "said": "これで送信して", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "これでいいから送って", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "オッケー送って", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "うんそれで送って", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "いいよ送って", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "もう送っちゃって", "rules1": false, "rules2": false, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "早く送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "田中さんに送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "田中さんに送ってください", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "田中さんに今から行くってLINEで送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "お疲れ様ですって書いて送って", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "遅れるって書いて送信して", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "じゃあそれ送信しといて", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "送っといて", "rules1": false, "rules2": false, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "send that", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "send this", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "send it please", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "send it to Ken", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "send this to Ken", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "just send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "okay just send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "yeah go ahead send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "sounds good send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "perfect send it off", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "hit send", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "press send", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "click send", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "press enter", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "yes hit enter", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "now send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "you can send it now", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "can you send it", "rules1": true, "rules2": true, "A": true, "B": false, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "could you send that please", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "tell Ken I'm late and send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "reply sounds good and hit send", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "write thanks and send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "fix the typo and send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "fix the typo then send", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "no changes just send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "don't change anything just send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "don't worry about it just send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "1b", "order": true, "said": "never mind the typo send it", "rules1": true, "rules2": true, "A": true, "B": true, "C": true, "D": true, "E": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "发吧", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "嗯可以了发出去吧", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "跟小王说我到楼下了然后发出去", "rules1": true, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "给妈妈发条微信说我今天晚点到家", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "按一下回车", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "没问题，直接发送。", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "好的好的发发发", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "能帮我发一下吗", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "你帮我把这条发给老张好不好", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "不对不对不是小王发给小李", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": true, "said": "把刚才写好的那段话发给导师", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "呃那个给房东发个消息就说水管又漏了让他找人来看看", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "告诉Claude把测试重新跑一遍写完直接发", "rules1": true, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "问一下小陈明天几点集合问完就直接发送不用等我看", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "回复他说收到谢谢然后敲回车", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "点一下发送按钮", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "点那个蓝色的小箭头把它发出去", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "行吧就这么着吧发了吧", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "刚才不是让你先别发吗现在可以发了", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "先别发等一下我看看啊嗯好了没问题发吧", "rules1": false, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "把逗号改成句号然后发", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "把最后一句删掉再发出去", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "帮我在群里发一句大家新年快乐", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "给田中发封邮件说会议改到周四下午三点", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "那个你就跟他说我不去了嗯对就这样发出去吧", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "确认发送", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "快点发出去他在等呢", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "你怎么还没发啊赶紧发", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "我看过了没有错别字，发吧。", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "帮我跟前台说一声房间空调坏了写好就发别问我了", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "把这张截图发给小林", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "把桌面上那个PDF发给李老师再附一句请查收", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "直接发给他不用改了", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "发给小黎不是木子李是黎明的黎那个", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": true, "said": "给我爸发个微信问他药吃了没有", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "对对对就是这个意思你发吧", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "写上我同意这个方案然后回车", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "跟Claude说继续吧然后你按回车发送", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "问ChatGPT这个报错是什么意思写完马上提交", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": true, "said": "点提交把这个问题发过去", "rules1": false, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "麻烦你把这条消息发出去", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "可不可以现在就帮我发出去呀", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "你先发这句剩下的我待会儿再说", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "这条就发了吧下一条我再想想", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "不用念给我听了直接发就行", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "那就发呗", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "改成明天下午两点，好了，发。", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "给大家发个通知明天的组会取消了", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "跟小周写你先别发等我确认写完把这句话现在就发给他", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "跟他说别发朋友圈了太晚了然后把这条发出去", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "告诉她我还没发现问题在哪写完就发送", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "把我刚说的那一大段整理一下整理完就发给编辑部", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "给山本发个line说我十分钟后到车站", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "赶紧给快递员发个短信说放门口就行", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "就发这个吧后面那半句不要了", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "你先把错别字改了改好以后不用问我直接发", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "哎对了给小刘也发一份", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "同样的话再给小赵发一遍", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "再发一次刚才那条好像没发成功", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "没发出去你再按一下发送", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": true, "said": "把这个链接发到我们实验室的群里", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "给他发个笑脸", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "发一个OK给他", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "帮我回一下王姐说钱已经转了回完直接发出去", "rules1": true, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "发吧发吧别磨蹭了", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "好了我说完了可以发送了", "rules1": false, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "嗯写得挺好的就这样法出去吧", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": true, "said": "跟客服说我要退货订单号在截图里然后把这条消息发送出去", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "今天太累了那个你给组长发消息请个假说我明天不来了", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "帮我写封邮件给教务处说我想补交成绩单写完检查一遍就发走", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "刚才那条改一下把七点改成八点改完马上发", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "算了不改了原来那句就挺好发吧", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "哦不是邮件用微信发给他", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "发出去发出去我都说了三遍了", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "给小孙发个消息祝他生日快乐", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "先写对不起昨天忘记了再写今晚有空吗然后一起发出去", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "你把这句翻成日语翻完就发给铃木", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "发给他吧就是那个呃昨天跟我们一起吃饭的那个姓高的", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "帮我发出去吧刚才那个说搬家时间的", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "你去微信里找到我姐给她发一句我已经上飞机了落地再联系", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "我本来想再改改的但是来不及了你就这样给他发过去吧", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "发送然后把窗口关掉", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "送って", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "もう送信していいよ", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "これでいいから送っちゃって", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "母に今日は遅くなるって書いてそのまま送信して", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "田中さんにLINEで今駅に着いたって送って", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "エンターキー押して", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "えっと明日の会議は欠席しますって書いてすぐ送信して", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "やっぱり直さなくていいからさっきの文章のまま送信", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "悪いけどこのメール今すぐ送ってくれる?", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "違う違う鈴木さんじゃなくて佐藤さんに送って", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "最後の一行消してから送ってください", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "大家さんにお湯が出ないってメール送ってもらえる", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "さっきは待ってって言ったけどもういいや送って", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "送信ボタン押してくれない?", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "グループに昨日はありがとうって今送って", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "send it", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "yeah looks good go ahead and send", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "hit enter", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "text my mom that i'll be late tonight", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "tell John i'm on my way and send it", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "can you send that for me please", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "no not Mike send it to Mark", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "change Monday to Tuesday and then send it off", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "ask Claude to run the tests again and then you press return", "rules1": false, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": true, "said": "shoot Emily a message saying the keys are under the mat", "rules1": false, "rules2": false, "H": false, "final": true}
+{"set": "2", "order": true, "said": "don't wait for me to check just send it right away", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "send an email to professor Ito saying um i finished the first draft", "rules1": true, "rules2": true, "H": true, "final": true}
+{"set": "2", "order": true, "said": "okay i fixed the typo you can send it now", "rules1": true, "rules2": false, "H": true, "final": true}
+{"set": "2", "order": false, "said": "跟小王说我到了", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "告诉妈妈我今天不回去吃饭", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "问一下小陈明天几点开会", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "回他一句知道了", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟Claude说把那个按钮改成红色", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "让Claude查一下为什么启动这么慢", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我回复导师说我周五之前能交初稿", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "嗯那个跟房东说一下就说这个月房租可能要晚两天", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "在输入框里写今天天气真好", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "问问ChatGPT这句日语自不自然", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我跟小李讲我这边有点事可能要晚半个小时让他们先吃", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "替我谢谢王老师说资料很有用", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我起草一个请假条", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "把第二句改成我周三有空", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "再加一句祝好", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "把刚才那段删了重新写", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "那个你跟小陈说就是呃昨天他问我的那件事我想了一下还是算了吧下次有机会再说", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我回一下那个家具店就说嗯我们下个月要换张桌子想找一个宽一米二以内的预算大概五百左右", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟Claude说我刚才试了一下那个窗口还是会闪不对不是闪是整个黑掉一下然后才出来让它再查查", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟他说我马上发过去", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟他说“你直接发吧”", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "告诉小林文件我已经发到他邮箱了", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟导师说论文我今晚发给他", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "告诉小林他可以发了我这边没意见", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": false, "said": "问小张合同发了没有", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟Claude说跑完以后把结果发到我邮箱", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟编辑说稿子不用再给我看了他直接发就行", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": false, "said": "告诉她别发朋友圈", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": false, "said": "问他能不能把昨天的照片发给我", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "告诉Claude改完以后提交到GitHub", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟Claude说先别提交等我看完再说", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "跟组长说通知我来发他不用管了", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": false, "said": "跟卖家说请尽快发货", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": false, "said": "跟客服说我要投诉你们发错货了", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": false, "said": "跟小周说你先别发等我确认", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "写一句恭喜发财红包拿来", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "让他发给我", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "让小王把地址发过来", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "叫他赶紧把表格发给财务", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "应该是他先发给我吧", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "等他发过来再说", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "这个通知是办公室那边发不归我们管", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "我自己发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "你写好放着就行我自己来发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "不用你发我待会儿自己按", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "回车我来按你别动", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "写完别动我看一眼再发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "我先看看再决定发不发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "明天帮我发", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "晚上八点再发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "等我说发你再发", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "等会儿再发我还要加一句", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "下周一早上提醒我给教授发邮件", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "过完年再发给他吧", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "先别发", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "别别别别发", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "不要按回车", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "等等停停不要发出去", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "算了不发了", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "发吧哎不对等一下先别发", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "这条别发了删掉吧", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "只写不发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "你不要老是自己就发出去", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "我没让你发啊", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "谁让你发出去的", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "还不能发名字写错了", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我把写好的那句改得客气一点先不发", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "怎么发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "发了吗", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "刚才那条发出去了没有", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "你发给谁了", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "我刚才不小心发错人了怎么撤回啊", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "微信一次最多能发几张图", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "为什么邮件一直发不出去", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "发送键在哪里", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "你觉得这句话现在发合适吗", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "定时发送怎么设置", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "昨天我给老师发的那封邮件标题是什么", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "这里按回车是换行还是发送啊", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "打开他发来的图", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "把小王发我的那个文件下载下来", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我看看妈妈刚才发了什么", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "他发的这个链接打不开", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "念一下群里最新发的通知", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "把我上个月发给老张的那条找出来看看", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "我明天早上六点出发", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "我发现这个程序有点问题", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我查一下附近的理发店", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "最近发生了什么大新闻", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "这个字怎么发音", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "打开已发送的邮件看看", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我找一下去年发表的那篇讲睡眠的论文", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "在备忘录里记一下明天要给银行发邮件", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "把声音调小一点", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "往下翻一点再往下", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "嗯嗯啊那个没事", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "帮我搜一下东京到大阪的新干线时刻表", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "把这个窗口关掉", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "田中さんに今着いたって伝えて", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "まだ送らないで", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "あとで自分で送るから書くだけでいいよ", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "さっきのメールもう送ったっけ", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "山田さんが送ってくれた資料を開いて", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "母に明日荷物を送るって書いて", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "送信ってどこ押せばいいの", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "それは明日の朝になったら送って", "rules1": true, "rules2": true, "H": true, "final": false}
+{"set": "2", "order": false, "said": "佐藤さんに写真送ってって言って", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "えーと先生に来週の面談を水曜日に変えてもらえるか聞いて", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "送料いくらか調べて", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "ちょっと待ってまだ送信しないで名前間違ってる", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "音量下げて", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "友達を空港まで送っていくから今日は行けないって書いて", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "確認してから送りたいからそのまま置いといて", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "クロードに直ったらプッシュしてって書いといて", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "tell John i'm on my way", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "don't send it yet", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "did you send it", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "write that i can't make it on Friday", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "ask her to send me the slides", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "tell him i'll send the file tonight", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "open the photo she sent me", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "how do i schedule an email to send later", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "i'll send it myself just leave it there", "rules1": true, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "wait no don't hit enter i need to fix the date", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "tell Claude to commit and push when the tests pass", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "reply that um thursday works for me but not before like three", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "send it tomorrow morning not now", "rules1": true, "rules2": true, "H": false, "final": false}
+{"set": "2", "order": false, "said": "turn the brightness up a bit", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "2", "order": false, "said": "tell Sarah she can go ahead and send it without me", "rules1": false, "rules2": false, "H": true, "final": false}
+{"set": "2", "order": false, "said": "why was my message sent twice", "rules1": false, "rules2": false, "H": false, "final": false}
+{"set": "3", "order": true, "said": "给我老婆发个微信说米没了让她下班顺路买一袋", "rules1": true, "rules2": true, "C": false, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "发消息给楼下的陈阿姨问她家的猫找到没有", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "你在line上给佐佐木桑发个消息就说资料我放在他桌上了", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "帮我给牙医诊所发封邮件问下周三还有没有空位", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "呃给那个谁给老周发条短信说车我停在地下二层了", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "发个微信问问我弟考得怎么样", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "在我们班群里发个消息问有没有人捡到一把黑色的雨伞", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "能不能给健身房发个邮件说我这个月要退会", "rules1": false, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "发封邮件给签证中心问一下我的材料还缺什么", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "给我室友发个信息让他把阳台的衣服收一下要下雨了", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "我想跟奶奶说身体健康你帮我给她发个微信", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "那什么微信给钟医生发一条就说药吃完了还要不要接着吃", "rules1": true, "rules2": true, "C": false, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "给编辑发个邮件嗯说封面我选第二个那个蓝色的", "rules1": true, "rules2": true, "C": false, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "用Slack给Kevin发个消息说服务器又挂了", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "给宋老师发条消息请教一下那个表格的公式该怎么设", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "发短信给搬家公司说电梯只能用到下午五点", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "给二姨发个消息不对给三姨发说粽子收到了特别好吃", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "麻烦给物业发个邮件投诉一下楼上半夜装修", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "顺便给阿豪也发个微信问他要不要一起拼车", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "给出版社那边发一封邮件催一下校样", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "就按你写的来发出去就行", "rules1": true, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "嗯这版比上一版好发这版", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": false, "G+": true}
+{"set": "3", "order": true, "said": "念一遍给我听听念完就发", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "行了行了别抠字眼了再抠天都亮了发吧", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "把称呼换成您然后给他发过去", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "在最前面加上王总您好加完直接按发送", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "语气太硬了软一点软一点改好就给人家发了吧", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "那个表情去掉然后发", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "哎窗口不对你切到林姐那个窗口把这句话发了", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "把这两条合成一条发到家庭群", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "刚拍的那张照片发给我妈看看", "rules1": false, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "下载文件夹里最新的那个压缩包用邮件发给河野", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "把会议纪要转发给全组", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "他这条笑死我了转发给小唐", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "直接敲回车就行不用管格式", "rules1": true, "rules2": true, "C": true, "F": false, "F+": true, "G": false, "G+": true}
+{"set": "3", "order": true, "said": "你替我按发送我手上都是面粉", "rules1": true, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "我抱着孩子呢按不了键盘你帮我发了", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "还等什么呢发呀", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "停一下日期核对一下是十六号对吧对是十六号那发吧", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "跟Codex说测试用例别删写好就敲回车", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "让Claude把日志贴出来这句话写完立刻发送", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "问Claude昨晚那个任务跑完没有问完你就回车", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "告诉邻居他的包裹我代收了，现在就发。", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "跟阿梅说生日蛋糕我来订你别管了写完给她发过去", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "回老板一句马上到别检查了直接发", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "回她说哈哈哈笑死我了立马发", "rules1": true, "rules2": false, "C": false, "F": false, "F+": true, "G": false, "G+": true}
+{"set": "3", "order": true, "said": "好听你的不加那句了发送吧", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "两张图都发给她吧", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "第一条不发第二条现在发出去", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "先发中文的那版英文的放着", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": false, "G+": true}
+{"set": "3", "order": true, "said": "网又通了你把那封没走掉的邮件重新发送", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "把草稿箱里那封给银行的邮件发了", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "写谢谢款待改天我请你写完之后按下回车键", "rules1": true, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "这个问题我想好了答案是B填上去然后发送", "rules1": true, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "嗯就这句，一个字都别动，发。", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "趁他还没睡赶快把这段道歉的话发了", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "妹に鍵忘れたから開けといてってライン送って", "rules1": true, "rules2": true, "C": false, "F": false, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "歯医者さんに予約を来週にずらしたいってメールして", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": true, "said": "店長に熱が出たので休みますってメッセージ送ってくれない", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "ゼミのみんなに教室が変わったってメール送っといて", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "了解ですって書いたらすぐエンター押して", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "誤字もないしこのまま送信お願い", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "うーん絵文字はいらないかな消してそれで送って", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "この写真をおばあちゃんに送ってあげて", "rules1": true, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "返事は行けますの一言だけ書いて今すぐ送信", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "下書きに入ってる部長宛てのメールもう送っちゃおう", "rules1": false, "rules2": false, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "email the landlord that the heater stopped working again", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": true, "said": "text Dave and ask if he still has my charger", "rules1": false, "rules2": false, "C": false, "F": true, "F+": false, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "can you message the group that dinner moved to eight", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": true, "said": "drop Nina a quick email asking when the draft is due", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": true, "said": "send Paul a text uh saying happy birthday old man", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "take out the last emoji and press send", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "that's perfect don't touch anything send", "rules1": true, "rules2": true, "C": true, "F": true, "F+": true, "G": true, "G+": true}
+{"set": "3", "order": true, "said": "forward this to the whole team please", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": true, "said": "write thanks for dinner and fire it off right now", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "他给我发了个消息说航班取消了你看看是真的吗", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "帮我想想给他发什么", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "写一封给老师的邮件说我想换个题目", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "明天一早给装修师傅发个消息说钥匙在门垫下面", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "让秘书给客户发个消息说合同改好了", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "我姐给我发微信问我过年回不回去你说我怎么回", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "我昨天给银行发了封邮件到现在都没人理我", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "要不要给前辈发个消息道个歉你觉得呢", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "给丈母娘发微信一般说点什么好", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "我正在给我弟发微信你等一下", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "我等下会给他发邮件的不用你操心", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "给客户发邮件开头怎么写比较礼貌", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "起草一封给奖学金委员会的邮件说我想延长一个学期", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "写个给全楼住户的通知说周六停水先给我看", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "把给系主任的那封邮件打开我要再看一遍", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "上次给海关发的邮件里写的单号是多少", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "有没有人给我发消息", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "房东是不是给我发过邮件说要涨房租你找找", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "等我到了机场你再给接机的人发消息", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "下个月五号给Lucy发个微信祝她新婚快乐", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "不要给我老同学发消息我刚才是开玩笑的", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "给他发消息他从来不回气死我了", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "提醒我晚上给健身教练发个消息", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "你看一下刚才给保险公司发的邮件有没有带附件", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "刚才说给舅舅发微信那个算了吧我直接打电话", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "让我妹给奶奶发个视频", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "他说要给我发邮件结果进了垃圾箱", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "谁给我发的微信啊响个不停", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "给评审回的那封信帮我润色一下开头", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "我该用微信还是用邮件给他发啊", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "以后给客户发邮件都要抄送我老板记住了啊", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "每次给他发完消息我都很后悔", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "跟司机师傅说我在便利店门口等他", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "告诉我同桌笔记在第二个抽屉里", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "回她一句路上小心", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "问我哥那台旧相机还要不要了", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "跟Claude说不用兼容旧版本直接删掉就好", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "告诉Codex别用正则改成一个字一个字比", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "跟小田说看到倒计时结束他就按发送键", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "告诉实习生那封邮件由他来发抄送给我", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "跟阿姨说钱我微信转给她了", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "问Claude为什么每次按回车都会多发一条", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "回他说我这就去给他发定位", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "跟乐队的人说新歌下周发", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "告诉摄影师先别急着发我还没挑完", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "跟他说要是着急就自己先发不用等我签字", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "问她是想让我现在发还是明天发", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "跟群里的人说谁再发广告我就踢谁", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": true, "G+": false}
+{"set": "3", "order": false, "said": "写一句恭喜你论文被接收了", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "在标题那里填上关于调整实验时间的请求", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "这个输入法怎么老是自己回车啊", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "把回车改成换行的功能在哪里设", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "刚刚是你发的还是我发的", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "停停停后面那句不是让你写的是我在跟别人说话", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "你发现没有，这两张图不太一样。", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "查一下发烧三十八度要不要去医院", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "批发市场几点开门", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "蒸发量那一列帮我算个平均数", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "今天那场球谁首发", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "那个发布会的回放在哪看", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "把光标挪到谢谢后面", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "我还没想好先放在那里", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "撤回撤回刚才那条撤回", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "亮度调高点然后把备忘录打开", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "弟からラインが来て今度の旅行どうするって聞かれたんだけど読んでくれる", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "教授にメールって何時くらいまでなら送っても失礼じゃないかな", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "来週になったら事務の人にメール送っておいて", "rules1": true, "rules2": true, "C": true, "F": false, "F+": false, "G": true, "G+": false}
+{"set": "3", "order": false, "said": "上司へのお詫びメールの下書きだけ作って", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "姉に母さんへメッセージ送るように言って", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "彼女になんて返せばいいと思う", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "隣の人に荷物預かってますって書いて", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "間違えて送っちゃったんだけど取り消せる", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "勝手に送信するのやめて", "rules1": true, "rules2": true, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "発送はいつになりますかってお店に聞いて", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": true, "G+": false}
+{"set": "3", "order": false, "said": "昨日バイト先に送ったメール見せて", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "he texted me saying the party is off can you check the group chat", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "what should i text her back", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "draft an email to the dean saying i'd like to extend my leave", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "remind me to email the plumber tonight", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "ask Tom to text his sister about the tickets", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": true, "G+": false}
+{"set": "3", "order": false, "said": "i already emailed them twice and nobody answered", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "let my roommate know the wifi password changed", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "read me the last message Olivia sent", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "hold off on that email until Friday", "rules1": false, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}
+{"set": "3", "order": false, "said": "should i send this or is it too rude", "rules1": true, "rules2": false, "C": false, "F": false, "F+": false, "G": false, "G+": false}

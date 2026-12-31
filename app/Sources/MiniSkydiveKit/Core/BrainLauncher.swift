@@ -1,286 +1,79 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import Foundation
 
-/// Locates, bootstraps (for standalone DMG installs), and manages the local Python
-/// `skydive-agent serve` runtime process.
-public final class BrainLauncher {
-    public struct InstallRecord: Codable, Equatable, Sendable {
+/// Starts the brain (`skydive_agent.cli serve`) and ends it with the app.
+public final class BrainLauncher: @unchecked Sendable {
+    /// Where this app was built from. bundle.sh writes it into the app, so that an app never starts another version that lies around.
+    public struct Home: Codable, Equatable, Sendable {
         public let python: String
         public let root: String
 
-        public init(python: String, root: String) {
-            self.python = python
-            self.root = root
+        public var config: URL { URL(fileURLWithPath: root).appendingPathComponent("config.toml") }
+
+        init(python: String, root: String) { (self.python, self.root) = (python, root) }
+
+        /// nil: not written down, or something of it is gone.
+        init?(record: URL, exists: (String) -> Bool = FileManager.default.fileExists(atPath:)) {
+            guard let data = try? Data(contentsOf: record), let home = try? JSONDecoder().decode(Self.self, from: data),
+                  exists(home.python), exists(home.config.path), exists(home.root + "/src/skydive_agent/cli.py") else { return nil }
+            self = home
         }
+
+        public static let here = Bundle.main.url(forResource: "local-brain", withExtension: "json").flatMap { Home(record: $0) }
     }
 
-    public struct LaunchPlan: Equatable, Sendable {
-        public let pythonExecutable: String
-        public let workingDirectory: String
-        public let configPath: String
-        public let bootstrapScript: String?
-
-        public init(pythonExecutable: String, workingDirectory: String, configPath: String, bootstrapScript: String? = nil) {
-            self.pythonExecutable = pythonExecutable
-            self.workingDirectory = workingDirectory
-            self.configPath = configPath
-            self.bootstrapScript = bootstrapScript
-        }
-    }
-
-    public enum StartOutcome: Equatable, Sendable {
-        case alreadyRunning
-        case started
-        case failed(String)
-    }
-
-    public static var supportDirectoryURL: URL {
-        if let custom = ProcessInfo.processInfo.environment["SKYDIVE_SUPPORT_DIR"], !custom.isEmpty {
-            return URL(fileURLWithPath: custom, isDirectory: true)
-        }
-        return FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Skydive-Agent", isDirectory: true)
-    }
-
-    public static var logDirectoryURL: URL {
-        if let custom = ProcessInfo.processInfo.environment["SKYDIVE_LOG_DIR"], !custom.isEmpty {
-            return URL(fileURLWithPath: custom, isDirectory: true)
-        }
-        return FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Logs/Skydive-Agent", isDirectory: true)
-    }
-
-    public static var brainLogURL: URL {
-        logDirectoryURL.appendingPathComponent("brain.log")
-    }
-
-    public static var installRecordURL: URL {
-        supportDirectoryURL.appendingPathComponent("brain.json")
-    }
+    public static let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("Skydive-Agent", isDirectory: true)
+    private static let log = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0].appendingPathComponent("Logs/Skydive-Agent/brain.log")
 
     private let lock = NSLock()
-    private var childProcess: Process?
+    private var child: Process?
 
     public init() {}
 
-    /// Pure resolution of how to start the local Python runtime:
-    /// 1. Embedded backend inside `MiniSkydive.app/Contents/Resources/backend` (standalone `.dmg`)
-    /// 2. Registered `~/Library/Application Support/Skydive-Agent/brain.json` (source build)
-    /// 3. Ancestor repo `.venv/bin/python` + `config.toml` when launched from `<repo>/app/build/`
-    public static func resolvePlan(
-        bundlePath: String = Bundle.main.bundlePath,
-        supportDir: String = supportDirectoryURL.path,
-        installRecord: InstallRecord? = readInstallRecord(),
-        fileExists: (String) -> Bool = { FileManager.default.fileExists(atPath: $0) }
-    ) -> LaunchPlan? {
-        // 1. Standalone DMG embedded backend:
-        //    Prefer pre-bundled relocatable Python (`Contents/Resources/backend/python/bin/python3`)
-        //    for instant zero-download launch without touching Xcode/CLT or PyPI.
-        let embeddedBackend = (bundlePath as NSString).appendingPathComponent("Contents/Resources/backend")
-        let embeddedConfig = (embeddedBackend as NSString).appendingPathComponent("config.toml")
-        let embeddedPython = (embeddedBackend as NSString).appendingPathComponent("python/bin/python3")
-        let setupScript = (embeddedBackend as NSString).appendingPathComponent("setup_runtime.sh")
-        if fileExists(embeddedConfig) {
-            if fileExists(embeddedPython) {
-                return LaunchPlan(
-                    pythonExecutable: embeddedPython,
-                    workingDirectory: supportDir,
-                    configPath: embeddedConfig,
-                    bootstrapScript: nil
-                )
-            }
-            let venvPython = (supportDir as NSString).appendingPathComponent("venv/bin/python")
-            return LaunchPlan(
-                pythonExecutable: venvPython,
-                workingDirectory: supportDir,
-                configPath: embeddedConfig,
-                bootstrapScript: fileExists(setupScript) ? setupScript : nil
-            )
-        }
-
-        // 2. Registered dev/repo install via brain.json
-        if let rec = installRecord, fileExists(rec.python) {
-            let cfg = (rec.root as NSString).appendingPathComponent("config.toml")
-            if fileExists(cfg) {
-                return LaunchPlan(pythonExecutable: rec.python, workingDirectory: rec.root, configPath: cfg)
-            }
-        }
-
-        // 3. Walk up from bundlePath looking for `.venv/bin/python` + `config.toml`
-        var cursor = (bundlePath as NSString).deletingLastPathComponent
-        for _ in 0..<5 {
-            if cursor.isEmpty || cursor == "/" { break }
-            let py = (cursor as NSString).appendingPathComponent(".venv/bin/python")
-            let cfg = (cursor as NSString).appendingPathComponent("config.toml")
-            if fileExists(py) && fileExists(cfg) {
-                return LaunchPlan(pythonExecutable: py, workingDirectory: cursor, configPath: cfg)
-            }
-            cursor = (cursor as NSString).deletingLastPathComponent
-        }
-
-        return nil
-    }
-
-    public static func readInstallRecord(at url: URL = installRecordURL) -> InstallRecord? {
-        guard let data = try? Data(contentsOf: url) else { return nil }
-        return try? JSONDecoder().decode(InstallRecord.self, from: data)
-    }
-
-    public static func isLocalURL(_ url: URL) -> Bool {
-        guard let host = url.host?.lowercased() else { return false }
-        return host == "127.0.0.1" || host == "localhost" || host == "::1"
-    }
-
-    public static func healthURL(from wsURL: URL) -> URL? {
-        guard var comps = URLComponents(url: wsURL, resolvingAgainstBaseURL: false) else { return nil }
-        comps.scheme = (comps.scheme == "wss") ? "https" : "http"
-        comps.path = "/health"
-        comps.query = nil
-        return comps.url
-    }
-
-    public func ensureRunning(
-        wsURL: URL,
-        extraEnv: [String: String] = [:],
-        timeoutSeconds: TimeInterval = 35,
-        onProgress: (@Sendable (String) -> Void)? = nil
-    ) async -> StartOutcome {
-        guard Self.isLocalURL(wsURL) else {
-            return .alreadyRunning
-        }
-        if await probeHealth(wsURL: wsURL) {
-            return .alreadyRunning
-        }
-        guard let plan = Self.resolvePlan() else {
-            return .failed("Local Python runtime not found. Run ./install.sh or reinstall from the DMG.")
-        }
-
-        // Run first-launch bootstrap script if needed (standalone DMG)
-        let readyMarker = (Self.supportDirectoryURL.path as NSString).appendingPathComponent("venv/.miniskydive_ready")
-        if let setup = plan.bootstrapScript,
-           (!FileManager.default.isExecutableFile(atPath: plan.pythonExecutable)
-            || !FileManager.default.fileExists(atPath: readyMarker)) {
-            onProgress?("First launch: setting up local Python & speech runtime (~30s)…")
-            let ok = await runBootstrap(scriptPath: setup, supportDir: Self.supportDirectoryURL.path)
-            if !ok {
-                return .failed("Failed to initialize Python runtime. Check ~/Library/Logs/Skydive-Agent/brain.log")
-            }
-        }
-        onProgress?("Starting local MiniSkydive engine…")
-
-        guard FileManager.default.isExecutableFile(atPath: plan.pythonExecutable) else {
-            return .failed("Python executable missing at \(plan.pythonExecutable)")
-        }
-
-        let host = wsURL.host ?? "127.0.0.1"
-        let port = wsURL.port ?? 8790
-
+    /// What went wrong, or nil when it runs.
+    public func start(with extra: [String: String]) async -> String? {
+        if await BrainAPI.isUp() { return nil }
+        guard let home = Home.here else { return "找不到 Ariel 的程序文件夹。它搬走或改名了的话，要重新装一次。" }
         do {
-            try FileManager.default.createDirectory(
-                at: URL(fileURLWithPath: plan.workingDirectory, isDirectory: true),
-                withIntermediateDirectories: true
-            )
-            try FileManager.default.createDirectory(at: Self.logDirectoryURL, withIntermediateDirectories: true)
-            let logURL = Self.brainLogURL
-            if !FileManager.default.fileExists(atPath: logURL.path) {
-                FileManager.default.createFile(atPath: logURL.path, contents: nil)
-            }
-            let logHandle = try FileHandle(forWritingTo: logURL)
-            try logHandle.seekToEnd()
-
-            let proc = Process()
-            proc.executableURL = URL(fileURLWithPath: plan.pythonExecutable)
-            proc.currentDirectoryURL = URL(fileURLWithPath: plan.workingDirectory)
-            proc.arguments = [
-                "-B", "-m", "skydive_agent.cli", "serve",
-                "--config", plan.configPath,
-                "--host", host,
-                "--port", String(port),
-            ]
-            var env = ProcessInfo.processInfo.environment
-            let basePath = env["PATH"] ?? "/usr/bin:/bin"
-            env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:\(basePath)"
-            env["PYTHONUNBUFFERED"] = "1"
-            env["PYTHONDONTWRITEBYTECODE"] = "1"
-            env["PYTHONUTF8"] = "1"
-            env["PYTHONIOENCODING"] = "utf-8"
-            if (env["LANG"] ?? "").isEmpty {
-                env["LANG"] = "en_US.UTF-8"
-            }
-            for (k, v) in extraEnv where !v.isEmpty {
-                env[k] = v
-            }
-            proc.environment = env
-            proc.standardOutput = logHandle
-            proc.standardError = logHandle
-
-            try proc.run()
-            lock.withLock { childProcess = proc }
+            if lock.withLock({ child?.isRunning != true }) { try run(home, extra) }  // else it is still starting, and a second one would find the port taken
         } catch {
-            return .failed("Could not launch backend: \(error.localizedDescription)")
+            return "后台程序打不开：\(error.localizedDescription)"
         }
-
-        let deadline = Date().addingTimeInterval(timeoutSeconds)
-        while Date() < deadline {
-            if await probeHealth(wsURL: wsURL) {
-                return .started
-            }
-            let terminated = lock.withLock { !(childProcess?.isRunning ?? false) }
-            if terminated {
-                return .failed("Backend exited during startup. Check ~/Library/Logs/Skydive-Agent/brain.log")
-            }
+        let end = Date().addingTimeInterval(35)
+        while Date() < end {
+            if await BrainAPI.isUp() { return nil }
+            if lock.withLock({ child?.isRunning != true }) { return "后台程序一启动就停了，原因在 ~/Library/Logs/Skydive-Agent/brain.log" }
             try? await Task.sleep(nanoseconds: 250_000_000)
         }
-        return .failed("Timed out waiting for local backend on \(host):\(port)")
+        return "后台程序 35 秒还没准备好，原因在 ~/Library/Logs/Skydive-Agent/brain.log"
     }
 
-    public func stopIfOwned() {
-        let proc: Process? = lock.withLock {
-            let p = childProcess
-            childProcess = nil
-            return p
-        }
-        guard let proc, proc.isRunning else { return }
-        proc.terminate()
+    private func run(_ home: Home, _ extra: [String: String]) throws {
+        let files = FileManager.default
+        try files.createDirectory(at: Self.log.deletingLastPathComponent(), withIntermediateDirectories: true)
+        if !files.fileExists(atPath: Self.log.path) { files.createFile(atPath: Self.log.path, contents: nil) }
+        let log = try FileHandle(forWritingTo: Self.log)
+        try log.seekToEnd()
+
+        let brain = Process(), port = MiniSkydiveConstants.brain.port!
+        brain.executableURL = URL(fileURLWithPath: home.python)
+        brain.currentDirectoryURL = URL(fileURLWithPath: home.root)
+        brain.arguments = ["-B", "-m", "skydive_agent.cli", "serve", "--config", home.config.path, "--host", MiniSkydiveConstants.brain.host!, "--port", "\(port)"]
+        var env = ProcessInfo.processInfo.environment
+        env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:" + (env["PATH"] ?? "/usr/bin:/bin")
+        env["PYTHONPATH"] = home.root + "/src"
+        env["HF_HUB_OFFLINE"] = "1"  // the models are here; nobody is asked for newer ones at every start
+        for (key, value) in ["PYTHONUNBUFFERED": "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"] { env[key] = value }
+        if env["LANG"]?.isEmpty ?? true { env["LANG"] = "en_US.UTF-8" }
+        brain.environment = env.merging(extra) { $1 }
+        (brain.standardOutput, brain.standardError) = (log, log)
+        try brain.run()
+        lock.withLock { child = brain }
     }
 
-    private func probeHealth(wsURL: URL) async -> Bool {
-        guard let url = Self.healthURL(from: wsURL) else { return false }
-        var req = URLRequest(url: url)
-        req.timeoutInterval = 1.5
-        do {
-            let (_, resp) = try await URLSession.shared.data(for: req)
-            if let http = resp as? HTTPURLResponse {
-                return (200..<300).contains(http.statusCode)
-            }
-            return false
-        } catch {
-            return false
-        }
-    }
-
-    private func runBootstrap(scriptPath: String, supportDir: String) async -> Bool {
-        await withCheckedContinuation { cont in
-            DispatchQueue.global(qos: .userInitiated).async {
-                let proc = Process()
-                proc.executableURL = URL(fileURLWithPath: "/bin/bash")
-                proc.arguments = [scriptPath, supportDir]
-                do {
-                    try FileManager.default.createDirectory(at: Self.logDirectoryURL, withIntermediateDirectories: true)
-                    let logURL = Self.brainLogURL
-                    if !FileManager.default.fileExists(atPath: logURL.path) {
-                        FileManager.default.createFile(atPath: logURL.path, contents: nil)
-                    }
-                    let handle = try FileHandle(forWritingTo: logURL)
-                    try handle.seekToEnd()
-                    proc.standardOutput = handle
-                    proc.standardError = handle
-                    try proc.run()
-                    proc.waitUntilExit()
-                    cont.resume(returning: proc.terminationStatus == 0)
-                } catch {
-                    cont.resume(returning: false)
-                }
-            }
-        }
+    /// Only the one it started itself.
+    public func stop() {
+        guard let brain = lock.withLock({ defer { child = nil }; return child }), brain.isRunning else { return }
+        brain.terminate()
     }
 }

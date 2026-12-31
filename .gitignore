@@ -15,21 +15,28 @@ app/build/
 .DS_Store
 
 # Runtime logs, recordings & session history
-runs/
+/runs/
 *.log
 .env
 .env.local
 
-# Release archives & Android binary build caches
-/SkyDive-Arena.html
 dist/
 *.zip
 *.dmg
-*.apk
-*.jks
-android/.gradle/
-android/build/
-android/app/build/
-android/app/libs/*.aar
-android/app/src/main/assets/models/
-android/keystore/
+
+# Yours alone: never commit these (docs/voice.md)
+voice/me*.json
+my_words.json
+my_commands.txt
+*.pcm
+*.wav
+*.m4a
+
+# Ariel: local models, builds and test runs
+/asr-venv/
+/models/
+.perf/
+app/build-next/
+app/build.staging/
+bench/desktop/runs/
+bench/desktop/retired/

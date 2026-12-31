@@ -1,22 +1,7 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AppKit
 import MetalKit
 import simd
-
-extension NSColor {
-    convenience init(ink hex: Int, alpha: CGFloat = 1) {
-        self.init(hex: UInt32(truncatingIfNeeded: hex), alpha: alpha)
-    }
-}
-
-/// Points and diameters are in display-local AppKit points, measured from the top left.
-struct InkStroke {
-    let points: [CGPoint]
-    let color: NSColor
-    let width: CGFloat
-    let marker: Bool
-    let duration: Double
-    var ttlMs: Int? = nil
-}
 
 private typealias XY = SIMD2<Float>
 private typealias Vec4 = SIMD4<Float>
@@ -38,21 +23,13 @@ private struct Brush {
         self.marker = marker
     }
 
-    func radius(speed: Float, distance: Float, total: Float? = nil, closed: Bool = false) -> Float {
+    func radius(speed: Float, distance: Float) -> Float {
         let undulation = sin(0.052 * distance) + 0.5 * sin(0.121 * distance)
         if marker { return diameter * (0.5 + 0.007 * undulation) }
-        var taper: Float = closed ? 1 : distance / max(2, diameter * 2)
-        var belly: Float = 1
-        if !closed, let length = total {
-            if length < 1 { return 0.5 * diameter }
-            let head = min(length * 0.24, max(diameter * 2.6, length * 0.06))
-            let tail = min(length * 0.30, max(diameter * 3.6, length * 0.10))
-            taper = min(distance / head, (length - distance) / tail)
-            belly = 0.90 + 0.16 * sin(.pi * distance / length)
-        }
+        let taper = distance / max(2, diameter * 2)
         let pressure = 1.10 - 0.26 * speed / (speed + 900)
         let eased = pow(max(0, min(taper, 1)), 0.74)
-        return max(0.17, diameter * 0.5 * eased * pressure * belly * (1 + 0.022 * undulation))
+        return max(0.17, diameter * 0.5 * eased * pressure * (1 + 0.022 * undulation))
     }
 }
 
@@ -91,105 +68,6 @@ private enum Spline {
             let u = 1 - t
             let chord = b + (c - b) * (t * t * (3 - 2 * t))
             emit(chord + (m * u - n * t) * (t * u))
-        }
-    }
-}
-
-private struct ArcPath {
-    struct Sample {
-        var p: XY
-        var distance: Float
-    }
-    var samples: [Sample]
-    let isClosed: Bool
-    var length: Float { samples.last?.distance ?? 0 }
-
-    init(_ points: [CGPoint], diameter: Float) {
-        var knots: [XY] = []
-        for p in points where knots.last.map({ simd_distance($0, p.xy) > 0.01 }) ?? true {
-            knots.append(p.xy)
-        }
-        var last = knots[0]
-        var length: Float = 0
-        samples = [Sample(p: last, distance: 0)]
-        let end = knots.count - 1
-        let loop = end > 2 && simd_distance(knots[0], knots[end]) < 0.01
-        self.isClosed = loop
-        for i in 0..<end {
-            let b = knots[i], c = knots[i + 1]
-            let a = i > 0 ? knots[i - 1] : (loop ? knots[end - 1] : 2 * b - c)
-            let d = i + 2 <= end ? knots[i + 2] : (loop ? knots[1] : 2 * c - b)
-            Spline.span(a, b, c, d, diameter: diameter) { p in
-                length += simd_distance(last, p)
-                samples.append(Sample(p: p, distance: length))
-                last = p
-            }
-        }
-    }
-}
-
-private struct InkCursorFlight {
-    let origin: XY
-    let destination: XY
-
-    func at(_ t: Float) -> XY {
-        let v = destination - origin
-        let distance = simd_length(v)
-        let normal = XY(v.y, -v.x) / max(1, distance)
-        let bow = normal * min(distance * 0.19, 72)
-        let u = t * t * (3 - 2 * t)
-        return origin + v * u + bow * (4 * u * (1 - u))
-    }
-}
-
-/// Progress is measured along the spline's arc, independently of frame rate
-/// and the number of control points the sender happened to supply.
-private final class InkPacing {
-    let path: ArcPath
-    let brush: Brush
-    let duration: Double
-    let flight: InkCursorFlight?
-    let flightTime: Double
-    var next = 1
-    var tip: XY
-    var travel: Float = 0
-    var radius: Float
-
-    init(stroke: InkStroke, previous: XY?, flightTime: Double) {
-        brush = Brush(stroke.color, stroke.width, stroke.marker)
-        path = ArcPath(stroke.points, diameter: brush.diameter)
-        tip = path.samples[0].p
-        duration = max(0, stroke.duration)
-        self.flightTime = previous == nil || duration == 0 ? 0 : max(0, flightTime)
-        if let previous {
-            flight = InkCursorFlight(origin: previous, destination: tip)
-        } else {
-            flight = nil
-        }
-        radius = brush.radius(speed: 0, distance: 0, total: path.length, closed: path.isClosed)
-    }
-
-    func advance(_ progress: Float, into dabs: inout [Dab]) {
-        let phase = 2 * Float.pi * progress
-        let eased = progress - 0.58 * sin(phase) / (2 * Float.pi)
-        let target = progress == 1 ? path.length : eased * path.length
-        let average = path.length / Float(max(0.001, duration))
-        let speed = average * (1 - 0.58 * cos(phase))
-        if path.length == 0 && next == 1 {
-            dabs.append(Dab(tip, tip, radius, radius))
-            next += 1
-        }
-        while next < path.samples.count && travel < target {
-            let end = path.samples[next]
-            let f = min(1, (target - travel) / max(0.00001, end.distance - travel))
-            let point = tip + (end.p - tip) * f
-            let distance = min(end.distance, target)
-            let r = brush.radius(speed: speed, distance: distance, total: path.length, closed: path.isClosed)
-            dabs.append(Dab(tip, point, radius, r))
-            tip = point
-            radius = r
-            travel = distance
-            if end.distance <= target { next += 1 }
         }
     }
 }
@@ -364,10 +242,6 @@ fragment half4 submittedInk(float4 position [[position]],
     float x = dot(relative, float2(0.79, 0.21));
     float wave = sin(time * 2.8 - 10.0 * x);
     float shine = 0.019 * (wave + 1);
-    if (u[1].y >= 0) {
-        float delta = fma(-1.55, u[1].y, x + 0.26);
-        shine += 0.44 * exp(-delta * delta * 53.0);
-    }
     float fade = 1;
     if (u[1].x > 0) {
         float radial = length(relative - 0.5);
@@ -560,7 +434,7 @@ private final class RasterInkSurface {
     }
 
     func render(_ cmd: MTLCommandBuffer, pass: MTLRenderPassDescriptor,
-                time: Float, fade: Float, shimmer: Float, cursor: [Vec4]) {
+                time: Float, fade: Float, cursor: [Vec4]) {
         guard let encoder = cmd.makeRenderCommandEncoder(descriptor: pass) else { return }
         defer { encoder.endEncoding() }
         var bounds = inkBounds.insetBy(dx: -7, dy: -7)
@@ -572,7 +446,7 @@ private final class RasterInkSurface {
         let span = inkBounds.isNull ? screen : inkBounds
         var uniforms = [
             Vec4(Float(screen.width), Float(screen.height), Float(scale), time),
-            Vec4(fade, shimmer, brush?.marker == true ? 1 : 0, brush == nil ? 0 : 1),
+            Vec4(fade, 0, brush?.marker == true ? 1 : 0, brush == nil ? 0 : 1),
             brush?.rgba ?? .zero
         ]
         uniforms += cursor
@@ -593,36 +467,20 @@ private extension SIMD4 where Scalar == Float {
     var xy: XY { XY(x, y) }
 }
 
+/// What the user draws by hand. It stays until it is cleared, and then dissolves.
 final class MetalInkCanvas: MTKView {
+    private static let dissolveSeconds = 0.65
+
     private let surface: RasterInkSurface
     private let epoch = CACurrentMediaTime()
-    private var pending: [(stroke: InkStroke, flight: Double)] = []
-    private var head = 0
-    private var motion: InkPacing?
-    private var previous: XY?
-    private var start: Double = 0
     private var cursor = InkCursor()
     private var dissolveEnd: Double?
-    private var dissolveDuration: Double = 0.65
-    private var pulseStart: Double?
-
-    // The two paint textures are flattened. Retain geometry, not a full-screen
-    // texture per stroke, so expiring one mark preserves overlapping paint.
-    private struct Paint {
-        let brush: Brush
-        var dabs: [Dab]
-        var expiry = Double.infinity
-    }
-    private var dry: [Paint] = []
-    private var wet: Paint?
-    private var nextExpiry = Double.infinity
-
-    // Hold scripted playback while the hand owns the wet plane. Mouse events
-    // queue geometry only. All GPU encoding stays on the MTKView render tick.
     private var hand: Freehand?
-    private var handStart: Double = 0
-    private var handUpdates: [(Brush, [Dab], Bool)] = []
-    private var interrupt = false
+    private var strokes: [(brush: Brush, dabs: [Dab], finished: Bool)] = []  // mouse events queue geometry only; the GPU works in draw()
+    private(set) var hasInk = false
+    var isEmpty: Bool { !hasInk && dissolveEnd == nil }
+    /// The last of it has dissolved.
+    var onGone: (() -> Void)?
     override var isOpaque: Bool { false }
 
     init(size: CGSize, scale: CGFloat) throws {
@@ -646,60 +504,24 @@ final class MetalInkCanvas: MTKView {
     @available(*, unavailable)
     required init(coder: NSCoder) { fatalError("Use init(size:scale:)") }
 
-    var hasInk: Bool {
-        !dry.isEmpty || wet != nil || !pending.isEmpty || hand != nil || !handUpdates.isEmpty
-    }
-    var readyIn: Double { max(0, (dissolveEnd ?? 0) - CACurrentMediaTime()) }
-
-    func enqueue(_ stroke: InkStroke, flight: Double = 0.14) {
-        guard !stroke.points.isEmpty,
-              stroke.points.allSatisfy({ abs($0.x) < 1e7 && abs($0.y) < 1e7 }),
-              stroke.duration.isFinite, flight.isFinite else { return }
-        if pending.isEmpty {
-            let now = CACurrentMediaTime()
-            if now - start >= 0.45 { previous = nil }
-            start = max(now, dissolveEnd ?? 0)
-        }
-        pending.append((stroke, flight))
-        isPaused = false
-    }
-
-    func shimmer() {
-        pulseStart = max(CACurrentMediaTime(), dissolveEnd ?? 0)
-        isPaused = false
-    }
-
     func clear() {
         guard hasInk else { return }
-        dry.removeAll()
-        wet = nil
-        nextExpiry = .infinity
-        pending.removeAll()
-        head = 0
-        motion = nil
-        previous = nil
+        hasInk = false
         hand = nil
-        handUpdates.removeAll()
-        interrupt = false
-        pulseStart = nil
+        strokes.removeAll()
         cursor = InkCursor()
-        // Freeze the existing textures (including any unfinished stroke).
-        // New input accumulates separately until the old image is gone.
-        if dissolveEnd == nil {
-            dissolveDuration = 0.65
-            dissolveEnd = CACurrentMediaTime() + dissolveDuration
-        }
+        // What stands there is frozen, also a stroke that is not finished; new ink waits until it is gone.
+        if dissolveEnd == nil { dissolveEnd = CACurrentMediaTime() + Self.dissolveSeconds }
         isPaused = false
     }
 
     func beginDoodle(at point: CGPoint, color: NSColor, width: CGFloat, marker: Bool) {
         endDoodle()
-        handStart = CACurrentMediaTime()
-        hand = Freehand(point.xy, brush: Brush(color, width, marker), now: handStart)
-        if pending.isEmpty { previous = nil }
-        interrupt = true
+        let now = CACurrentMediaTime()
+        hand = Freehand(point.xy, brush: Brush(color, width, marker), now: now)
+        hasInk = true
         cursor = InkCursor()
-        cursor.move(to: point.xy, at: handStart)
+        cursor.move(to: point.xy, at: now)
         isPaused = false
     }
 
@@ -707,139 +529,46 @@ final class MetalInkCanvas: MTKView {
         guard let hand else { return }
         let now = CACurrentMediaTime()
         let dabs = hand.add(point.xy, now: now)
-        if !dabs.isEmpty { handUpdates.append((hand.brush, dabs, false)) }
+        if !dabs.isEmpty { strokes.append((hand.brush, dabs, false)) }
         cursor.move(to: point.xy, at: now)
         isPaused = false
     }
 
     func endDoodle() {
         guard let hand else { return }
-        let now = CACurrentMediaTime()
-        handUpdates.append((hand.brush, hand.add(nil, now: now), true))
+        strokes.append((hand.brush, hand.add(nil, now: CACurrentMediaTime()), true))
         self.hand = nil
-        start += max(0, now - max(start, handStart))
         isPaused = false
     }
 
-    func expire(at time: Double) {
-        if time >= nextExpiry { isPaused = false }
-    }
-
-    private func repaintIfExpired(_ now: Double, in cmd: MTLCommandBuffer) {
-        guard now >= nextExpiry else { return }
-        let remaining = dry.filter { $0.expiry > now }
-        if remaining.isEmpty && wet == nil && pending.isEmpty && hand == nil {
-            // Gently dissolve the completed drawing away instead of snapping it off abruptly.
-            dry.removeAll()
-            nextExpiry = .infinity
-            if dissolveEnd == nil {
-                dissolveDuration = 1.5
-                dissolveEnd = now + dissolveDuration
-            }
-            return
-        }
-        dry = remaining
-        nextExpiry = .infinity
-        surface.needsReset = true
-        surface.resetIfNeeded(cmd)
-        for paint in dry {
-            surface.deposit(paint.dabs, with: paint.brush, in: cmd)
-            surface.finish(cmd)
-            nextExpiry = min(nextExpiry, paint.expiry)
-        }
-        if let wet { surface.deposit(wet.dabs, with: wet.brush, in: cmd) }
-    }
-
-    private func paint(_ dabs: [Dab], with brush: Brush, in cmd: MTLCommandBuffer) {
-        guard !dabs.isEmpty else { return }
-        if wet == nil { wet = Paint(brush: brush, dabs: []) }
-        wet?.dabs.append(contentsOf: dabs)
-        surface.deposit(dabs, with: brush, in: cmd)
-    }
-
-    private func finish(_ cmd: MTLCommandBuffer, at now: Double, ttlMs: Int? = nil) {
-        guard var paint = wet else { return }
-        surface.finish(cmd)
-        if let ttlMs, ttlMs > 0 {
-            paint.expiry = now + Double(ttlMs) / 1000
-            // Keep multi-stroke drawings intact until the last stroke expires, then dissolve smoothly together.
-            for idx in dry.indices where dry[idx].expiry.isFinite && dry[idx].expiry < paint.expiry {
-                dry[idx].expiry = paint.expiry
-            }
-            nextExpiry = dry.reduce(paint.expiry) { min($0, $1.expiry) }
-        }
-        dry.append(paint)
-        wet = nil
-    }
-
-    private func advance(_ now: Double, in cmd: MTLCommandBuffer) {
-        repaintIfExpired(now, in: cmd)
-        if interrupt {
-            finish(cmd, at: now, ttlMs: motion == nil ? nil : pending[head].stroke.ttlMs)
-            interrupt = false
-        }
-        for (brush, dabs, finished) in handUpdates {
-            paint(dabs, with: brush, in: cmd)
-            if finished { finish(cmd, at: now) }
-        }
-        handUpdates.removeAll(keepingCapacity: true)
-        guard hand == nil else { return }
-
-        // Carry overshoot forward instead of adding one frame to every
-        // short stroke. Bound the per-tick work for bursts of instant ink.
-        let limit = min(pending.count, head + 32)
-        while head < limit && now >= start {
-            let request = pending[head]
-            if motion == nil {
-                motion = InkPacing(stroke: request.stroke, previous: previous, flightTime: request.flight)
-            }
-            guard let motion else { break }
-            let elapsed = now - start
-            if elapsed < motion.flightTime, let flight = motion.flight {
-                cursor.move(to: flight.at(Float(elapsed / motion.flightTime)), at: now)
-                return
-            }
-            let progress = motion.duration == 0 ? 1 : min(1, (elapsed - motion.flightTime) / motion.duration)
-            var dabs: [Dab] = []
-            motion.advance(Float(progress), into: &dabs)
-            paint(dabs, with: motion.brush, in: cmd)
-            cursor.move(to: motion.tip, at: now)
-            guard progress >= 1 else { return }
-            finish(cmd, at: now, ttlMs: request.stroke.ttlMs)
-            previous = motion.tip
-            start += motion.flightTime + motion.duration
-            head += 1
-            self.motion = nil
-        }
-        if head == pending.count {
-            head = 0
-            pending.removeAll(keepingCapacity: true)
-        } else if head > 256 && head * 2 > pending.count {
-            pending.removeFirst(head)
-            head = 0
-        }
-    }
-
-    override func draw(_ dirtyRect: NSRect) {
-        guard let pass = currentRenderPassDescriptor, let drawable = currentDrawable,
-              let cmd = surface.queue.makeCommandBuffer() else { return }
-        let now = CACurrentMediaTime()
+    /// Puts what has been drawn since the last time onto the surface.
+    private func paint(in cmd: MTLCommandBuffer, at now: Double) {
         if let end = dissolveEnd, now >= end {
             dissolveEnd = nil
             surface.needsReset = true
+            if !hasInk { DispatchQueue.main.async { [weak self] in self?.onGone?() } }
         }
         surface.resetIfNeeded(cmd)
-        if dissolveEnd == nil { advance(now, in: cmd) }
-        let fade = dissolveEnd.map { 1 - Float(($0 - now) / max(0.05, dissolveDuration)) } ?? 0
-        if let pulse = pulseStart, now > pulse + 2.1 { pulseStart = nil }
-        let shine = pulseStart.map { Float((now - $0) / 1.22) } ?? -1
+        guard dissolveEnd == nil else { return }
+        for stroke in strokes {
+            surface.deposit(stroke.dabs, with: stroke.brush, in: cmd)
+            if stroke.finished { surface.finish(cmd) }
+        }
+        strokes.removeAll(keepingCapacity: true)
+    }
+
+    func render(into pass: MTLRenderPassDescriptor, _ cmd: MTLCommandBuffer, at now: Double) -> Bool {
+        paint(in: cmd, at: now)
         let trail = cursor.uniforms(at: now)
-        surface.render(cmd, pass: pass, time: Float(now - epoch), fade: fade,
-                       shimmer: shine, cursor: trail)
+        surface.render(cmd, pass: pass, time: Float(now - epoch), fade: dissolveEnd.map { 1 - Float(($0 - now) / Self.dissolveSeconds) } ?? 0, cursor: trail)
+        return dissolveEnd != nil || trail[0].z > 0  // it goes on moving
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard let pass = currentRenderPassDescriptor, let drawable = currentDrawable, let cmd = surface.queue.makeCommandBuffer() else { return }
+        let moves = render(into: pass, cmd, at: CACurrentMediaTime())
         cmd.present(drawable)
         cmd.commit()
-        if dissolveEnd == nil && pulseStart == nil && trail[0].z == 0 && (pending.isEmpty || hand != nil) {
-            isPaused = true
-        }
+        if !moves { isPaused = true }
     }
 }

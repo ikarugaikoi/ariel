@@ -17,5 +17,5 @@ body:
   - type: input
     id: modules
     attributes:
-      label: Target Platforms or Modules / 涉及平台或模块
-      placeholder: e.g. macOS, Windows, Linux, Android, Arena, Core
+      label: Part of Ariel / 涉及哪一部分
+      placeholder: e.g. voice, app, model, docs

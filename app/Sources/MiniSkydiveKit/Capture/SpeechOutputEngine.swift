@@ -1,21 +1,16 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import AVFoundation
 import Foundation
 import NaturalLanguage
 
-/// Zero-MB native macOS `AVSpeechSynthesizer` + HTTP `/v1/audio/speech` `AVAudioPlayer`
-/// with automatic Chinese/English language detection and instant Barge-in cancellation.
+/// Says Ariel's answers aloud: with a voice of the Mac that fits the language, or as sound that a service has made of them.
 public final class SpeechOutputEngine: NSObject, AVSpeechSynthesizerDelegate, AVAudioPlayerDelegate {
     public var onSpeakingChanged: ((Bool) -> Void)?
 
     public private(set) var isSpeaking: Bool = false {
         didSet {
-            if oldValue != isSpeaking {
-                let state = isSpeaking
-                let callback = self.onSpeakingChanged
-                DispatchQueue.main.async {
-                    callback?(state)
-                }
-            }
+            guard oldValue != isSpeaking else { return }
+            DispatchQueue.main.async { [isSpeaking, onSpeakingChanged] in onSpeakingChanged?(isSpeaking) }
         }
     }
 
@@ -28,7 +23,6 @@ public final class SpeechOutputEngine: NSObject, AVSpeechSynthesizerDelegate, AV
         synthesizer.delegate = self
     }
 
-    /// Speak `text` using zero-size macOS native voices (auto-selecting `zh-CN` vs `en-US` by text language).
     public func speakNative(text: String, rate: Double = 1.0, preferredVoice: String = "") {
         let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return }
@@ -57,7 +51,6 @@ public final class SpeechOutputEngine: NSObject, AVSpeechSynthesizerDelegate, AV
         lock.unlock()
     }
 
-    /// Play WAV/MP3 audio bytes synthesized from an OpenAI-compatible `/v1/audio/speech` endpoint.
     public func playAudioData(_ data: Data) {
         guard !data.isEmpty else { return }
         stop()
@@ -72,11 +65,10 @@ public final class SpeechOutputEngine: NSObject, AVSpeechSynthesizerDelegate, AV
                 self.isSpeaking = true
             }
         } catch {
-            NSLog("MiniSkydive TTS audio player error: %@", error.localizedDescription)
+            NSLog("Ariel: TTS audio player error: %@", error.localizedDescription)
         }
     }
 
-    /// Immediately interrupt any active speech synthesis or audio playback (<5ms barge-in).
     public func stop() {
         lock.lock()
         if synthesizer.isSpeaking || synthesizer.isPaused {
@@ -110,9 +102,11 @@ public final class SpeechOutputEngine: NSObject, AVSpeechSynthesizerDelegate, AV
         return "en-US"
     }
 
+    private static let voices = AVSpeechSynthesisVoice.speechVoices()  // asking takes 50 to 80 ms
+
     private static func bestSystemVoice(forLanguagePrefix prefix: String) -> AVSpeechSynthesisVoice? {
         let shortPrefix = String(prefix.prefix(2)).lowercased()
-        let matching = AVSpeechSynthesisVoice.speechVoices().filter {
+        let matching = voices.filter {
             $0.language.lowercased().hasPrefix(shortPrefix)
         }
         return matching.max { lhs, rhs in
@@ -123,27 +117,14 @@ public final class SpeechOutputEngine: NSObject, AVSpeechSynthesizerDelegate, AV
     // MARK: - Delegates
 
     public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
-        lock.lock()
-        if !synthesizer.isSpeaking {
-            isSpeaking = false
-        }
-        lock.unlock()
+        lock.withLock { if !synthesizer.isSpeaking { isSpeaking = false } }
     }
 
     public func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didCancel utterance: AVSpeechUtterance) {
-        lock.lock()
-        if !synthesizer.isSpeaking {
-            isSpeaking = false
-        }
-        lock.unlock()
+        self.speechSynthesizer(synthesizer, didFinish: utterance)
     }
 
     public func audioPlayerDidFinishPlaying(_ player: AVAudioPlayer, successfully flag: Bool) {
-        lock.lock()
-        if audioPlayer === player {
-            audioPlayer = nil
-            isSpeaking = false
-        }
-        lock.unlock()
+        lock.withLock { if audioPlayer === player { (audioPlayer, isSpeaking) = (nil, false) } }
     }
 }

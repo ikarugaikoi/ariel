@@ -1,0 +1,139 @@
+version,desk,case,time,right,caption,lag,text,act,total
+before,still,press send,1,1,0.62,0.28,1.03,1.84,3.52
+before,still,open a chat,1,1,0.3,0.26,1.06,1.9,3.34
+before,still,write,1,1,0.34,0.24,1.21,2.02,4.49
+before,still,"write, do not send",1,1,0.42,0.25,1.03,1.89,4.62
+before,still,write and send,1,1,0.42,0.27,1.7,2.58,6.24
+before,still,pause inside,1,1,0.34,0.27,1.06,1.89,4.36
+before,still,scroll,1,1,0.3,0.26,1.02,1.54,3.1
+before,still,click on a page,1,1,0.3,0.53,1.06,1.94,3.48
+before,still,press send,2,1,0.62,0.28,1.01,1.8,3.27
+before,still,open a chat,2,1,0.3,0.26,1.05,1.85,3.62
+before,still,write,2,1,0.34,0.25,1.12,1.88,4.32
+before,still,"write, do not send",2,1,0.41,0.25,1.03,1.8,4.18
+before,still,write and send,2,1,0.42,0.27,1.08,1.97,5.69
+before,still,pause inside,2,1,0.34,0.28,1.07,1.91,4.31
+before,still,scroll,2,1,0.29,0.26,1.01,1.51,3.03
+before,still,click on a page,2,1,0.3,0.53,1.28,2.14,3.79
+before,still,press send,3,1,0.62,0.28,1.25,2.05,3.82
+before,still,open a chat,3,1,0.3,0.26,1.02,1.82,3.24
+before,still,write,3,1,0.34,0.25,1.11,1.91,4.3
+before,still,"write, do not send",3,1,0.42,0.25,1.05,1.88,4.22
+before,still,write and send,3,1,0.42,0.27,1.07,1.94,5.43
+before,still,pause inside,3,1,0.33,0.27,1.06,1.93,4.35
+before,still,scroll,3,1,0.3,0.26,1.01,1.53,3.19
+before,still,click on a page,3,1,0.3,0.52,1.09,1.95,3.52
+first build,still,press send,1,1,0.29,0.08,0.36,1.21,1.38
+first build,still,open a chat,1,1,0.18,0.08,0.35,0.55,0.72
+first build,still,write,1,1,0.1,0.12,0.44,0.83,1.26
+first build,still,"write, do not send",1,1,0.3,0.08,0.4,0.81,1.22
+first build,still,write and send,1,1,0.29,0.12,0.37,1.21,2.78
+first build,still,pause inside,1,1,0.1,0.12,0.4,0.82,1.25
+first build,still,scroll,1,1,0.21,0.18,0.36,0.52,0.76
+first build,still,click on a page,1,1,0.17,0.14,0.4,0.59,0.83
+first build,still,press send,2,1,0.3,0.08,0.35,1.23,1.41
+first build,still,open a chat,2,1,0.17,0.08,0.35,0.5,0.68
+first build,still,write,2,1,0.1,0.12,0.45,0.82,1.25
+first build,still,"write, do not send",2,1,0.29,0.08,0.39,0.82,1.24
+first build,still,write and send,2,1,0.29,0.13,0.37,1.23,2.81
+first build,still,pause inside,2,1,0.09,0.12,0.4,0.83,1.25
+first build,still,scroll,2,1,0.21,0.18,0.36,0.51,0.75
+first build,still,click on a page,2,1,0.18,0.14,0.41,0.6,0.83
+first build,still,press send,3,1,0.3,0.08,0.35,1.23,1.4
+first build,still,open a chat,3,1,0.17,0.08,0.36,0.52,0.7
+first build,still,write,3,1,0.1,0.12,0.41,0.82,1.24
+first build,still,"write, do not send",3,1,0.29,0.08,0.39,0.82,1.24
+first build,still,write and send,3,1,0.3,0.14,0.39,1.22,2.87
+first build,still,pause inside,3,1,0.1,0.12,0.4,0.82,1.23
+first build,still,scroll,3,1,0.21,0.18,0.36,0.52,0.75
+first build,still,click on a page,3,1,0.17,0.14,0.41,0.6,0.85
+before,"moving, one round",press send,1,1,0.63,0.28,1.01,1.82,3.31
+before,"moving, one round","press send, um",1,1,0.79,0.26,1.02,1.82,3.29
+before,"moving, one round",open a chat,1,1,0.3,0.26,1.02,1.81,3.63
+before,"moving, one round","open a chat, um",1,1,1.03,0.25,1.04,1.87,3.29
+before,"moving, one round",write,1,1,0.34,0.25,1.1,1.94,5.2
+before,"moving, one round","write, do not send",1,1,1.15,0.29,1.12,1.93,4.38
+before,"moving, one round",write and send,1,1,0.42,0.26,1.07,1.91,6.51
+before,"moving, one round",pause inside,1,1,0.86,0.25,1.03,1.9,4.31
+before,"moving, one round",scroll,1,1,0.3,0.25,1.01,1.51,3.39
+before,"moving, one round",click on a page,1,1,0.29,0.28,1.01,1.99,3.91
+first build,"moving, one round",press send,1,0,0.3,0.08,0.37,,1.21
+first build,"moving, one round","press send, um",1,0,0.1,0.08,0.37,,1.23
+first build,"moving, one round",open a chat,1,0,0.18,0.08,0.39,,1.07
+first build,"moving, one round","open a chat, um",1,0,0.54,0.04,0.46,,1.17
+first build,"moving, one round",write,1,0,0.1,0.12,0.45,,1.04
+first build,"moving, one round","write, do not send",1,0,0.94,0.08,0.46,,0.81
+first build,"moving, one round",write and send,1,0,0.29,0.16,0.41,,1.22
+first build,"moving, one round",pause inside,1,0,0.1,0.1,0.37,,0.77
+first build,"moving, one round",scroll,1,0,0.21,0.18,0.36,,0.52
+first build,"moving, one round",click on a page,1,0,0.26,0.2,0.43,,1.35
+"second build, 1: compare only what the click touches","moving, one round",press send,1,1,0.31,0.08,1.1,1.61,1.78
+"second build, 1: compare only what the click touches","moving, one round","press send, um",1,1,0.1,0.08,0.58,1.22,1.39
+"second build, 1: compare only what the click touches","moving, one round",open a chat,1,1,0.18,0.08,0.37,0.58,0.74
+"second build, 1: compare only what the click touches","moving, one round","open a chat, um",1,1,0.54,0.04,0.43,0.86,1.04
+"second build, 1: compare only what the click touches","moving, one round",write,1,1,0.1,0.08,0.44,0.81,1.24
+"second build, 1: compare only what the click touches","moving, one round","write, do not send",1,1,0.93,0.08,0.43,0.82,3.74
+"second build, 1: compare only what the click touches","moving, one round",write and send,1,1,0.29,0.17,0.41,1.23,3.74
+"second build, 1: compare only what the click touches","moving, one round",pause inside,1,1,0.09,0.1,0.36,0.79,1.21
+"second build, 1: compare only what the click touches","moving, one round",scroll,1,1,0.21,0.18,0.36,0.53,0.76
+"second build, 1: compare only what the click touches","moving, one round",click on a page,1,1,0.26,0.2,0.36,0.79,1.03
+"second build, 2: check the words before the pause is over","moving, one round",press send,1,1,0.3,0.08,0.32,1.24,1.42
+"second build, 2: check the words before the pause is over","moving, one round","press send, um",1,1,0.1,0.08,0.32,1.24,1.42
+"second build, 2: check the words before the pause is over","moving, one round",open a chat,1,1,0.17,0.08,0.33,0.6,0.77
+"second build, 2: check the words before the pause is over","moving, one round","open a chat, um",1,1,0.53,0.04,0.33,0.61,0.79
+"second build, 2: check the words before the pause is over","moving, one round",write,1,1,0.11,0.12,0.37,0.82,1.27
+"second build, 2: check the words before the pause is over","moving, one round","write, do not send",1,1,0.93,0.09,0.36,0.83,1.27
+"second build, 2: check the words before the pause is over","moving, one round",write and send,1,1,0.3,0.11,0.32,1.23,3.2
+"second build, 2: check the words before the pause is over","moving, one round",pause inside,1,1,0.1,0.1,0.32,0.8,1.24
+"second build, 2: check the words before the pause is over","moving, one round",scroll,1,1,0.21,0.18,0.32,0.49,0.75
+"second build, 2: check the words before the pause is over","moving, one round",click on a page,1,1,0.26,0.2,0.32,0.77,1.02
+"second build, 3: look and plan at the same time","moving, one round",press send,1,1,0.29,0.08,0.32,1.16,1.34
+"second build, 3: look and plan at the same time","moving, one round","press send, um",1,1,0.1,0.08,0.32,1.16,1.33
+"second build, 3: look and plan at the same time","moving, one round",open a chat,1,1,0.17,0.08,0.32,0.57,0.73
+"second build, 3: look and plan at the same time","moving, one round","open a chat, um",1,1,0.54,0.04,0.32,0.54,0.71
+"second build, 3: look and plan at the same time","moving, one round",write,1,1,0.1,0.08,0.36,0.76,1.2
+"second build, 3: look and plan at the same time","moving, one round","write, do not send",1,1,0.93,0.08,0.36,0.77,1.2
+"second build, 3: look and plan at the same time","moving, one round",write and send,1,1,0.29,0.14,0.32,1.16,2.47
+"second build, 3: look and plan at the same time","moving, one round",pause inside,1,1,0.09,0.1,0.32,0.72,1.17
+"second build, 3: look and plan at the same time","moving, one round",scroll,1,1,0.21,0.18,0.32,0.48,0.74
+"second build, 3: look and plan at the same time","moving, one round",click on a page,1,1,0.25,0.21,0.33,0.78,1.03
+"second build, 4: a different wait for typing and for sending","moving, one round",press send,1,1,0.34,0.08,0.35,1.16,1.33
+"second build, 4: a different wait for typing and for sending","moving, one round","press send, um",1,1,0.11,0.05,0.32,1.17,1.35
+"second build, 4: a different wait for typing and for sending","moving, one round",open a chat,1,1,0.18,0.06,0.32,0.58,0.75
+"second build, 4: a different wait for typing and for sending","moving, one round","open a chat, um",1,1,0.13,0.05,0.33,0.56,0.74
+"second build, 4: a different wait for typing and for sending","moving, one round",write,1,1,0.1,0.08,0.35,0.75,1.2
+"second build, 4: a different wait for typing and for sending","moving, one round","write, do not send",1,1,0.26,0.12,0.36,0.76,1.19
+"second build, 4: a different wait for typing and for sending","moving, one round",write and send,1,1,0.25,0.14,0.31,0.72,1.87
+"second build, 4: a different wait for typing and for sending","moving, one round",pause inside,1,1,0.1,0.12,0.32,0.72,1.16
+"second build, 4: a different wait for typing and for sending","moving, one round",scroll,1,1,0.26,0.12,0.31,0.47,0.7
+"second build, 4: a different wait for typing and for sending","moving, one round",click on a page,1,1,0.25,0.24,0.32,0.77,1.01
+final,still,press send,1,1,0.34,0.08,0.32,1.16,1.34
+final,still,"press send, um",1,1,0.11,0.05,0.31,1.16,1.33
+final,still,open a chat,1,1,0.18,0.07,0.32,0.51,0.69
+final,still,"open a chat, um",1,1,0.14,0.05,0.32,0.56,0.74
+final,still,write,1,1,0.1,0.09,0.37,0.76,1.19
+final,still,"write, do not send",1,1,0.26,0.08,0.37,0.76,1.2
+final,still,write and send,1,1,0.26,0.14,0.32,0.72,1.84
+final,still,pause inside,1,1,0.11,0.12,0.32,0.73,1.17
+final,still,scroll,1,1,0.26,0.13,0.32,0.47,0.72
+final,still,click on a page,1,1,0.25,0.24,0.32,0.71,0.95
+final,still,press send,2,1,0.34,0.08,0.31,1.15,1.33
+final,still,"press send, um",2,1,0.1,0.05,0.32,1.15,1.33
+final,still,open a chat,2,1,0.17,0.06,0.33,0.56,0.74
+final,still,"open a chat, um",2,1,0.13,0.05,0.34,0.57,0.74
+final,still,write,2,1,0.11,0.09,0.36,0.76,1.2
+final,still,"write, do not send",2,1,0.26,0.09,0.36,0.76,1.2
+final,still,write and send,2,1,0.26,0.16,0.32,0.72,1.84
+final,still,pause inside,2,1,0.11,0.12,0.31,0.72,1.16
+final,still,scroll,2,1,0.26,0.12,0.32,0.47,0.7
+final,still,click on a page,2,1,0.25,0.24,0.32,0.69,0.95
+final,still,press send,3,1,0.34,0.08,0.32,1.16,1.33
+final,still,"press send, um",3,1,0.1,0.05,0.32,1.15,1.33
+final,still,open a chat,3,1,0.17,0.07,0.79,0.89,1.07
+final,still,"open a chat, um",3,1,0.13,0.05,0.36,0.56,0.73
+final,still,write,3,1,0.1,0.09,0.36,0.76,1.2
+final,still,"write, do not send",3,1,0.25,0.1,0.35,0.76,1.2
+final,still,write and send,3,1,0.26,0.14,0.31,0.72,1.88
+final,still,pause inside,3,1,0.1,0.12,0.32,0.71,1.13
+final,still,scroll,3,1,0.26,0.12,0.32,0.47,0.69
+final,still,click on a page,3,1,0.26,0.24,0.33,0.71,0.97

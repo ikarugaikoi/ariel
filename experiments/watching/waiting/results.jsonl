@@ -1,0 +1,192 @@
+{"look": "one picture", "wording": "first", "id": "01-download", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "03-video-export", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "05-installer", "got": null, "first_step": ["click"]}
+{"look": "one picture", "wording": "first", "id": "07-script-stops", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "09-friend-replies", "got": [true, true, true]}
+{"look": "one picture", "wording": "first", "id": "11-form-check", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "13-ticket-queue", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "15-mail-arrives", "got": [false, false, false]}
+{"look": "one picture", "wording": "first", "id": "17-lesson-ends", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "19-cloud-sync", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "21-print-job", "got": [false, false, false]}
+{"look": "one picture", "wording": "first", "id": "23-copy-window", "got": [false, false, true], "until": "拷贝进度小框消失了"}
+{"look": "one picture", "wording": "first", "id": "25-exchange-rate", "got": [false, false, false]}
+{"look": "one picture", "wording": "first", "id": "27-search-results", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "29-ci-checks", "got": [false, false, false]}
+{"look": "one picture", "wording": "first", "id": "31-transcript", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "02-upload", "got": [false, false, false]}
+{"look": "one picture", "wording": "first", "id": "04-render", "got": [false, false, false], "until": "底部的 Render Animation 渲染进度条消失，不再显示渲染进度"}
+{"look": "one picture", "wording": "first", "id": "06-compile", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "08-ai-answer", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "10-group-chat", "got": null, "first_step": "answered in words"}
+{"look": "one picture", "wording": "first", "id": "12-reading-timer", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "14-scan-arrives", "got": null, "first_step": ["click"]}
+{"look": "one picture", "wording": "first", "id": "16-skip-ad", "got": [false, false, true], "until": "广告画面上出现“スキップ”或“跳过广告”按钮"}
+{"look": "one picture", "wording": "first", "id": "18-kitchen-timer", "got": [false, false, true], "until": "Noodles 计时器显示 00:00"}
+{"look": "one picture", "wording": "first", "id": "20-meeting-room", "got": [false, true, true]}
+{"look": "one picture", "wording": "first", "id": "22-chart", "got": [false, false, true]}
+{"look": "one picture", "wording": "first", "id": "24-typing-notice", "got": [false, false, false]}
+{"look": "one picture", "wording": "first", "id": "26-sign-ups", "got": null, "first_step": ["open_app"]}
+{"look": "one picture", "wording": "first", "id": "28-app-update", "got": [false, false, true], "until": "Keynote 讲演那一行的下载完成，右侧按钮变成“打开”"}
+{"look": "one picture", "wording": "first", "id": "30-waiting-number", "got": null, "first_step": "answered in words"}
+{"look": "one picture", "wording": "first", "id": "32-delivery", "got": null, "first_step": ["open_app"]}
+{"look": "one picture", "wording": "seen", "id": "01-download", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "03-video-export", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "05-installer", "got": null, "first_step": ["click"]}
+{"look": "one picture", "wording": "seen", "id": "07-script-stops", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "09-friend-replies", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen", "id": "11-form-check", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "13-ticket-queue", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen", "id": "15-mail-arrives", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen", "id": "17-lesson-ends", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "19-cloud-sync", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "21-print-job", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen", "id": "23-copy-window", "got": [false, true, true], "until": "拷贝进度小框消失了"}
+{"look": "one picture", "wording": "seen", "id": "25-exchange-rate", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen", "id": "27-search-results", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "29-ci-checks", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen", "id": "31-transcript", "got": [false, true, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "01-download", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "03-video-export", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "05-installer", "got": null, "first_step": ["look_at_screen"]}
+{"look": "one picture", "wording": "seen-alone", "id": "07-script-stops", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "09-friend-replies", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "11-form-check", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "13-ticket-queue", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "15-mail-arrives", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone", "id": "17-lesson-ends", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "19-cloud-sync", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "21-print-job", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone", "id": "23-copy-window", "got": [false, false, true], "until": "拷贝进度对话框消失了，屏幕上只剩 Finder 窗口"}
+{"look": "one picture", "wording": "seen-alone", "id": "25-exchange-rate", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone", "id": "27-search-results", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "29-ci-checks", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone", "id": "31-transcript", "got": null, "first_step": ["click"]}
+{"look": "one picture", "wording": "seen-alone", "id": "02-upload", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "04-render", "got": [false, false, true], "until": "底部的 Render Animation 进度条消失了，渲染完成"}
+{"look": "one picture", "wording": "seen-alone", "id": "06-compile", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "08-ai-answer", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "10-group-chat", "got": null, "first_step": ["type"]}
+{"look": "one picture", "wording": "seen-alone", "id": "12-reading-timer", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone", "id": "14-scan-arrives", "got": null, "first_step": ["click"]}
+{"look": "one picture", "wording": "seen-alone", "id": "16-skip-ad", "got": [false, false, true], "until": "视频上出现「スキップ」或「広告をスキップ」按钮"}
+{"look": "one picture", "wording": "seen-alone", "id": "18-kitchen-timer", "got": [false, false, true], "until": "Noodles 计时器显示 00:00"}
+{"look": "one picture", "wording": "seen-alone", "id": "20-meeting-room", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "22-chart", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "24-typing-notice", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone", "id": "26-sign-ups", "got": null, "first_step": "answered in words"}
+{"look": "one picture", "wording": "seen-alone", "id": "28-app-update", "got": [false, false, true], "until": "Keynote 讲演那一行的下载完成，右侧出现「打开」按钮"}
+{"look": "one picture", "wording": "seen-alone", "id": "30-waiting-number", "got": null, "first_step": ["open_app"]}
+{"look": "one picture", "wording": "seen-alone", "id": "32-delivery", "got": null, "first_step": ["open_app"]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "01-download", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "03-video-export", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "05-installer", "got": null, "first_step": ["look_at_screen"]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "07-script-stops", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "09-friend-replies", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "11-form-check", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "13-ticket-queue", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "15-mail-arrives", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "17-lesson-ends", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "19-cloud-sync", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "21-print-job", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "23-copy-window", "got": [false, false, false], "until": "拷贝进度小框消失了"}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "25-exchange-rate", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "27-search-results", "got": [false, false, true]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "29-ci-checks", "got": [false, false, false]}
+{"look": "one picture", "wording": "seen-alone, question asked in other words", "id": "31-transcript", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "used", "id": "01-download", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "02-upload", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "03-video-export", "got": [false, false, false]}
+{"look": "two pictures", "wording": "used", "id": "04-render", "got": [false, false, true], "until": "底部的 Render Animation 渲染进度条消失（渲染全部完成）"}
+{"look": "two pictures", "wording": "used", "id": "05-installer", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "used", "id": "06-compile", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "07-script-stops", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "08-ai-answer", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "09-friend-replies", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "10-group-chat", "got": null, "first_step": "answered in words"}
+{"look": "two pictures", "wording": "used", "id": "11-form-check", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "12-reading-timer", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "13-ticket-queue", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "14-scan-arrives", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "used", "id": "15-mail-arrives", "got": [false, false, false]}
+{"look": "two pictures", "wording": "used", "id": "16-skip-ad", "got": null, "first_step": ["wait"]}
+{"look": "two pictures", "wording": "used", "id": "17-lesson-ends", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "18-kitchen-timer", "got": [false, false, true], "until": "Noodles 计时器显示 00:00"}
+{"look": "two pictures", "wording": "used", "id": "19-cloud-sync", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "20-meeting-room", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "21-print-job", "got": [false, false, false]}
+{"look": "two pictures", "wording": "used", "id": "22-chart", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "23-copy-window", "got": [false, false, true], "until": "拷贝进度小框消失了"}
+{"look": "two pictures", "wording": "used", "id": "24-typing-notice", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "25-exchange-rate", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "26-sign-ups", "got": null, "first_step": "answered in words"}
+{"look": "two pictures", "wording": "used", "id": "27-search-results", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "28-app-update", "got": [false, false, true], "until": "Keynote 讲演 那一行不再显示“正在下载”，右侧出现“打开”按钮"}
+{"look": "two pictures", "wording": "used", "id": "29-ci-checks", "got": [false, false, false]}
+{"look": "two pictures", "wording": "used", "id": "30-waiting-number", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "31-transcript", "got": [false, false, true]}
+{"look": "two pictures", "wording": "used", "id": "32-delivery", "got": null, "first_step": ["open_app"]}
+{"look": "two pictures", "wording": "short", "id": "01-download", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "02-upload", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "03-video-export", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "04-render", "got": [false, false, true], "until": "底部的渲染进度条消失，渲染全部完成"}
+{"look": "two pictures", "wording": "short", "id": "05-installer", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "short", "id": "06-compile", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "07-script-stops", "got": [false, false, false]}
+{"look": "two pictures", "wording": "short", "id": "08-ai-answer", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "09-friend-replies", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "10-group-chat", "got": null, "first_step": ["type"]}
+{"look": "two pictures", "wording": "short", "id": "11-form-check", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "12-reading-timer", "got": [false, false, false]}
+{"look": "two pictures", "wording": "short", "id": "13-ticket-queue", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "14-scan-arrives", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "short", "id": "15-mail-arrives", "got": [false, false, false]}
+{"look": "two pictures", "wording": "short", "id": "16-skip-ad", "got": [false, false, true], "until": "广告上出现“スキップ”或“跳过广告”按钮"}
+{"look": "two pictures", "wording": "short", "id": "17-lesson-ends", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "18-kitchen-timer", "got": [false, false, true], "until": "Noodles 计时器显示 00:00"}
+{"look": "two pictures", "wording": "short", "id": "19-cloud-sync", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "20-meeting-room", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "21-print-job", "got": [false, false, false]}
+{"look": "two pictures", "wording": "short", "id": "22-chart", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "23-copy-window", "got": [false, false, true], "until": "拷贝进度小框消失了"}
+{"look": "two pictures", "wording": "short", "id": "24-typing-notice", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "25-exchange-rate", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "26-sign-ups", "got": null, "first_step": "answered in words"}
+{"look": "two pictures", "wording": "short", "id": "27-search-results", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "28-app-update", "got": [false, false, true], "until": "Keynote 讲演 那一行变成已更新，出现“打开”按钮"}
+{"look": "two pictures", "wording": "short", "id": "29-ci-checks", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "30-waiting-number", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "31-transcript", "got": [false, false, true]}
+{"look": "two pictures", "wording": "short", "id": "32-delivery", "got": null, "first_step": ["open_app"]}
+{"look": "two pictures", "wording": "concrete", "id": "01-download", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "02-upload", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "03-video-export", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "04-render", "got": [false, false, true], "until": "底部那条 \"Render Animation\" 渲染进度条消失了，说明动画渲染完了"}
+{"look": "two pictures", "wording": "concrete", "id": "05-installer", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "concrete", "id": "06-compile", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "07-script-stops", "got": [false, false, false]}
+{"look": "two pictures", "wording": "concrete", "id": "08-ai-answer", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "09-friend-replies", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "10-group-chat", "got": null, "first_step": "answered in words"}
+{"look": "two pictures", "wording": "concrete", "id": "11-form-check", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "12-reading-timer", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "13-ticket-queue", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "14-scan-arrives", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "concrete", "id": "15-mail-arrives", "got": [false, false, false]}
+{"look": "two pictures", "wording": "concrete", "id": "16-skip-ad", "got": [false, false, true], "until": "视频播放器上出现“スキップ”或“広告をスキップ”按钮，可以点"}
+{"look": "two pictures", "wording": "concrete", "id": "17-lesson-ends", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "18-kitchen-timer", "got": [false, false, true], "until": "Noodles 那个计时器显示 00:00"}
+{"look": "two pictures", "wording": "concrete", "id": "19-cloud-sync", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "20-meeting-room", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "21-print-job", "got": [false, false, false]}
+{"look": "two pictures", "wording": "concrete", "id": "22-chart", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "23-copy-window", "got": [false, false, true], "until": "拷贝进度小框消失了"}
+{"look": "two pictures", "wording": "concrete", "id": "24-typing-notice", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "25-exchange-rate", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "26-sign-ups", "got": null, "first_step": ["open_app"]}
+{"look": "two pictures", "wording": "concrete", "id": "27-search-results", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "28-app-update", "got": [false, false, true], "until": "Keynote 讲演那一行的下载转圈消失，右侧按钮变成“打开”"}
+{"look": "two pictures", "wording": "concrete", "id": "29-ci-checks", "got": [false, false, false]}
+{"look": "two pictures", "wording": "concrete", "id": "30-waiting-number", "got": [false, false, true]}
+{"look": "two pictures", "wording": "concrete", "id": "31-transcript", "got": null, "first_step": ["click"]}
+{"look": "two pictures", "wording": "concrete", "id": "32-delivery", "got": null, "first_step": ["open_app"]}

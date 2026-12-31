@@ -1,5 +1,7 @@
+// Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
 import Foundation
 
+/// Services that speak as OpenAI does, to fill in their address and a model.
 public struct HTTPVisionPreset: Identifiable {
     public let id: String
     public let name: String
@@ -20,21 +22,5 @@ public struct HTTPVisionPreset: Identifiable {
                     .contains { $0.localizedCaseInsensitiveContains(String(word)) }
             }
         }
-    }
-}
-
-public struct VisionCredentialDestination: Equatable {
-    private let dialect: String
-    private let baseURL: String
-
-    public init(dialect: String, baseURL: String) {
-        self.dialect = dialect
-        self.baseURL = baseURL.replacingOccurrences(of: #"/+$"#, with: "", options: .regularExpression)
-    }
-
-    public func requiresCredentialDecision(
-        previous: Self?, hasSavedToken: Bool, hasReplacement: Bool, clearsToken: Bool
-    ) -> Bool {
-        hasSavedToken && previous != self && !hasReplacement && !clearsToken
     }
 }

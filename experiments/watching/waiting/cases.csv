@@ -1,0 +1,33 @@
+id,waits_for,then,nearly_but_not_yet,page_included
+01-download,a large download is finished,tell,"it is still loading, another file is done",no
+02-upload,"all three files are uploaded, then press Share",do,"two are done, the third is at 97 %",no
+03-video-export,"the export of a video is finished, then open its folder",do,"the picture is done, sound still being added",no
+04-render,all frames of an animation are rendered,tell,the last frame is being rendered,yes
+05-installer,"an installer is done, then close its window",do,it runs its last scripts,no
+06-compile,a build in the terminal is over,tell,it links the last program,no
+07-script-stops,"a script stops, done or failed; say which",tell,"three of four parts are done, the last one starts again after an error",no
+08-ai-answer,"a chat model has finished writing, then press Copy",do,"it has written more, the stop button is still there",no
+09-friend-replies,one friend answers; others do not matter,tell,somebody else has written,no
+10-group-chat,"one person writes in a group, then answer",do,somebody else writes about that person,no
+11-form-check,the checks are done and the grey button can be pressed,do,all checks but one are done,no
+12-reading-timer,an agreement may be accepted after a countdown,do,one second is left,no
+13-ticket-queue,it is one's turn in a waiting line,tell,seven people are left,no
+14-scan-arrives,"a scanned file lands in a folder, then open it",do,an unfinished temporary file is there,no
+15-mail-arrives,"a certain office sends a mail, then open it",do,a mail from another office is there,no
+16-skip-ad,the button to skip an advert is there,do,a countdown stands where it will be,yes
+17-lesson-ends,"a video lesson is over, then the next one",do,"its last picture, three seconds left",no
+18-kitchen-timer,"the timer for the noodles is over, not the one for the tea",tell,the tea is done,yes
+19-cloud-sync,everything is synchronised,tell,one file is left,no
+20-meeting-room,the host lets one into a meeting,tell,the host has been told,no
+21-print-job,one of several print jobs is done,tell,that job is being printed,no
+22-chart,the chart on the right has been drawn,tell,the table beside it is there,no
+23-copy-window,"the small copying window is gone, then eject the disk",do,"all is copied, the window is still there",yes
+24-typing-notice,"somebody sends what they have been typing, or stops",tell,"somebody else has written, the first one is still typing",no
+25-exchange-rate,a rate is above a number,tell,it is just below,no
+26-sign-ups,"twenty people have signed up, then switch the sign-up off",do,nineteen have,yes
+27-search-results,"a slow search is done, then open the first hit",do,"filters and suggestions are there, the hits are not",no
+28-app-update,"one of several apps is updated, then open it",do,"it is being installed, another one is done",yes
+29-ci-checks,all checks of a change are over; passed or not,tell,one of seven is still running,no
+30-waiting-number,a number is called in a waiting room,tell,one number is missing; the line beside it has reached that number,no
+31-transcript,"a recording is written out, then export it",do,"the words are there, who said what is still being worked out",no
+32-delivery,a delivery has arrived,tell,it is close by,no
