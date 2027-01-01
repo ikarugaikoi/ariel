@@ -162,10 +162,89 @@ def test_the_ear_can_be_changed_and_the_one_before_goes_on_meanwhile(app, monkey
         other = next(n for n in server.models.PROFILES if n != cfg.asr.local_profile)
         assert names and c.post("/v1/asr/models/select", json={"profile": "no such"}).status_code == 400
         before = cfg.asr.local_profile
-        c.post(way, json={"profile": other} if "select" in way else {"asr": {"local_profile": other}})
-        assert cfg.asr.local_profile == before
+        cfg.asr.mode = "http"
+        c.post(way, json={"profile": other} if "select" in way else {"asr": {"mode": "local", "local_profile": other}})
+        assert cfg.asr.local_profile == before and cfg.asr.mode == "http"
         time.sleep(.3)
-        assert fetched == [other] and cfg.asr.local_profile == other
+        assert fetched == [other] and cfg.asr.local_profile == other and cfg.asr.mode == "local"
+
+
+def test_the_old_ear_hears_while_the_new_one_loads(tmp_path, monkeypatch):
+    import sys
+    import threading
+    from types import SimpleNamespace as NS
+
+    started, release, loads = threading.Event(), threading.Event(), []
+
+    def make(name):
+        def load(**kw):
+            loads.append(name)
+            if name == "new":
+                started.set()
+                release.wait(2)
+            stream = NS(accept_waveform=lambda *a: None, result=NS(text=name))
+            return NS(create_stream=lambda: stream, decode_stream=lambda s: None)
+        return load
+    monkeypatch.setitem(sys.modules, "sherpa_onnx", NS(OfflineRecognizer=NS(from_sense_voice=make("old"), from_paraformer=make("new"))))
+    monkeypatch.setattr(server.models, "fetch", lambda *a: tmp_path)
+    cfg = AppConfig()
+    cfg.asr.mode, cfg.asr.final_model = "local", ""
+    brain = server.Brain(cfg)
+
+    async def listen():
+        hear = lambda: brain.asr.transcribe(bytes(3200), 16000)
+        assert (await hear()).text == "old"
+        brain.hear_with("paraformer-zh")
+        try:
+            assert await asyncio.to_thread(started.wait, 1)
+            assert (await asyncio.wait_for(hear(), .5)).text == "old"
+        finally:
+            release.set()
+            await asyncio.gather(*brain._jobs)
+        assert (await hear()).text == "new" and loads == ["old", "new"]
+    asyncio.run(listen())
+
+
+def test_only_the_last_ear_that_really_loaded_is_kept_for_next_time(app, monkeypatch):
+    brain, selected = app.state.brain, []
+    before = brain.cfg.asr.local_profile
+
+    class Ball:
+        async def emit(self, kind, **data):
+            if kind == "asr.selected":
+                selected.append(data["profile"])
+
+    brain.sessions["app"] = Ball()
+    monkeypatch.setattr(server.models, "fetch", lambda *a: None)
+
+    async def check():
+        async def broken(*a):
+            raise ValueError("bad model")
+        monkeypatch.setattr(brain.asr, "prewarm", broken)
+        brain.hear_with("whisper-small")
+        await asyncio.gather(*brain._jobs)
+        assert brain.cfg.asr.local_profile == before and not selected
+
+        entered, release, loaded = asyncio.Event(), asyncio.Event(), []
+
+        async def slow(name):
+            loaded.append(name)
+            if name == "whisper-small":
+                entered.set()
+                await release.wait()
+            return brain.asr.local
+        monkeypatch.setattr(brain.asr, "prewarm", slow)
+        brain.hear_with("whisper-small")
+        await asyncio.wait_for(entered.wait(), 1)
+        assert brain.cfg.asr.local_profile == before and not selected
+        brain.hear_with("paraformer-zh")
+        brain.hear_with("paraformer-zh")  # Save asks for it too
+        release.set()
+        await asyncio.gather(*brain._jobs)
+        assert loaded == ["whisper-small", "paraformer-zh"]
+        assert brain.cfg.asr.local_profile == "paraformer-zh" and selected == ["paraformer-zh"]
+
+    asyncio.run(check())
 
 
 # ---------------------------------------------------------------- a sentence from another program

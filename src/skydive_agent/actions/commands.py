@@ -26,10 +26,6 @@ class Command:
     direct: bool = False  # said in these very words, it is run without asking the model
 
 
-_known: list[Command] = []
-_read_at = -1.0
-
-
 def read(text: str) -> list[Command]:
     """ "把 Windows 电脑开机 = wakewin -f": what it does, and the command. "（先问）" or "（直接）" may stand behind what it does."""
     out: dict[str, Command] = {}
@@ -44,30 +40,43 @@ def read(text: str) -> list[Command]:
 
 
 def known() -> list[Command]:
-    global _known, _read_at
     try:
-        at = FILE.stat().st_mtime
-        if at != _read_at:
-            _known, _read_at = read(FILE.read_text(encoding="utf-8")), at
+        return read(FILE.read_text(encoding="utf-8"))
     except FileNotFoundError:
-        _known, _read_at = [], -1.0
+        return []
     except (OSError, ValueError) as exc:
-        print(f"[COMMANDS] kept previous list: {exc}", flush=True)
-    return _known
+        print(f"[COMMANDS] cannot read list: {exc}", flush=True)
+        return []
 
 
 def named(which: str) -> Command | None:
-    if one := next((c for c in known() if c.does == which), None):
-        return one
-    plain = lambda s: re.sub(r"[\W_]+", "", _MARK.sub("", s)).lower()  # noqa: E731
-    alike = [c for c in known() if plain(c.does) == plain(which)]
-    return alike[0] if len(alike) == 1 else None  # "音量+" and "音量-" are not the same
+    """The menu omits the marks. Only spaces may differ in the name itself."""
+    entries = known()
+    name = _MARK.sub("", which).strip()
+    if exact := next((c for c in entries if c.does == name), None):
+        return exact
+    matches = [c for c in entries if "".join(c.does.split()) == "".join(name.split())]
+    return matches[0] if len(matches) == 1 else None
 
 
 def said(words: str) -> Command | None:
-    """One that the user wants run without the model, in the words of the list; "嗯", "帮我" and "一下" around them do not count."""
-    one = named(words) or named(_AROUND.sub("", words))
-    return one if one is not None and one.direct else None
+    """Speech may add spaces and a polite request. Signs in a name count."""
+    def plain(s: str) -> str:
+        return re.sub(r'[\s，,。！!、…“”「」"]|(?<=[a-z])-(?=[a-z])', "", s.lower().rstrip(" ."))
+
+    if "?" in words or "？" in words:
+        return None
+    entries = known()
+    for name in (words, _AROUND.sub("", words)):
+        exact = next((c for c in entries if c.does == name), None)
+        key = plain(name)
+        matches = [exact] if exact else [c for c in entries if plain(c.does) == key]
+        if len(matches) > 1:  # keep punctuation that distinguishes two names
+            spelled = "".join(name.split()).lower().rstrip("。.!！…")
+            matches = [c for c in matches if "".join(c.does.split()).lower() == spelled]
+        if matches:
+            return matches[0] if len(matches) == 1 and matches[0].direct else None
+    return None
 
 
 async def run(one: Command) -> tuple[int, str]:

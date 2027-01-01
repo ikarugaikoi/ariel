@@ -6,7 +6,7 @@ import pytest
 from skydive_agent.actions import fields, guard, mac, scope
 from skydive_agent.actions.executor import NOT_ARRIVED, NOT_CLEARED, Executor
 from skydive_agent.types import ActionCommand
-from tests.fakes import BOX, REAL
+from tests.fakes import BOX, REAL, agent, tell
 
 CLICK = ActionCommand("click", {"x": 500, "y": 500}, "click 500 500 # 保存")
 
@@ -218,6 +218,47 @@ def test_the_same_button_in_another_row_buys_something_else(monkeypatch):
     assert "REFUSED" in guard.refusal(CLICK, None, {})
 
 
+@pytest.mark.parametrize("key,default", [("enter", False), ("space", False), ("enter", True)])
+def test_the_key_that_buys_something_is_asked_about_by_its_row(monkeypatch, key, default):
+    import ApplicationServices as AS
+    monkeypatch.setattr(AS, "AXUIElementCreateApplication", lambda pid: "shop")
+    page = {"app": "com.apple.Safari", "place": "店"}
+    if not default:
+        page.update(focus_role="AXButton", focus="buy", field="購入する")
+    tree = {"shop": {"AXFocusedWindow": "shop", "AXDefaultButton": "buy"}, "buy": {"AXTitle": "購入する", "AXParent": "row"},
+            "row": {"AXChildren": ["item"]}, "item": {"AXRole": "AXStaticText", "AXValue": "耳机 ¥100"}}
+    monkeypatch.setattr(mac, "attr", lambda el, name: tree[el].get(name))
+    monkeypatch.setattr(mac, "rect_of", lambda el: (0, 0, 150, 30))
+    monkeypatch.setattr(mac, "gather", lambda *a: dict(page))
+    cmd = ActionCommand("press", {"keys": [key]}, "press " + key)
+    guard.begin("买耳机")
+    assert "耳机 ¥100" in guard.refusal(cmd, None, {})
+    guard.grant(guard.held())
+    tree["item"]["AXValue"] = "相机 ¥9000"  # the same control, another item
+    assert guard.refusal(cmd, None, {}) and "相机 ¥9000" in guard.held().question
+
+
+@pytest.mark.parametrize("other", ["another button", None])
+def test_a_changed_or_lost_payment_button_needs_a_fresh_yes(tmp_path, monkeypatch, other):
+    page = {"app": "com.apple.Safari", "place": "店", "focus_role": "AXButton", "focus": "button", "field": "購入する"}
+    monkeypatch.setattr(mac, "gather", lambda *a: dict(page))
+    monkeypatch.setattr(mac, "attr", lambda *a: None)  # no row to compare
+    sent = []
+
+    class Hands(Executor):
+        async def send(self, verb, args, frame, facts):
+            sent.append(args["keys"])
+    me, _ = agent(tmp_path, monkeypatch, [("key", {"keys": "enter"})], "好了。")
+    me.rt.executor = Hands()
+    asyncio.run(tell(me, "买这个"))
+    assert me.open_question() == "money"
+    page.update(focus=other, field="購入する" if other else "")
+    asyncio.run(tell(me, "可以"))
+    assert not sent and me.open_question() == "money" and len(me.brain.seen) == 1
+    asyncio.run(tell(me, "可以"))
+    assert sent == [["enter"]] and me.asked is None
+
+
 def test_one_yes_goes_out_once_whatever_the_app_says_of_it(monkeypatch):
     shop(monkeypatch, "イヤホン ¥100")
     out = []
@@ -260,27 +301,45 @@ def test_a_button_is_judged_by_its_own_window(monkeypatch):
     assert mac.place() == "メモ  メモ" and mac.place("button", 2).startswith("受信トレイ - Gmail") and mac.place("button", 2).endswith("Safari")
 
 
-def test_a_form_may_be_sent_in(monkeypatch):
-    """Every Japanese form has a button 「送信」: that is no message to anybody."""
-    assert not guard.sends("click", {}, {"app": "com.apple.Safari", "owner": "com.apple.Safari", "role": "AXButton", "label": "送信", "place": "お問い合わせ Safari"})
+@pytest.mark.parametrize("title,label", [("WhatsApp", "Send"), ("Telegram Web", "发送"), ("Other", "送信"), ("Other", "Send message"), ("Other", "Send (Enter)"), ("Other", "送信 送信")])
+def test_send_on_a_page_whose_title_tells_us_nothing(monkeypatch, title, label):
+    page = {"app": "com.apple.Safari", "place": title}
+    monkeypatch.setattr(mac, "gather", lambda verb, points: {**page, "role": "AXButton", "label": label} if points else {**page, "focus_role": "AXButton", "field": label})
+    for cmd in (CLICK, ActionCommand("press", {"keys": ["enter"]}, "press enter")):
+        for said in ("跟小王说我到了，先不要发", "跟他说提交表单", "提交了吗？", "先不要提交", "看看提交按钮", "看看这个"):
+            guard.begin(said)
+            assert guard.NOT_TOLD in guard.refusal(cmd, None, {})
+        guard.begin("发吧")
+        assert guard.refusal(cmd, None, {}) is None
 
 
-def test_a_clock_in_the_row_is_no_other_thing_to_buy(monkeypatch):
-    page = shop(monkeypatch, "イヤホン ¥100 終了まで 00:12:31")
-    guard.begin("买耳机")
-    guard.refusal(CLICK, None, {})
+@pytest.mark.parametrize("field", [{"search": True}, {"secure": True}])
+def test_enter_in_a_web_search_or_login_is_not_a_message(field):
+    facts = {"app": "com.apple.Safari", "focus_role": "AXTextField", "activates": "送信", **field}
+    assert not guard.sends("press", {"keys": ["enter"]}, facts)
+
+
+@pytest.mark.parametrize("cmd", [CLICK, ActionCommand("press", {"keys": ["enter"]}, "press enter")])
+@pytest.mark.parametrize("before,after,same", [
+    ("耳机 ¥100 残り 09:58", "耳机 ¥100 残り 09:55|耳机 ¥100 残り 09:54", True),
+    ("耳机 ¥100 10:01", "耳机 ¥100 10:00|耳机 ¥100 09:59", True),
+    ("耳机 ¥100 残り 09:58", "耳机 ¥100 残り 09:55|相机 ¥9000 残り 09:54", False),  # another one, while it is looked at again
+    ("耳机 ¥100 剩余 00:12:31", "耳机 ¥100 剩余 00:12:27", True),
+    ("耳机 ¥100 残り 09:58", "耳机 ¥101 残り 09:55", False),
+    ("のぞみ 19:30 → 22:00 ¥13,870", "のぞみ 19:28 → 21:58 ¥13,870", False),  # the list has moved on by one: no timer, it stands still
+    ("のぞみ 19:30 発 ¥13,870", "のぞみ 21:00 発 ¥13,870", False),
+    ("のぞみ 21:00 発 ¥13,870", "のぞみ 19:30 発 ¥13,870", False),
+])
+def test_the_clock_can_count_down_but_the_train_and_price_must_match(monkeypatch, cmd, before, after, same):
+    page = shop(monkeypatch, before)
+    page.update(focus_role="AXButton", focus="buy", field="購入する")
+    guard.begin("买这个")
+    assert guard.refusal(cmd, None, {})
     guard.grant(guard.held())
-    page["line"] = "イヤホン ¥100 終了まで 00:12:27"
-    assert guard.refusal(CLICK, None, {}) is None
-
-
-def test_another_train_is_another_thing_to_buy(monkeypatch):
-    page = shop(monkeypatch, "のぞみ 19:30 発 ¥13,870")
-    guard.begin("买这班车")
-    guard.refusal(CLICK, None, {})
-    guard.grant(guard.held())
-    page["line"] = "のぞみ 21:00 発 ¥13,870"
-    assert "agreed" in guard.refusal(CLICK, None, {})
+    page["line"], *later = after.split("|")
+    monkeypatch.setattr(mac, "line_of", lambda facts: page["line"])
+    monkeypatch.setattr(guard.time, "sleep", lambda s: page.update(line=later.pop(0)) if later else None)
+    assert (guard.refusal(cmd, None, {}) is None) == same
 
 
 def test_two_albums_are_two_places():
@@ -296,3 +355,42 @@ def test_a_field_under_a_panel_of_companion_is_clicked_with_the_mouse(monkeypatc
     scope.now().covered = True
     assert not fields.press_instead_of_click(CLICK, facts) and asked == [1]
     assert fields.press_instead_of_click(CLICK, facts)  # once
+
+
+@pytest.mark.parametrize("app,words", [
+    ("reminders", "在提醒事项里加一条，买牛奶和鸡蛋"), ("Safari", "搜一下附近哪里能买到 Switch"),
+    ("finder", "把这个文件夹改名叫购买记录"), ("iWork.Numbers", "在表格里写上买书 3000"),
+])
+def test_typing_about_shopping_is_no_payment(monkeypatch, app, words):
+    monkeypatch.setattr(mac, "gather", lambda *a: {"app": "com.apple." + app, "focus_role": "AXTextField", "focus": 1})
+    monkeypatch.setattr(guard, "activates", lambda *a: "")
+    guard.begin(words)
+    assert guard.refusal(ActionCommand("press", {"keys": ["enter"]}, "press enter"), None, {}) is None
+
+
+@pytest.mark.parametrize("words", ["先别，删掉那个文件", "先别…，删掉那个文件", "不要。 删除它", "删除，别，删掉那个文件"])
+def test_a_negative_clause_applies_to_the_next_one(monkeypatch, words):
+    monkeypatch.setattr(mac, "gather", lambda *a: dict(app="com.apple.Safari", role="AXButton", label="削除"))
+    guard.begin(words)
+    assert "delete" not in guard.orders(words) and guard.refusal(CLICK, None, {})
+    guard.begin("删掉那个文件")
+    assert guard.refusal(CLICK, None, {}) is None
+    assert guard.orders("先别，发给他，删掉草稿") == {"delete"}
+    for said in ("不，删掉那个", "不用，删掉吧", "没有，删了吧"):  # an answer, and then an order
+        assert guard.orders(said) == {"delete"}
+    assert guard.orders("先别，删掉那个，还是删吧") == {"delete"}
+
+
+@pytest.mark.parametrize("place", ["WhatsApp", "Telegram Web"])
+def test_enter_can_send_in_a_web_chat(monkeypatch, place):
+    page = dict(app="com.apple.Safari", place=place, focus_role="AXTextArea", draft="我到了")
+    monkeypatch.setattr(mac, "gather", lambda *a: dict(page))
+    monkeypatch.setattr(fields, "in_search_box", lambda: False)
+    enter = ActionCommand("press", {"keys": ["enter"]}, "press enter")
+    guard.begin("跟小王说我到了，先不要发")
+    assert guard.enter_sends() and guard.NOT_TOLD in guard.refusal(enter, None, {})
+    guard.begin("发吧")
+    assert guard.refusal(enter, None, {}) is None
+    guard.begin("搜一下")
+    page.update(focus_role="AXTextField", search=True)
+    assert not guard.enter_sends() and guard.refusal(enter, None, {}) is None

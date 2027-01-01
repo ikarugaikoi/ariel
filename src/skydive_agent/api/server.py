@@ -40,7 +40,7 @@ class Brain:
         self.began = time.time()
         self._keys: dict[str, str] = {}  # address -> the key that was given for it: no other server gets to see it
         self._jobs: set[asyncio.Task[Any]] = set()
-        self._ear = ""  # the recogniser that was chosen last
+        self._ear = ""  # the recogniser that was chosen last, while it is being fetched and loaded
 
     def job(self, coro: Any) -> None:
         async def quietly() -> None:
@@ -81,13 +81,29 @@ class Brain:
 
     def hear_with(self, name: str) -> None:
         """Downloaded first if need be; until then the one before goes on. The last choice counts."""
+        if self._ear == name:  # Save while the picker's download is still running
+            return
         self._ear = name
 
         async def fetch_and_use() -> None:
-            await asyncio.to_thread(models.fetch, name, self.cfg.asr.local_model_dir)
-            if self._ear == name:
-                self.cfg.asr.local_profile = name
-                await self.asr.prewarm()
+            try:
+                await asyncio.to_thread(models.fetch, name, self.cfg.asr.local_model_dir)
+                if self._ear != name:
+                    return
+                ready = await self.asr.prewarm(name)
+            except Exception:
+                if self._ear == name:
+                    self._ear = ""
+                    if s := self.ball():
+                        await s.emit("error", code="asr", message="这个语音模型没加载成功，继续用原来的。")
+                raise
+            if self._ear != name:
+                return
+            self._ear = ""
+            self.asr.local = ready
+            self.cfg.asr.mode, self.cfg.asr.local_profile = "local", name
+            if s := self.ball():
+                await s.emit("asr.selected", profile=name)
         self.job(fetch_and_use())
 
     async def change(self, body: dict[str, Any]) -> None:
@@ -115,6 +131,12 @@ class Brain:
             for s in self.sessions.values() if elsewhere else ():
                 s.runtime.free.forget()
             self.job(wake(thinker))
+        if text(asr, "mode") == "http":
+            self._ear = ""  # no late download may switch back
+        elif (v := text(asr, "local_profile")) and (text(asr, "mode") or c.asr.mode) == "local":
+            if models.known(v) != models.known(c.asr.local_profile) or c.asr.mode != "local":
+                self.hear_with(models.known(v))
+                asr = {**asr, "mode": c.asr.mode}  # keep the working recogniser until then
         for section, given in ((c.asr, asr), (c.tts, tts)):
             before = section.endpoint
             for key in ("mode", "endpoint", "model"):
@@ -124,8 +146,6 @@ class Brain:
                 section.set_key(given["api_key"])
             elif section.endpoint != before:
                 section.set_key("")
-        if (v := text(asr, "local_profile")) and models.known(v) != models.known(c.asr.local_profile):
-            self.hear_with(models.known(v))
         if isinstance(tts.get("enabled"), bool):
             c.tts.enabled = tts["enabled"]
         if isinstance(tts.get("voice"), str):
@@ -199,7 +219,6 @@ def create_app(cfg: AppConfig, *, llm: LLM | None = None, asr: ASR | None = None
         if name not in models.PROFILES:
             return _refused(f"unknown profile: {name!r}")
 
-        cfg.asr.mode = "local"
         brain.hear_with(name)
         return await asr_models(req)
 

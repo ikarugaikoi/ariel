@@ -24,6 +24,8 @@ struct WireTests {
 
     @Test("What the user gets to see")
     func events() {
+        #expect(SessionEvent("asr.selected", ["profile": "whisper-small"]) == .speechModel("whisper-small"))
+        #expect(SessionEvent("asr.selected", [:]) == nil)
         #expect(SessionEvent("say", ["text": "要付吗？", "ask": true]) == .reply("要付吗？", asksForOK: true))
         #expect(SessionEvent("say", ["text": ""]) == nil)
         #expect(SessionEvent("live.transcript", ["role": "user", "text": "打开", "final": false]) == .transcript("打开", final: false))

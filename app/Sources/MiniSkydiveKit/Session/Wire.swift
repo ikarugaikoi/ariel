@@ -74,6 +74,7 @@ public enum SessionEvent: Equatable, Sendable {
     case reply(String, asksForOK: Bool)
     /// The program the dictated words go into, nil when the dictation is over.
     case dictation(String?)
+    case speechModel(String)
     case releaseKeyboard
     case task(TaskRecord)
     case pointer(CGPoint)
@@ -92,6 +93,9 @@ public enum SessionEvent: Equatable, Sendable {
         case "live.transcript": self = .transcript(text, final: d["final"] as? Bool != false)
         case "say" where !text.isEmpty: self = .reply(text, asksForOK: d["ask"] as? Bool == true)
         case "dictation.state": self = .dictation(d["on"] as? Bool == true ? d["name"] as? String ?? "" : nil)
+        case "asr.selected":
+            guard let id = d["profile"] as? String, !id.isEmpty else { return nil }
+            self = .speechModel(id)
         case "focus.release": self = .releaseKeyboard
         case "cursor.move":
             guard let x = d["x"] as? NSNumber, let y = d["y"] as? NSNumber else { return nil }

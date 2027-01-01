@@ -122,6 +122,13 @@ final class MiniSkydiveViewModel: ObservableObject {
                 setLive(false)
             }
         case .releaseKeyboard: onReleaseKeyboard?()
+        case .speechModel(let id):
+            // The picker can return while the download is still running. Only a model the brain has loaded may come back at login.
+            var now = settings
+            (now.asr.mode, now.asr.localProfile) = ("local", id)
+            now.keep(changedFrom: settings)
+            adopt(now)
+            Task { speechModels = await BrainAPI.speechModels() }
         case .task(let task):
             if task.isActive { dropQuestion() }
             note(task)
@@ -438,9 +445,6 @@ final class MiniSkydiveViewModel: ObservableObject {
 
     /// The brain fetches it first if need be, and goes on with the one before until then.
     func selectSpeechModel(_ id: String) {
-        var wanted = settings
-        (wanted.asr.mode, wanted.asr.localProfile) = ("local", id)
-        wanted.keep(changedFrom: settings)
         draft.asr.localProfile = id
         Task { speechModels = await BrainAPI.speechModels(use: id) }
     }

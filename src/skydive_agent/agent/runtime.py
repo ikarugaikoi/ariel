@@ -166,8 +166,8 @@ class Runtime:
         guard.doubt_voice(False)
         for way in (self._users_own, self._open_app, self._play, self._volume):
             if (did := await way(said)) is not None:
-                self.free.heard(said, did or "（做好了）")
-                return "completed", did, 1
+                self.free.heard(said, str(did) or "（做好了）")
+                return "completed", did + did.detail if isinstance(did, Failed) else did, 1
         return None
 
     async def _users_own(self, said: str) -> str | None:
@@ -175,7 +175,7 @@ class Runtime:
         one = commands.said(said)
         if one is None or not self.voice_known or self.voice_blocked():
             return None
-        did, _ = await self.free.execute(1, one)
+        did, _ = await self.free.execute(1, one, direct=True)
         return did if isinstance(did, Failed) else f"{'好了' if did.startswith('执行完了') else '在做了'}：{one.does}。"
 
     async def _open_app(self, said: str) -> str | None:

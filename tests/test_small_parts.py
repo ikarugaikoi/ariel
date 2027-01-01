@@ -15,6 +15,7 @@ from skydive_agent.audio import final_asr, models
 from skydive_agent.audio.asr import ASR
 from skydive_agent.audio.tts import Speaker, shown, spoken, synthesize
 from skydive_agent.config import ASRConfig, TTSConfig, load_config
+from skydive_agent.local_words import join_speech
 from skydive_agent.types import ScreenFrame
 
 
@@ -235,3 +236,30 @@ def test_nothing_is_reported_to_microsoft():
             "held = subprocess.run(['lsof', '-p', str(os.getpid())], capture_output=True, text=True).stdout\n"
             "assert 'onnxruntime.db' not in held\n")
     subprocess.run([sys.executable, "-c", code], env=env, check=True, timeout=60)
+
+
+def test_rotation_leaves_copies_and_links_alone(tmp_path):
+    from skydive_agent import logs
+    log = tmp_path / "brain.log"
+    log.touch()
+    own = {"brain-2026-01-10.log", "brain-2026-01-10-1234567890.log"}
+    other = {"brain-2026-01-10-copy.log", "brain-test-an-old.log", "brain-2026-02-30.log"}
+    for name in own | other:
+        (tmp_path / name).touch()
+        os.utime(tmp_path / name, (1, 1))
+    link = tmp_path / "brain-2026-01-11.log"
+    link.symlink_to("brain-2026-01-10-copy.log")
+    logs.turn_over(log, 7)
+    assert {p.name for p in tmp_path.iterdir()} == other | {log.name, link.name}
+
+
+@pytest.mark.parametrize("first,more,whole", [("先别。", "打开 Safari", "先别 打开 Safari"), ("不要……", "发出去", "不要…… 发出去"), ("跟他说，先不要", "改代码", "跟他说，先不要 改代码"),
+                                              ("不。", "打开 Safari", "不，打开 Safari"), ("不用，", "切回 Claude", "不用，切回 Claude"), ("打开。", "备忘录", "打开，备忘录"), ("先别。", "", "先别。")])
+def test_a_prohibition_goes_on_without_a_comma(first, more, whole):
+    """The real model opened it every time after "先别，打开 Safari" and never after "先别 打开 Safari"."""
+    assert join_speech(first, more) == whole
+
+
+@pytest.mark.parametrize("first", ["这张照片我不要", "分别", "这个级别"])
+def test_only_a_bare_prohibition_goes_on_without_a_comma(first):
+    assert join_speech(first, "把它删了") == first + "，把它删了"

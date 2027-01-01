@@ -7,9 +7,11 @@ by what macOS says about the place, whatever the model says about it.
 from __future__ import annotations
 
 import re
+import time
 from dataclasses import dataclass, field
 from typing import Any
 
+from ..endpoint import FORBIDS, normalized
 from ..intent import answer, ordered
 from ..sending import NOT_AFTER, NOT_ITS_WORDS, NOT_SO, SAYS_NOT, surely
 from . import fields, mac, scope, screens
@@ -29,7 +31,7 @@ _SENDS_OUT = re.compile(r"发送|發送|傳送|送出|送信|发布|發佈|发�
 _GIVES_BACK = {"com.apple.finder", "com.apple.iCal", "com.apple.Notes", "com.apple.reminders", "com.apple.mail", "com.apple.Photos"}  # ⌘Z or a bin of their own
 _BASKET = re.compile(r"购物车|購物車|カート|买い物かご|買い物かご|\b(?:cart|basket)\b", re.I)  # out of the basket is no loss
 _PEOPLE = re.compile(r"line\b|naver|telegram|discord|whatsapp|mobilesms|messages|mail|outlook|slack|teams|wechat|xinwechat|qq|skype|messenger|signal|instagram|zoom", re.I)
-_PEOPLE_PAGE = re.compile(r"gmail|outlook|メール|邮箱|邮件|twitter|\bX\b|微博|weibo|小红书|instagram|facebook|messenger|discord|slack|line|bilibili|哔哩|知乎|reddit|youtube|贴吧", re.I)
+_PEOPLE_PAGE = re.compile(r"gmail|outlook|メール|邮箱|邮件|twitter|\bX\b|微博|weibo|小红书|instagram|facebook|messenger|whatsapp|telegram|discord|slack|line|bilibili|哔哩|知乎|reddit|youtube|贴吧", re.I)
 _WIPES_BY_COMMAND = re.compile(r"\bsudo\b|\brm\s|\bmkfs|\bdd\s+if=|\bdiskutil\s+(?:erase|partition)|\bshutdown\b|\breboot\b|\bgit\s+(?:push\s+.*(?:--force|-f\b)|reset\s+--hard|clean\s+-)|curl[^|]*\|\s*(?:ba|z)?sh|:\(\)\s*\{", re.I)
 _ORDERS_IT = {
     "send": re.compile(r"发(?!现|生|烧|热|布会|票|型|言|展|呆|明|音|动|挥|亮)|送信|送出|送って|返信|返事|伝えて|回复|回(?!来|去|到|家|头|车|收|忆|顾|放|退|滚|档|形|合|答|复|信|弹|拨)|问(?:一?下|问)?(?!题|候|号|卷|世|我|你|一|过)[^\s,，。]|告诉(?!我)|转告|通知(?!栏|中心|我)|(?:跟|和|给|对)(?!\s*我)\s*\S{1,10}?\s*说|说一声|投稿|\b(?:send|post|reply)\b", re.I),
@@ -46,6 +48,11 @@ class Held:
     question: str = field(compare=False)
     label: str = ""
     place: str = ""
+    button: Any = field(default=None, repr=False)  # the payment button that Enter or Space would press
+
+    row: str = field(default="", compare=False, repr=False)  # of a payment: as it stood there when the user was asked, and when that was
+    element: Any = field(default=None, compare=False, repr=False)
+    at: float = field(default_factory=time.monotonic, compare=False, repr=False)
 
     @property
     def about(self) -> str:
@@ -55,7 +62,7 @@ class Held:
     def covers(self, other: "Held") -> bool:
         """Said yes to the one, may the other go, in the same request? Another button on the same page, or the same button on the
         next (a dialog asks once more), yes; what costs money, only at the same price and on the same page."""
-        if self.kind != other.kind or self.app != other.app:
+        if self.kind != other.kind or self.app != other.app or self.button != other.button:
             return False
         mine, its = (re.findall(r"\d+", h.label) for h in (self, other))
         if self.kind == "money" and mine and its and mine != its:  # 100 became 200 on the same page
@@ -68,19 +75,45 @@ class Held:
 _ASKS = re.compile(r"[?？吗]\s*$|了没有?$|是不是|有没有|什么时候|为什么|怎么")
 
 
+def _counted_down(old: str, new: str, seconds: float) -> bool:
+    """The same row, but every clock in it that differs ("残り 09:58") went down by about these seconds."""
+    clock = r"(?<![\d:])(\d{1,2}):([0-5]\d)(?![\d:])"
+    (a, was), (b, now) = ((re.sub(clock, "", r), [int(m) * 60 + int(s) for m, s in re.findall(clock, r)]) for r in (old, new))
+    return a == b and was != now and all(x == y or 0 < x - y and abs(x - y - seconds) <= 4 for x, y in zip(was, now))
+
+
+def _payment_row(facts: dict[str, Any], asked: Held | None) -> str:
+    """The row of the button that costs money; the one that was asked about, if nothing but a timer has run on in it."""
+    def clean(line: str) -> str:
+        return re.sub(r"\d+(?::\d+){2,}", "", line)
+    row = clean(facts["payment_row"])
+    if asked is not None and facts.get("element") == asked.element and _counted_down(asked.row, row, time.monotonic() - asked.at):
+        time.sleep(1.2)  # a timer goes on by itself; the 19:30 that has become the 19:18 is another train
+        now = clean(mac.line_of(facts))
+        return asked.row if _counted_down(row, now, 1.2) else now
+    return row
+
+
 def orders(said: str) -> set[str]:
     """What the user has told Ariel to do, clause by clause; the last word on a thing counts: "先别发，改完再发" is an order,
     "发给他，算了，别发" is none. "告诉我他写了什么" and "他回了吗" order nothing."""
     out: dict[str, bool] = {}
     said = NOT_ITS_WORDS.sub("", said)
     said = re.sub(r"等(?:我|会儿?|一下|一等|一会儿?)[^，,。]{0,14}?(?:再|后|之后)[^，,。]{0,4}?(?:发送?|删|关|回)", "", said)  # "等我确认后再发": not yet
+    negative = False
     for clause in re.split(r"[，,。.；;！!\n]|然后|接着|(?<!不要)(?<!别)(?<!不用)(?<!不能)再(?=发|删|关|回)|but|then", said):
+        if not (clause := clause.strip()):
+            continue
+        if FORBIDS.fullmatch(normalized(clause)):  # 不 and 不用 are an answer, and what comes after them is a new order
+            negative = True
+            continue
         for kind, rx in _ORDERS_IT.items():
             if m := rx.search(clause):
                 before = clause[max(0, m.start() - 12):m.end()]
                 asked = bool(_ASKS.search(clause)) and not (kind == "send" and re.search(r"问|告诉|说", clause))  # "问他删了没有" is to be sent
                 if not asked:
-                    out[kind] = not (NOT_SO.search(before) or SAYS_NOT.search(clause[:m.start()]) or NOT_AFTER.match(clause, m.end()))
+                    out[kind] = not (negative or NOT_SO.search(before) or SAYS_NOT.search(clause[:m.start()]) or NOT_AFTER.match(clause, m.end()))
+        negative = False
     return {k for k, yes in out.items() if yes}
 
 
@@ -179,7 +212,9 @@ def sends_unasked(verb: str, args: dict[str, Any], facts: dict[str, Any]) -> boo
 
 
 NOT_TOLD = "the user has not said that it is to be sent"
+WEB_SEND = NOT_TOLD + " (web form or chat)"
 _AI_CHAT = re.compile(r"claude|ikarugaikoi\.companion|anthropic|chatgpt|openai|codex|gemini|copilot|deepseek|perplexity|qwen|千问|豆包|doubao|kimi|元宝|lmstudio", re.I)
+_SEND_BUTTON = re.compile(r"((?:メッセージを)?送信(?:する)?|发送(?:消息)?|發送|傳送|send(?: message)?)(?:\s+\1)?(?:\s*[(（].*[）)])?", re.I)
 _NOT_THE_BUTTON = re.compile(r"済|履歴|設定|オプション|予約|取り?消|キャンセル|撤回|定时|选项|\b(?:sent|options|settings|undo|cancel)\b", re.I)
 
 
@@ -188,7 +223,12 @@ def sends(verb: str, args: dict[str, Any], facts: dict[str, Any]) -> bool:
     app, place = facts.get("owner") or facts.get("app") or "", facts.get("place") or ""
     web = bool(re.search(r"safari|chrom|firefox|edge|arc|thorium|browser|brave", app, re.I))
     if not (_people(facts) or _AI_CHAT.search(place if web else app)):
-        return False
+        # A page title need not name the chat. A form may use the very same button.
+        if not web or facts.get("search") or facts.get("secure"):
+            return False
+        label = facts.get("label") if verb in mac.CLICKS and facts.get("role") in mac.PRESSABLE else facts.get("activates")
+        facts["web_send"] = bool(_SEND_BUTTON.fullmatch((label or "").strip()))
+        return facts["web_send"]
     if verb in mac.CLICKS:
         label = (facts.get("label") or "").strip()
         return facts.get("role") in mac.PRESSABLE and len(label) <= 60 and bool(_SENDS_OUT.search(label)) and not _NOT_THE_BUTTON.search(label) \
@@ -316,7 +356,7 @@ def _pressing(label: str, role: str | None, facts: dict[str, Any], ordered_: set
         label = re.match(r"\S{0,8}(?: \S+){0,3}", label)[0]
     name = mac.short(label)
     if button and (_BUYS_BY_LINK if role == "AXLink" else _BUYS).search(label):
-        row = mac.line_of(facts)
+        row = facts["payment_row"] = mac.line_of(facts)  # check a yes against exactly what was read out
         return "money", f"要点「{name}」{f'（{row}）' if row else ''}，这会花钱。可以吗？"
     if _WIPE.search(label):
         return "wipe", f"要点「{name}」，删了就找不回来。可以吗？"
@@ -333,6 +373,7 @@ def _pressing(label: str, role: str | None, facts: dict[str, Any], ordered_: set
 def activates(facts: dict[str, Any], keys: set[str]) -> str:
     """The button that Enter or Space would press: the one with the keyboard, else, for Enter, the blue one of the dialog."""
     if facts.get("focus_role") in ({"AXButton", "AXMenuButton", "AXPopUpButton", "AXLink"} if "enter" in keys else mac.PRESSABLE):
+        facts["element"], facts["role"] = facts.get("focus"), facts["focus_role"]
         return str(facts.get("field") or "")
     if "enter" not in keys or facts.get("focus_role") == "AXTextArea":
         return ""
@@ -340,6 +381,7 @@ def activates(facts: dict[str, Any], keys: set[str]) -> str:
         from ApplicationServices import AXUIElementCreateApplication
         window = mac.attr(AXUIElementCreateApplication(mac.front_pid()), "AXFocusedWindow")
         button = mac.attr(window, "AXDefaultButton") if window is not None else None
+        facts["element"], facts["role"] = button, "AXButton"
         return mac.text_of(button, ("AXTitle", "AXDescription")) if button is not None else ""
     except Exception:
         return ""
@@ -382,7 +424,7 @@ def refusal(cmd: Any, frame: Any, facts: dict[str, Any]) -> str | None:
         return f"REFUSED: {UNKNOWN_VOICE}"
     if not state.may_send and sends(verb, args, facts):
         print(f"[GUARD] {verb} app={app} -> not sent, nobody said so", flush=True)
-        return f"REFUSED: {NOT_TOLD}"
+        return f"REFUSED: {WEB_SEND if facts.get('web_send') else NOT_TOLD}"
     found = danger(verb, args, facts, state.request if state.expects is None else "")  # "删吧" is the yes to the question, no new order
     print(f"[GUARD] {verb} app={app} role={facts.get('role') or facts.get('focus_role')} label={(facts.get('label') or '')[:30]!r} -> {found or 'ok'}", flush=True)
     if isinstance(found, str):
@@ -392,10 +434,19 @@ def refusal(cmd: Any, frame: Any, facts: dict[str, Any]) -> str | None:
         step = Held(found[0], app, found[1], mac.letters(_pending(facts) + str(args.get("text") or "")))
     elif found:
         place = facts.get("place") or ""
-        row = re.sub(r"\d+(?::\d+){2,}", "", mac.line_of(facts)) if found[0] == "money" else ""  # the same button in another row buys something else; a clock with seconds runs by itself, the train at 19:30 is not the one at 21:00
-        step = Held(found[0], app, found[1], mac.letters(f"{facts.get('activates') or facts.get('label') or ''}{row}"), mac.letters(place if found[0] == "money" else mac.steady(place)))  # of a basket every number counts
+        row = _payment_row(facts, state.expects) if found[0] == "money" else ""
+        button = facts.get("element") if keys and found[0] == "money" else None
+        step = Held(found[0], app, found[1], mac.letters(f"{facts.get('activates') or facts.get('label') or ''}{row}"), mac.letters(place if found[0] == "money" else mac.steady(place)), button, row, facts.get("element"))
+    elif state.expects and state.expects.kind == "money" and keys in ({"enter"}, {"space"}) and not facts.get("activates") and not _in_shell(facts):
+        # The payment button disappeared while the user answered.
+        place = mac.letters(facts.get("place") or "")
+        if app == state.expects.app and place == state.expects.place and not (facts.get("search") or facts.get("secure") or facts.get("focus_role") == "AXTextArea"):
+            key = "回车" if "enter" in keys else "空格"
+            step = Held("money", app, f"现在看不清会点到哪个按钮，可能会付款。还要按{key}吗？", "", place, facts.get("element"))
     if state.expects is not None and step != state.expects and not (state.expects.kind == "send" and sends(verb, args, facts)):
         state.agreed = [one for one in state.agreed if one is not state.expects]  # the yes was for what stood there then
+        if keys and step and step.kind == "money":
+            state.held = step
         return "SCREEN CHANGED: what the user agreed to is no longer there. Nothing was done. Look again."
     if step is not None and not (step.kind == "send" and state.may_send):  # said, or agreed to a moment ago
         granted = next((y for y in state.agreed if y.covers(step)), None)

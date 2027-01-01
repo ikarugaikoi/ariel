@@ -6,6 +6,8 @@ import unicodedata
 
 EDIT_MS = 680
 CONSEQUENCE_MS = 1100
+NEGATIVE_PREFIX = re.compile(r"先?(?:别|不[要用]?)")
+FORBIDS = re.compile(r"先(?:别|不[要用]?)|别|不要")  # goes with what follows; 不 and 不用 alone are an answer
 
 _FILL = r"(?:呃+|额+|嗯+|唔+|啊+|那个|就是|怎么说|然后呢|等一下|等会儿?|先等等|uh+|um+|well)"
 _PREFIX = r"(?:(?:麻烦你?|请你?|你能不能|你帮我|帮我|给我|能否|能不能|现在|再|先|你|可以|来|直接|please)\s*)*"
@@ -56,6 +58,8 @@ def normalized(text: str) -> str:
 def incomplete(text: str) -> bool:
     """True for a dangling argument, not every unfamiliar request."""
     t = normalized(text)
+    if NEGATIVE_PREFIX.fullmatch(t):
+        return True
     if _STOP.fullmatch(t) or _REPLY.fullmatch(t) or re.fullmatch(r"(?:可以|确认|确定|好的?|行|发送|回车|发吧|ok|yes|go ahead)", t):
         return False
     if t.endswith("啊") and _QUESTION.search(t[:-1]):

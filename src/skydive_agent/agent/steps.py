@@ -31,6 +31,11 @@ OFF = "“允许控制桌面”的开关现在关着，什么都动不了。告�
 
 class Failed(str):
     """What is told of a step that was not done. Nothing that was to follow it in the same breath is done then."""
+    detail = ""  # for the user alone
+
+
+class Gone(Failed):
+    """The button disappeared before the click. Keep watching."""
 
 
 class Again(Failed):
@@ -113,8 +118,9 @@ class Steps:
         self.taken = False   # the user has the mouse or the keyboard: nothing more is done
         self.unsent = False  # something was not sent, because nobody knows whether the user said it: nothing more is done
         self.pictured = 0.0  # when the screen was as the model has seen it last
-        self.asked: tuple[guard.Held, float, ActionCommand] | None = None  # the step that waits for a yes: what it is, since when, and the very command
+        self.asked: tuple[guard.Held, float, ActionCommand | commands.Command] | None = None  # the step that waits for a yes: what it is, since when, and the very command
         self.order: asyncio.Task[bool] | None = None  # whether the user has told it to send: asked together with the first question
+        self.ran: dict[str, int] = {}  # command -> reply in which it succeeded
         self.running: dict[str, asyncio.Task[tuple[int, str]]] = {}  # the user's commands that are not over yet
         self.watching: set[asyncio.Task[None]] = set()  # who tells the user when one of them is
         self.cut_off: dict[str, float] = {}  # one that was running when the user spoke on, and since when
@@ -122,6 +128,7 @@ class Steps:
         self.aimed: Thought | None = None  # a thought ahead that has looked for the place of the first click, too
 
     def begin(self, said: str) -> None:
+        self.ran = {}
         self.said, self.warned, self.clicked, self.counted = said, set(), None, None
         self.played, self.its_own, self.deaf, self.in_a_row = None, None, False, False
         self.asked, self.taken, self.unsent, self.pictured = None, False, False, time.time()
@@ -201,13 +208,14 @@ class Steps:
             return Failed("用户的命令表里没有这一条，什么都没有执行。"), False
         if guard.voice_doubted():
             return Failed("没有执行：没听准是不是用户在说话。请他再说一遍，说长一点。"), False
+        if self.ran.get(one.does, step) < step:
+            return f"“{one.does}”刚才已经执行了，没有再来一次。", False
         if one.asks:
-            cmd = ActionCommand("run_command", {"which": one.does}, f"run_command {one.does}")
-            self.asked = guard.Held("command", one.does, f"要执行“{one.does}”吗？"), NOT_YET, cmd
+            self.asked = guard.Held("command", one.does, f"要执行“{one.does}”吗？"), NOT_YET, one
             return Failed("拦下了，没有做，先问用户。"), False
         return await self.execute(step, one)
 
-    async def execute(self, step: int, one: commands.Command) -> Did:
+    async def execute(self, step: int, one: commands.Command, *, direct: bool = False) -> Did:
         """Also when the user has just said yes, or has said it as it stands in the list."""
         if guard.fence:
             return Failed("现在是测试，不能执行命令。"), False
@@ -217,27 +225,39 @@ class Steps:
             return Failed("用户打断了，没有做。"), False
         self.rt.voice_begun()  # else a hum right after it has the whole sentence done again
         self.rt.history.log_actions(step, f"run_command {one.does}", [])
-        run = self.running[one.does] = asyncio.create_task(commands.run(one))
+        ran = self.ran  # it may finish during a different request
+
+        async def run_command() -> tuple[int, str]:
+            code, wrote = await commands.run(one)
+            if code == 0:
+                ran[one.does] = step
+            return code, wrote
+        run = self.running[one.does] = asyncio.create_task(run_command())
         self.rt.dispatched_at = time.time()
         try:
             await asyncio.wait([run], timeout=commands.AT_ONCE_S)
         except asyncio.CancelledError:  # the user goes on speaking: it runs all the same, once, and whoever answers has to know
             self.cut_off[one.does] = time.monotonic()
             self.news.append(f"（“{one.does}”刚才已经执行了，别再执行。）")
-            self._watch_over(one, run)
+            self._watch_over(one, run, direct)
             raise
         if not run.done():
-            self._watch_over(one, run)
+            self._watch_over(one, run, direct)
             return "已经执行了，要一会儿才跑完。跑完了程序会自己告诉用户，不用等，也别再执行。现在只告诉他在做了。", False
         del self.running[one.does]
         code, wrote = run.result()
         wrote = f"它输出的是：{wrote}" if wrote else ""
-        return (f"执行完了，成功。{wrote}", True) if code == 0 else (Failed(f"执行了，但没有成功（代码 {code}）。{wrote}"), True)
+        if code == 0:
+            return f"执行完了，成功。{wrote}", True
+        failed = Failed(f"执行了，但没有成功（代码 {code}）。" + ("" if direct else wrote))
+        if direct:
+            failed.detail = wrote
+        return failed, True
 
-    def _watch_over(self, one: commands.Command, run: "asyncio.Task[tuple[int, str]]") -> None:
+    def _watch_over(self, one: commands.Command, run: "asyncio.Task[tuple[int, str]]", direct: bool) -> None:
         """It takes its time: the user is told when it is over, but not in the middle of a sentence or of something else, and not
-        while a question is open: a "好的" would be a yes to that."""
-        model = self.brain.model
+        while a question is open: a "好的" would be a yes to that. What it wrote is for the model that ran it, for "多少？", and no other."""
+        model = None if direct else self.brain.model
 
         async def watch() -> None:
             code, wrote = await asyncio.shield(run)
@@ -245,7 +265,7 @@ class Steps:
             print(f"[COMMANDS] {one.does}: {code}", flush=True)
             while not self.rt.is_idle or not self.rt.may_go_on.is_set() or self.rt.still_speaking() or self.open_question() is not None or self.offers_to_send():
                 await asyncio.sleep(0.3)
-            more = f"它输出的是：{wrote}" if wrote and self.brain.model == model else ""  # what it wrote is told to no other model
+            more = f"它输出的是：{wrote}" if wrote and self.brain.model == model else ""
             self.news.append(f"（刚才执行的“{one.does}”跑完了，{'成功' if code == 0 else f'没有成功，代码 {code}'}。{more}已经告诉用户了。）")
             await self.rt.executor.say(f"好了：{one.does}。" if code == 0 else f"没有成功：{one.does}。{wrote.split(' / ')[-1][:80]}", False)
         task = asyncio.create_task(watch())
@@ -294,7 +314,7 @@ class Steps:
         base = None if self.in_a_row else seen.image
         end, last, looks, asked_at = began + max(1.0, min(120.0, float(a.get("seconds") or 30))), None, 0, 0.0
         close, closely, gap, close_at, moved_at = None, None, CLOSELY_S, began + CLOSELY_S, began  # the task, the picture it is about, when the next may begin; the last change there
-        frame, pulled = eyes.latest, began
+        frame, pulled, recheck = eyes.latest, began, False
         hearing = asyncio.create_task(self._hear()) if spot and self.played is None and not guard.fence else None  # now, not when it has to click
         if frame is not None and rt.dispatched_at and frame.ts <= rt.dispatched_at:  # something was clicked in the same breath: the screen from before it says nothing
             frame = await eyes.pull(0.5)
@@ -317,23 +337,35 @@ class Steps:
                         last, looks, asked_at = frame, looks + 1, time.monotonic()
                         there = await self._is_it(frame, until, base)
                         base = base or frame.jpeg_bytes
+                confirmed, recheck = recheck and there, False
+                seen_at = last
                 if close is not None and close.done():
-                    # Meanwhile it may be gone again: where it clicks it must still look the same. A film may go on around it.
-                    if close.result() and spot and last is closely and eyes.fresh is not None:  # no new picture has come: too small a change is not sent
-                        last = await eyes.pull(0.5) or last
-                    there, how = there or close.result() and (spot is None or await asyncio.to_thread(same_spot, closely.jpeg_bytes, last.jpeg_bytes, *spot, 30, 12, 100)), " closely"
+                    if close.result() and not there:
+                        there, how, seen_at = True, " closely", closely
+                        if spot and last is closely and eyes.fresh is not None:
+                            frame = await eyes.pull(0.5) or frame
                     close = None
                 if there and time.monotonic() < end:
+                    if spot:
+                        if hearing is not None and hearing.done():
+                            await self._plays(hearing.result())
+                            hearing = None
+                        frame = frame if frame and later(frame, last) else last
+                        if later(frame, eyes.latest):
+                            eyes.latest = frame
+                        self.pictured = max(self.pictured, frame.ts)
                     print(f"[free watch] {until[:40]!r} seen{how} after {time.monotonic() - began:.2f}s, {looks} looks, last {time.monotonic() - asked_at:.2f}s", flush=True)
                     waited = f"等到了（等了 {time.monotonic() - began:.1f} 秒）。"
                     if spot is None:
                         return waited, True
-                    if later(last, eyes.latest):
-                        eyes.latest = last
-                    self.pictured = max(self.pictured, last.ts)
-                    if hearing is not None and hearing.done():
-                        await self._plays(hearing.result())
-                    said, moved = await self._act(step, "click", {"x": a["x"], "y": a["y"], "what": str(a.get("what") or until), "here": True}, seen)
+                    said, moved = await self._act(step, "click", {"x": a["x"], "y": a["y"], "what": str(a.get("what") or until), "here": True}, seen, watched=seen_at, confirmed=confirmed)
+                    if isinstance(said, Gone):
+                        # Look at the changed button once. A pulse or a film behind it may never stand still.
+                        frame, last, recheck = eyes.latest, None, True
+                        if close is not None:
+                            close.cancel()
+                            close = None
+                        continue
                     return (Failed(f"{waited}但没有点成：{said}") if isinstance(said, Failed) else f"{waited}一出现就点了：{said}"), moved
                 # When it stands still after a long time of change, it is looked at soon; when nothing has moved there for long, anywhere.
                 now = time.monotonic()
@@ -456,14 +488,15 @@ class Steps:
             await asyncio.wait([self.order], timeout=5)
             if came_of(self.order):
                 guard.allow_sending()
-            self.order.cancel()
-            self.order = None
+            self.order.cancel()  # keep even a negative answer until this request ends
         return guard.may_send()
 
     async def _carry_out(self, step: int, cmd: ActionCommand) -> ActionResult:
         hands.starting()
         result = await self.rt.executor.execute(cmd, self.rt.eyes.latest)
-        if guard.NOT_TOLD in (result.error or "") and self.order is not None and await self._may_send():
+        if guard.WEB_SEND in (result.error or "") and self.order is None:  # "交上去" need not have sounded like sending
+            self.order = asyncio.create_task(self.brain.told_to_send(self.said))
+        if guard.NOT_TOLD in (result.error or "") and await self._may_send():
             result = ActionResult(cmd, False, hands.BUSY) if hands.taken() else await self.rt.executor.execute(cmd, self.rt.eyes.latest)
         await asyncio.to_thread(hands.over)
         self.rt.history.log_actions(step, cmd.raw, [result])
@@ -477,7 +510,7 @@ class Steps:
             await asyncio.sleep(0.03)
         return "做了，几个键都按过了。", True
 
-    async def _act(self, step: int, name: str, a: dict[str, Any], seen: Turn) -> Did:
+    async def _act(self, step: int, name: str, a: dict[str, Any], seen: Turn, watched: Any = None, confirmed: bool = False) -> Did:
         """`here` in the arguments: the place has been looked for already, and it is to be done at once."""
         rt = self.rt
         if name == "key" and len(row := one_after_another(str(a.get("keys") or ""))) > 1:
@@ -518,11 +551,19 @@ class Steps:
         was = await asyncio.to_thread(_in_the_field) if name == "type" else (None, None)
         result, done = None, 0
         for _ in range(times):
+            confirmed = confirmed and not rt.held_back()
             if not await rt.cleared() or rt.cancelled.is_set():
                 break
             if done and hands.taken():
                 self.taken = True
                 break
+            if watched is not None:  # even after a pause to let the user speak
+                eyes = rt.eyes
+                eyes.latest = now = eyes.since(eyes.latest)
+                if now.display_id != watched.display_id:
+                    return Failed("屏幕换了，没有点。"), False
+                if not confirmed and now is not watched and not await asyncio.to_thread(same_spot, watched.jpeg_bytes, now.jpeg_bytes, cmd.args["x"], cmd.args["y"], 30, 12, 100):
+                    return Gone(), False
             result = await self._carry_out(step, cmd)
             if not result.ok:
                 break

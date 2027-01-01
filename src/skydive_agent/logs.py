@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 import os
+import re
+import stat
 import threading
 import time
+from datetime import date
 from pathlib import Path
 
 CHECK_S = 600.0
@@ -17,8 +20,16 @@ def turn_over(log: Path, days: float, now: float | None = None) -> bool:
     """If `log` was begun on another day it becomes brain-<the day it was last written>.log, and a new one takes its place, also for
     stdout and stderr, which the app has opened on it. Files older than `days` are deleted."""
     now = time.time() if now is None else now
-    for old in log.parent.glob(f"{log.stem}-????-??-??*{log.suffix}"):
-        if old.stat().st_mtime < now - days * 86400:
+    rotated = re.compile(rf"{re.escape(log.stem)}-([0-9]{{4}}-[0-9]{{2}}-[0-9]{{2}})(?:-[0-9]+)?{re.escape(log.suffix)}")
+    for old in log.parent.iterdir():
+        if not (match := rotated.fullmatch(old.name)):
+            continue
+        try:
+            date.fromisoformat(match[1])
+            info = old.lstat()
+        except (ValueError, FileNotFoundError):
+            continue
+        if stat.S_ISREG(info.st_mode) and info.st_mtime < now - days * 86400:
             old.unlink(missing_ok=True)
     begun = log.stat()
     if _day(begun.st_birthtime) == _day(now):

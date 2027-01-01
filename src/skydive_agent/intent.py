@@ -106,17 +106,18 @@ _YES_FOR = {
 }
 _YES_FOR["money"] = re.compile(rf"(?:就|那就|直接|赶紧|快|帮我|你|给我)*(?:购?买|下单|订|付|付款|付钱|支付)(?:掉|了|它|这个|这单|单|一下|下去)*{_SMALL}")
 _YES_FOR["wipe"] = re.compile(rf"(?:就|那就|直接|赶紧|快|帮我|你|给我|都)*(?:删|删除|清|清空|清掉|倒|抹|抹掉|执行|跑)(?:掉|了|它|这个|一下)*{_SMALL}")
-_DO_IT = re.compile(rf"(?:就|那就|直接|赶紧|快|帮我|你|给我)*(执行|跑|运行|打开|开机|启动|重启|开|关机|关掉|关|停掉|停|退出|删掉|删|清空|清|换|备份|连)(?:了|它|这个|一下)*{_SMALL}")
+_IT_IS_DONE = re.compile(rf"^(?:就|那就|直接|赶紧|快|帮我|你|给我)+|(?:掉?了|它|这个|一下)*{_SMALL}$")  # what stands around the word itself
 _AGREED = r"(?:可以|好的?|行|嗯+|对|是的?|没问题|同意|确[定认]|当然|ok(?:ay)?|yes|はい|うん|いいよ?|大丈夫(?:です)?|お願い(?:します)?)"
 _NO = re.compile(r"(?:不用|不要|不行|不可以|不发|不删|不按|不|别|算了|取消|别动|别按|别发|别删|先别|先不|停|等|等等|等一下|等会儿?|先等等|no|nope|cancel|stop)(?:了|吧|啊|呀|按|动|发|删|点|送|\s)*", re.I)
 
 
 def _names(kind: str, text: str) -> bool:
-    """Is the text the very thing that was asked about? Of one of the user's commands (kind "command:<what it does>") the word has to
-    stand in what it does: "关了吧" is no yes to switching something on."""
+    """Of one of the user's commands (kind "command:<what it does>") the word has to be what is done there: how its name begins, or ends
+    after 把. 关吧 is a yes to 关掉虚拟机 and to 把 Windows 电脑关机, 备份吧 is none to 删除旧备份."""
     kind, _, does = kind.partition(":")
     if kind == "command":
-        return (m := _DO_IT.fullmatch(text)) is not None and (m[1] in ("执行", "跑", "运行") or m[1] in does)
+        word, does = ("".join(s.split()).lower() for s in (_IT_IS_DONE.sub("", text), does))
+        return word in ("执行", "运行", "跑") or bool(word) and (does.endswith(word) or does[-2:].startswith(word) if does.startswith("把") else does.startswith(word))
     return kind in _YES_FOR and _YES_FOR[kind].fullmatch(text) is not None
 
 

@@ -20,7 +20,7 @@ from ..sending import speaks_of_sending, surely
 from . import frames
 from .ahead import Ahead, Look, Thought, same_chat, view
 from .brain import PASS_ON, Brain, Turn
-from .steps import Again, Failed, Steps, same_deed, same_step
+from .steps import NOT_YET, Again, Failed, Steps, same_deed, same_step
 
 if TYPE_CHECKING:
     from .runtime import Runtime
@@ -171,7 +171,7 @@ class FreeAgent(Steps):
                     left.cancel()
             self.first = self.aimed = self.order = None
 
-    async def _start(self, said: str, doubted: bool) -> bool:
+    async def _start(self, said: str, doubted: bool) -> bool | Failed:
         """What was agreed to, the picture, and what macOS says about it: the turn of the user. False: there is no picture."""
         rt, waiting = self.rt, self.asked
         self.order = asyncio.create_task(self.brain.told_to_send(said)) if surely(said) is None else None
@@ -184,7 +184,14 @@ class FreeAgent(Steps):
         if waiting is not None and meant(waiting[1]) and yes(waiting[0].about):
             sent = rt.dispatched_at
             try:
-                self.news.append(await self._as_agreed(waiting[0], waiting[2]))
+                cmd = waiting[2]
+                if isinstance(cmd, commands.Command) and cmd not in commands.known():
+                    return Failed("命令表变了，没有执行。请重新说一次。")
+                note = await self._as_agreed(waiting[0], cmd)
+                if again := guard.held():  # the key would now buy something else
+                    self.asked = again, NOT_YET, cmd
+                    return True
+                self.news.append(note)
             except asyncio.CancelledError:  # "可以……买吧": the rest of it comes before the step went out, and is a yes too
                 if rt.dispatched_at == sent:
                     self.asked = waiting
@@ -205,12 +212,10 @@ class FreeAgent(Steps):
 
     async def _as_agreed(self, held: guard.Held, cmd: Any) -> str:
         """The user has said yes: at once, not after another look. The guard checks that the very same thing is there still."""
-        if cmd.verb == "run_command":
-            one = commands.named(cmd.args["which"])
-            return f"（他同意了：{held.question}" + ((await self.execute(0, one))[0] if one is not None else "但命令表里已经没有这一条了，没有执行。") + "）"
+        if isinstance(cmd, commands.Command):
+            return f"（他同意了：{held.question}{(await self.execute(0, cmd))[0]}）"
         guard.grant(held)
         result = await self._carry_out(0, cmd)
-        guard.held()
         if not result.ok:
             guard.no_longer_expected()
             return f"（他同意了你刚才问的那一步：{held.question} 但现在做不成：{result.error}。重新找到它再做。）"
@@ -243,7 +248,13 @@ class FreeAgent(Steps):
     async def _run(self, said: str, doubted: bool) -> tuple[str, str, int]:
         rt = self.rt
         await rt.emit("task.started", goal=said)
-        if not await self._start(said, doubted):
+        started = await self._start(said, doubted)
+        if isinstance(started, Failed):
+            return "error", str(started), 0
+        if self.asked is not None:
+            self.heard(said, self.asked[0].question)
+            return "completed", self.last_told, 0
+        if not started:
             return "error", "我现在看不到屏幕，没法做。看一下“录屏”权限是不是开着。", 0
         seen, told, status, step = self.turns[-1], "", "completed", 0
         again = Repeats()

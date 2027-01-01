@@ -197,5 +197,8 @@ def match_volume(goal: str) -> tuple[str, str] | None:
 
 
 def join_speech(first: str, more: str) -> str:
-    """Put a sentence back together that a pause had cut in two."""
-    return f"{re.sub(r'[。.，,、！!\s]+$', '', first)}，{more}" if first and more else first or more
+    """Put a sentence back together that a pause had cut in two. What ends in 别 or 不要 goes on without a comma: the model took "先别，打开
+    Safari" for a change of mind and opened it every time, "先别 打开 Safari" never."""
+    first = re.sub(r"[。.，,、！!\s]+$", "", first) if more else first
+    between = " " if re.search(r"(?:先(?:别|不[要用]?)|(?:^|[，,。…\s])(?:别|不要))…*$", first) else "，"
+    return f"{first}{between}{more}" if first and more else first or more

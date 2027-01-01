@@ -10,6 +10,7 @@ from skydive_agent.audio import vad as vads
 from skydive_agent.audio.vad import EnergyVAD, SileroVAD, make_vad
 from skydive_agent.config import VADConfig
 from skydive_agent.intent import ordered
+from tests.fakes import until
 from tests.test_voice_id import SECOND, go, said, says, stopped, tasks, turn
 
 NEVER = float("-inf")  # the sound since then is long enough
@@ -85,11 +86,13 @@ def test_a_microphone_that_has_stalled_is_not_silence():
     go(run)
 
 
-def test_a_hum_and_then_a_stall_stops_nothing():
+@pytest.mark.parametrize("acted", [True, False])
+def test_a_hum_and_then_a_stall_stops_nothing(acted):
     async def run():
         t, log, _ = everybody("嗯")
         await says(t, "打开设置", None)
-        t.begun()
+        if acted:
+            t.begun()
         t.packet(40)
         t.last_packet -= 1
         t.start()
@@ -97,6 +100,75 @@ def test_a_hum_and_then_a_stall_stops_nothing():
         t.words = "嗯"
         await t.finish(b"", t.gen, 0, None, 40, None)
         assert not stopped(log) and not said(log)
+    go(run)
+
+
+def test_a_hum_before_a_stall_does_not_erase_an_objection():
+    async def run():
+        t, log, _ = everybody("发吧")
+        await says(t, "发吧", None)
+        t.start()
+        t.words = "等一下，先不要发给他"
+        t.ended(SECOND)
+        await until(lambda: "先不要" in t.held)
+        t.start()
+        t.packet(40)
+        t.last_packet -= 1
+        t.words = "嗯"
+        await t.finish(SECOND, t.gen, 0, None, 40, None)
+        assert stopped(log) and tasks(log) == ["发吧"] and not t.held
+    go(run)
+
+
+def test_a_hum_cannot_make_earlier_words_an_answer():
+    async def run():
+        t, log, _ = everybody("执行吧")
+        t.start(100)
+        began = t.speaks_since
+        t.open = "command:关机"
+        t.ended(SECOND)
+        await until(lambda: t.held)
+        t.start()
+        t.words = "嗯"
+        await t.finish(SECOND, t.gen, 0, None, NEVER, None)
+        assert tasks(log) == ["执行吧"] and t.s.runtime.said_at == began
+        t.begun()
+        await says(t, "可以", None)
+        assert t.s.runtime.said_at > began
+    go(run)
+
+
+@pytest.mark.parametrize("first,more", [("先别", "重启服务器"), ("不要。", "打开 Chrome"), ("不，", "打开 Chrome"), ("别。", "点第三个"), ("先不", "可以")])
+def test_a_no_stops_at_once_and_stays_with_what_follows(first, more):
+    async def run():
+        t, log, _ = everybody(first)
+        t.s.runtime.is_idle = False
+        t.open = "command:重启服务器"
+        t.start()
+        t.ended(SECOND)
+        await asyncio.sleep(.02)
+        assert stopped(log) and not tasks(log) and not t.open
+        t.start()
+        t.words = more
+        await t.finish(SECOND, t.gen, 0, None, NEVER, None)
+        whole = first.rstrip("。，") + ("，" if first[0] == "不" and first[1] != "要" else " ") + more
+        assert tasks(log) == [whole]
+        t.begun()
+        await says(t, "打开设置", None)
+        assert tasks(log) == [whole, "打开设置"]
+    go(run)
+
+
+def test_a_pause_and_a_hum_do_not_make_a_no_a_request():
+    async def run():
+        t, log, _ = everybody("先别")
+        t.start()
+        t.ended(SECOND)
+        await until(lambda: t.held)
+        t.start()
+        t.words = "嗯"
+        await t.finish(SECOND, t.gen, 0, None, NEVER, None)
+        assert not tasks(log) and not t.held
     go(run)
 
 
@@ -305,4 +377,67 @@ def test_the_wait_for_a_sound_to_become_words_ends():
         began = time.monotonic()
         t.gen += 1  # words that never came to anything
         assert not await t.settled() and time.monotonic() - began < 2
+    go(run)
+
+
+def test_a_quick_no_does_not_disqualify_the_words_verified_after_it():
+    async def run():
+        t, log, _ = everybody("不。")
+
+        async def decode(*a, **kw):
+            return NS(text=t.words, elapsed_ms=0, final_available=t.words != "不。")
+        t.s.asr.transcribe_final = decode
+        t.s.runtime.is_idle = False
+        t.start()
+        t.ended(SECOND)
+        await until(lambda: stopped(log))
+        t.start()
+        t.words = "打开 Chrome"
+        await t.finish(SECOND, t.gen, 0, None, NEVER, None)
+        assert tasks(log) == ["不，打开 Chrome"] and not said(log)
+    go(run)
+
+
+@pytest.mark.parametrize("like,idle,kept", [(None, True, False), (.9, True, True), (None, False, True)])
+def test_a_noise_alone_does_not_negate_the_next_request(like, idle, kept):
+    async def run():
+        t, log, _ = turn(like, "别。", idle=idle)
+        t.start()
+        t.ended(SECOND)
+        await until(lambda: not t.busy_hearing or t.held)
+        await says(t, "打开 Chrome", .9)
+        assert tasks(log) == [("别 " if kept else "") + "打开 Chrome"]
+        assert idle or stopped(log)
+    go(run)
+
+
+def test_a_stall_is_no_end_to_a_prohibition():
+    async def run():
+        t, log, _ = everybody("先别")
+        t.packet(40)
+        t.start()
+        t.last_packet -= 1
+        pause = asyncio.create_task(t.finish(SECOND, t.gen, 0, None, t.audio_ms, None))
+        await asyncio.sleep(.1)
+        assert not pause.done()
+        t.start()
+        await pause
+        t.words = "重启服务器"
+        await t.finish(SECOND, t.gen, 0, None, NEVER, None)
+        assert tasks(log) == ["先别 重启服务器"]
+    go(run)
+
+
+def test_a_short_no_to_what_was_written_but_not_sent_counts(monkeypatch):
+    """"写好了，还没发。" … "别" … "发": the no, too short to know the voice by, was dropped as a bump, and the 发 went through."""
+    async def run():
+        t, log, _ = turn(None, "别。", idle=True)
+        t.s.runtime.free.offers_to_send = lambda: True
+        t.start()
+        t.ended(SECOND)
+        await until(lambda: t.held)
+        t.start()
+        t.words = "发"
+        await t.finish(SECOND, t.gen, 0, None, NEVER, None)
+        assert tasks(log) in ([], ["别 发"])
     go(run)

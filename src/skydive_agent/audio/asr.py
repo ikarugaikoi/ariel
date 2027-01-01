@@ -42,36 +42,33 @@ def tidy(raw: str) -> str:
 class Local:
     """SenseVoice, Paraformer or Whisper through sherpa-onnx."""
 
-    def __init__(self, cfg: ASRConfig):
+    def __init__(self, cfg: ASRConfig, profile: str | None = None):
         self.cfg = cfg
+        self.profile = models.known(profile or cfg.local_profile)
         self._model: Any = None
-        self._loaded: tuple[str, str, str] | None = None
         self._lock = threading.Lock()
 
     @property
     def name(self) -> str:
-        return f"local:{models.known(self.cfg.local_profile)}"
+        return f"local:{self.profile}"
 
     def load(self) -> Any:
-        """The model that is chosen; another one if that has changed."""
         cfg = self.cfg
-        wanted = (models.known(cfg.local_profile), cfg.local_model_dir, cfg.language)
         with self._lock:
-            if self._loaded == wanted:
+            if self._model is not None:
                 return self._model
             import sherpa_onnx
-            began, folder, make = time.perf_counter(), models.fetch(wanted[0], wanted[1]), sherpa_onnx.OfflineRecognizer
+            began, folder, make = time.perf_counter(), models.fetch(self.profile, cfg.local_model_dir), sherpa_onnx.OfflineRecognizer
             more = {"num_threads": max(2, min(4, os.cpu_count() or 4)), "debug": False}
-            at = {f: str(folder / f) for f in models.PROFILES[wanted[0]].files}
-            kind = models.PROFILES[wanted[0]].kind
+            at = {f: str(folder / f) for f in models.PROFILES[self.profile].files}
+            kind = models.PROFILES[self.profile].kind
             if kind == "paraformer":
                 self._model = make.from_paraformer(paraformer=at["model.int8.onnx"], tokens=at["tokens.txt"], **more)
             elif kind == "whisper":
                 self._model = make.from_whisper(encoder=at["small-encoder.int8.onnx"], decoder=at["small-decoder.int8.onnx"], tokens=at["small-tokens.txt"], language=cfg.language, task="transcribe", **more)
             else:
                 self._model = make.from_sense_voice(model=at["model.int8.onnx"], tokens=at["tokens.txt"], language=cfg.language, use_itn=True, **more)
-            self._loaded = wanted
-            print(f"[ASR] Loaded {wanted[0]} in {(time.perf_counter() - began) * 1000:.0f}ms", flush=True)
+            print(f"[ASR] Loaded {self.profile} in {(time.perf_counter() - began) * 1000:.0f}ms", flush=True)
             return self._model
 
     def _listen(self, pcm: bytes, rate: int) -> str:
@@ -127,21 +124,22 @@ class ASR:
 
     def __init__(self, cfg: ASRConfig):
         self.cfg = cfg
-        self._ways: dict[str, Any] = {"local": Local(cfg), "http": Service(cfg)}
+        self.local, self._http = Local(cfg), Service(cfg)
         self._final: FinalASR | None = None
 
     @property
     def _way(self) -> Any:
-        return self._ways["http" if self.cfg.mode.strip().lower() == "http" else "local"]
+        return self._http if self.cfg.mode.strip().lower() == "http" else self.local
 
     @property
     def name(self) -> str:
         return self._way.name
 
-    async def prewarm(self) -> None:
-        """Load what will be needed, before the first word."""
-        if self._way is self._ways["local"]:
-            await asyncio.to_thread(self._way.load)
+    async def prewarm(self, profile: str | None = None) -> Local:
+        """A new choice loads beside the one that is still listening."""
+        local = Local(self.cfg, profile) if profile and profile != self.local.profile else self.local
+        if profile or self._way is self.local:
+            await asyncio.to_thread(local.load)
         python, model = (Path(p).expanduser() for p in (self.cfg.final_python or "-", self.cfg.final_model or "-"))
         if self._final is None and self.cfg.final_model:
             if python.is_file() and model.is_dir():
@@ -150,6 +148,7 @@ class ASR:
             else:
                 print(f"[ASR] the better recogniser is not on this Mac, the quick one alone listens: {python if not python.is_file() else model}", flush=True)
                 self.cfg.final_model = ""
+        return local
 
     async def transcribe(self, pcm: bytes, rate: int) -> Heard:
         began = time.perf_counter()
@@ -183,8 +182,8 @@ class MockASR(ASR):
         super().__init__(ASRConfig(mode="mock"))
         self.text, self.calls = text, 0
 
-    async def prewarm(self) -> None:
-        pass
+    async def prewarm(self, profile: str | None = None) -> Local:
+        return self.local
 
     async def transcribe(self, pcm: bytes, rate: int) -> Heard:
         self.calls += 1

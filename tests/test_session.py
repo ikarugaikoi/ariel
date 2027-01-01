@@ -504,3 +504,14 @@ def test_the_hand_of_the_user_during_a_task(tmp_path, monkeypatch):
         await until(lambda: a.outcome())
     a = play(App(tmp_path, monkeypatch, CLICK, CLICK, CLICK, "好了。"), script)
     assert len(a.done) == 1 and a.outcome() == ["stopped"] and "我停手" in a.said()[-1] and guard.fence == ""
+
+
+def test_old_words_expire_while_idle(tmp_path, monkeypatch):
+    from skydive_agent.agent import history
+    monkeypatch.setattr(history, "_TEXT_CHECK_S", .04)
+
+    async def script(a, s):
+        path = s.runtime.history.history_path
+        path.write_text("[2000-01-01 10:00:00] old words\n")
+        await until(lambda: not path.read_text(), seconds=.5)
+    play(App(tmp_path, monkeypatch), script)

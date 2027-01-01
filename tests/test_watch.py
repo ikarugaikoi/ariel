@@ -119,3 +119,35 @@ def test_a_plain_wait_is_a_plain_wait(tmp_path, monkeypatch, args):
     me, clicked, looked, _, go = set_up(tmp_path, monkeypatch, [("wait", args)], "好了。")
     asyncio.run(go())
     assert not clicked and not looked and "等过了" in told(me)[0]
+
+
+@pytest.mark.parametrize("when", ["looking", "about to click"])
+def test_the_button_changes_while_the_quick_look_answers(tmp_path, monkeypatch, when):
+    me, clicked, looked, _, go = set_up(tmp_path, monkeypatch, [("wait", GO)], "点了。", changes=[(.1, 220), (.35, 230)])
+    usual = me.brain.glance if when == "looking" else me.rt.cleared
+
+    async def glance(*args, **kw):
+        yes = await usual(*args, **kw)
+        if yes and len(looked) == 2:
+            me.rt.eyes.note(frame(30, (320, 180)), True)
+        return yes
+    if when == "looking":
+        me.brain.glance = glance
+    else:
+        me.rt.cleared = glance
+    asyncio.run(go())
+    assert looked == [20, 220, 30, 230] and len(clicked) == 1
+
+
+def test_a_pulsing_button_is_clicked_after_a_second_yes(tmp_path, monkeypatch):
+    me, clicked, looked, _, go = set_up(tmp_path, monkeypatch, [("wait", {**GO, "seconds": 1})], "点了。", changes=[(.1, 220)])
+    look = me.brain.glance
+
+    async def pulse(*args, **kw):
+        yes = await look(*args, **kw)
+        if yes:
+            me.rt.eyes.note(frame(150 if looked[-1] == 220 else 220, (320, 180)), True)
+        return yes
+    me.brain.glance = pulse
+    asyncio.run(go())
+    assert len(clicked) == 1 and looked == [20, 220, 150]

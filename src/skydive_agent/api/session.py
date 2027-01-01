@@ -5,7 +5,7 @@
                    media.frame.result  computer.command.results  computer.input.nack  tts.state  mic.state
     brain -> app   session.created  live.state  live.activity  live.transcript  say  focus.release  dictation.state  error
                    computer.label.updated  computer.commands  cursor.move  media.frame.request  display.target.updated
-                   task.updated  tts.speak  tts.stop
+                   task.updated  tts.speak  tts.stop  asr.selected
 """
 from __future__ import annotations
 
@@ -438,6 +438,7 @@ class AppSession:
         scope.start()
         self.runtime.look_at = self.look_at
         await self.ws.accept()
+        self._later(self.runtime.history.expire())
         loop = asyncio.get_running_loop()
         listening = await asyncio.to_thread(hands.watch, lambda: loop.is_closed() or loop.call_soon_threadsafe(self._on_escape))
         print(f"[HANDS] {'listening for' if listening else 'no permission to listen: going by the time of'} the user's clicks and keys", flush=True)

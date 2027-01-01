@@ -177,6 +177,10 @@ class Eyes:
         except TimeoutError:
             pass
 
+    def since(self, frame: ScreenFrame) -> ScreenFrame:
+        """Even a change too small to wake the watcher may have been right on the button."""
+        return max((f for f in self._recent if later(f, frame)), key=lambda f: f.ts, default=frame)
+
     def newest(self, than: ScreenFrame | None) -> ScreenFrame | None:
         """The latest queued picture of the same display that is newer than this one; the queue is used up."""
         queued, self._queue = [f for f in self._queue if later(f, than)], []

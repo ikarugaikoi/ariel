@@ -15,7 +15,7 @@ from ..actions import guard
 from ..audio import voice_id
 from ..audio.final_asr import choose
 from ..audio.vad import rms_dbfs
-from ..endpoint import incomplete, strip_onset, wait_ms
+from ..endpoint import NEGATIVE_PREFIX, incomplete, normalized, strip_onset, wait_ms
 from ..intent import answer, delicate, ordered, resumes
 from ..local_words import called, is_no, join_speech, maybe_called, strip_name
 
@@ -59,6 +59,7 @@ class VoiceTurn:
         self.jobs: set[asyncio.Task] = set()
         self.gen = 0                      # goes up when somebody begins to speak and when they pause
         self.held = ""                    # words before a pause, waiting for the rest
+        self.held_since = 0.0             # the first of these words, even across a cough
         self.decoding = 0                 # sentences that are being listened to again
         self.guess: asyncio.Task | None = None     # the quick recogniser at work on the sentence so far
         self.guessed = ""                 # its last word
@@ -326,7 +327,7 @@ class VoiceTurn:
 
         def done(task: asyncio.Task) -> None:
             self.decoding -= 1
-        self._job(self._finish(pcm, self.gen, time.monotonic(), self.proposal, self.audio_ms, self.check)).add_done_callback(done)
+        self._job(self._finish(pcm, self.gen, time.monotonic(), self.proposal, self.audio_ms, self.check, self.speaks_since)).add_done_callback(done)
 
     async def _finish(self, *what: Any) -> None:
         try:
@@ -387,7 +388,7 @@ class VoiceTurn:
         ev = await self._decode(pcm, proposal, check, other)
         print(f"[turn] queue={(started - ended) * 1000:.0f}ms decode={(time.monotonic() - started) * 1000:.0f}ms max_packet_gap={self.max_gap:.0f}ms", flush=True)
         heard = ev.text.strip()
-        # "别", "按" or "OK" are noise on their own, but an answer while a question is open.
+        # "按" or "OK" are noise on their own, but an answer while a question is open.
         question = self.question()
         self.held = self.left(self.held)
         # "发送 … 等。": a word that takes something back is never noise while there is something to take back, waiting or being done
@@ -397,7 +398,7 @@ class VoiceTurn:
             if self.held and re.fullmatch(r"\W*[A-Za-z0-9]+\W*", t) and _FOR_WORDS.search(self.held):  # "输入 … A"
                 return False
             said = answer(question or "", strip_onset(t)) if question or waits else None
-            return filler(t) and not (said is not None and (question or said is False))
+            return filler(t) and not NEGATIVE_PREFIX.fullmatch(normalized(t)) and not (said is not None and (question or said is False))
         if judged and not noise(heard) and not await self._admit((await judged)[0], heard, busy or self.engaged()):
             heard = ""
         elif since - self.missed_at < 3:
@@ -407,7 +408,9 @@ class VoiceTurn:
         if judged and heard:
             mine, another = await judged
             grave = agreed and question.partition(":")[0] in ("money", "wipe", "command")  # to pay, to delete for good, or what the user himself wants to be asked about takes the user's own voice
-            if another and (agreed or ordered(bare) or guard.orders(bare)) or grave and mine is False:
+            if mine is None and not (question or waits or busy or r.free.offers_to_send()) and filler(heard):  # a bump heard as "别" while idle
+                heard = ""
+            elif another and (agreed or ordered(bare) or guard.orders(bare)) or grave and mine is False:
                 # Anybody may stop Ariel. Agreeing to send or delete, or ordering it, is for the user, and this was clearly another voice.
                 await s.emit("say", text="这一声不像是你说的，没算数。要的话你再说一次，或者点「可以」。", ask=r.free.asked is not None)
                 heard = ""
@@ -432,13 +435,20 @@ class VoiceTurn:
             return "刚才有几个字没听清，先没动。要做的话再说一遍。"  # perhaps "先不 … 发送"
         return ""
 
-    async def finish(self, pcm: bytes, gen: int, ended: float, proposal: asyncio.Task | None, audio_end: float, check: tuple[bytes, asyncio.Task] | None) -> None:
+    async def finish(self, pcm: bytes, gen: int, ended: float, proposal: asyncio.Task | None, audio_end: float, check: tuple[bytes, asyncio.Task] | None, since: float | None = None) -> None:
         s, r, v = self.s, self.s.runtime, self.s.vad
-        early, busy, since = self.mine, self.busy, self.speaks_since
+        early, busy, since = self.mine, self.busy, self.speaks_since if since is None else since
         async with self.lock:
             heard, ev = await self._heard(pcm, ended, proposal, check, early, busy, since)
             to_write = bool(_FOR_WORDS.search(self.held))  # "跟他说 … 不用了": that is what to tell him
+            prefix = not to_write and NEGATIVE_PREFIX.fullmatch(normalized(heard or self.held)) is not None
+            if prefix and heard:
+                self.held, self.started, self.unverified = "", False, False
+            if not self.held:
+                self.held_since = since
             text = self.held = join_speech(self.held, heard)
+        if prefix and heard:
+            await self._not_done(True, "")  # stop now; let the model hear the whole correction if the user goes on
         decoded = time.monotonic()
         if gen != self.gen or v.in_speech:
             return
@@ -446,7 +456,7 @@ class VoiceTurn:
             return await self._nothing(gen)
         # The sound is over, the sentence may not be. What dangles is shown as unfinished until the time for more has passed.
         said = strip_onset(heard)  # "Ariel，停" stops too
-        cancel = not to_write and (is_no(said) or answer("", said) is False) or bool(_CANCEL.fullmatch(said))
+        cancel = prefix or not to_write and (is_no(said) or answer("", said) is False) or bool(_CANCEL.fullmatch(said))
         fragment = incomplete(text) and not cancel
         await self.caption(text, not fragment)
         if gen != self.gen:
@@ -456,15 +466,18 @@ class VoiceTurn:
         silence = s.cfg.vad.hangover_ms
         if v.backend_name == "silero":
             silence = ((silence + 31) // 32) * 32
-        delay = 0 if cancel else wait_ms(text, silence_ms=silence)
+        delay = 0 if cancel and not prefix else wait_ms(text, silence_ms=silence)
         ready = ended + delay / 1000
         print(f"[voice] asr={ev.elapsed_ms:.0f}ms extra_hold={delay:.0f}ms", flush=True)
         await asyncio.sleep(max(0, ready - time.monotonic()))
         # A stalled microphone or event loop is not quiet. Ask for the actual sound, and stop as soon as a voice begins.
         while gen == self.gen and (getattr(v, "onset_pending", False) or self.audio_ms - audio_end < delay):
             if time.monotonic() - self.last_packet > GAP_S and self.last_packet:
+                if prefix and time.monotonic() - self.last_packet < 5:  # keep the no until the pause or the rest is really heard
+                    await asyncio.sleep(0.05)
+                    continue
                 self.held = ""
-                if not heard:
+                if self.started and text == self.began:  # only the running order, no new words
                     return await self._nothing(gen)
                 return await self._not_done(False, "声音断了一下，这句没听全。", lost=True)
             await asyncio.sleep(0.008)
@@ -472,6 +485,8 @@ class VoiceTurn:
             return
         print(f"[voice] deadline_late={max(0, time.monotonic() - max(ready, decoded)) * 1000:.0f}ms", flush=True)
         self.held = ""
+        if prefix:
+            return
         if not (text := self.left(text)):
             return await self._nothing(gen)
         self.committed = gen
@@ -486,7 +501,7 @@ class VoiceTurn:
         if cancel or refused or self.unverified:
             await self._not_done(cancel, refused)
         else:
-            r.voice_known, r.said_at = self.known or self.ids is None, since
+            r.voice_known, r.said_at = self.known or self.ids is None, self.held_since
             await s.start_task(text, source="voice")
 
     async def _not_done(self, cancel: bool, refused: str, lost: bool = False) -> None:

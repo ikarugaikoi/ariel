@@ -16,7 +16,6 @@ BOOT, OFF = "把 Windows 电脑开机", "把 Windows 电脑关机"
 @pytest.fixture
 def table(tmp_path, monkeypatch):
     monkeypatch.setattr(commands, "FILE", tmp_path / "my_commands.txt")
-    monkeypatch.setattr(commands, "_read_at", -1.0)
 
     def write(text):
         commands.FILE.write_text(text, encoding="utf-8")
@@ -36,7 +35,7 @@ def test_what_the_file_says(table):
     assert commands.read("开灯（直接）=a\n关灯 (直接) (先问) = b")== [commands.Command("开灯", "a", direct=True), commands.Command("关灯", "b", asks=True)]
     mine = tools()[-1]
     assert len(tools()) == len(TOOLS) + 1 and mine["parameters"]["properties"]["which"]["enum"] == [BOOT, OFF, "看版本"] and "wakewin" not in str(mine)  # what it is stays here
-    assert commands.named("把Windows电脑开机。").line == "wakewin -f" and commands.named("开机") is None
+    assert commands.named("把Windows电脑开机。") is None and commands.named("开机") is None
     table(f"{BOOT} = other\n")
     assert commands.named(BOOT).line == "other"
     commands.FILE.unlink()
@@ -177,22 +176,30 @@ def test_news_is_not_lost_and_told_to_no_other_model(tmp_path, monkeypatch, tabl
 
 def test_names_that_differ_in_a_sign(table):
     table("音量+ = up\n音量- = down\n开灯 = on\n\u200b关灯（先问）\u200b = off\n")
-    assert [commands.named(n) and commands.named(n).line for n in ("音量+", "音量-", "音量", "开灯。", "关灯")] == ["up", "down", None, "on", "off"] and commands.named("关灯").asks
+    assert [commands.named(n) and commands.named(n).line for n in ("音量+", "音量-", "音量", "开灯。", "关灯")] == ["up", "down", None, None, "off"] and commands.named("关灯").asks
 
 
-def test_what_is_to_be_asked_is_asked(tmp_path, monkeypatch, table):
+def test_only_marks_and_spaces_may_differ_in_a_tool_name(table):
+    table(f"{OFF}（先问） = off\n音量 +（直接） = up\n关 灯 = one\n关  灯 = two")
+    assert commands.named("把Windows电脑关机") == commands.named(OFF + " (先问)") == commands.Command(OFF, "off", asks=True)
+    assert commands.named("音量+").direct and not commands.named("音量-")
+    assert commands.named("关 灯").line == "one" and commands.named("关灯") is None
+
+
+@pytest.mark.parametrize("yes", ["可以，执行吧", "可以", "执行吧", "嗯，对"])
+def test_what_is_to_be_asked_is_asked(tmp_path, monkeypatch, table, yes):
     table(f"{OFF}（先问） = echo x >> {tmp_path}/ran\n")
-    me, _ = agent(tmp_path, monkeypatch, calls(OFF), "关了。", calls(OFF), "好，不关。")
+    me, _ = agent(tmp_path, monkeypatch, calls(OFF.replace(" ", "")), calls(OFF), "关了。", calls(OFF), "好，不关。")
     first = asyncio.run(tell(me, "把 Windows 关了"))
     assert first["message"] == f"要执行“{OFF}”吗？" and me.open_question() == f"command:{OFF}" and not (tmp_path / "ran").exists()
-    asyncio.run(tell(me, "可以，执行吧"))
+    asyncio.run(tell(me, yes))
     assert (tmp_path / "ran").read_text() == "x\n" and "执行完了，成功" in me.brain.seen[1][-1].text
     asyncio.run(tell(me, "把 Windows 关了"))
     asyncio.run(tell(me, "不要"))
     assert (tmp_path / "ran").read_text() == "x\n"
     for said, yes in (("执行吧", True), ("好的，那就关吧", True), ("关机", True), ("关掉", None), ("开吧", None), ("关灯", None), ("不要", False), ("好的", True)):
         assert answer(f"command:{OFF}", said) is yes, said
-    assert answer("command:启动本地千问", "关了吧") is None and answer("command:启动本地千问", "启动吧")
+    assert answer("command:启动虚拟机", "关了吧") is None and answer("command:启动虚拟机", "启动吧")
 
 
 def test_not_in_a_voice_nobody_knows_and_not_in_a_test(tmp_path, monkeypatch, table):
@@ -212,7 +219,7 @@ def test_said_as_it_stands_there_no_model_is_asked(tmp_path, monkeypatch, table)
     quick = Runtime._quick
     table(f"Windows 开机（直接） = echo x >> {tmp_path}/ran\n慢的（直接） = sleep 1\n坏的（直接） = echo 没找到; exit 1\n关机（先问） = false\n开灯 = false\n")
     monkeypatch.setattr(commands, "AT_ONCE_S", .2)
-    me, _ = agent(tmp_path, monkeypatch, *["模型答的。"] * 5)
+    me, _ = agent(tmp_path, monkeypatch, *["模型答的。"] * 7)
     monkeypatch.setattr(me.rt, "_quick", lambda goal: quick(me.rt, goal))
 
     async def all_():
@@ -220,7 +227,7 @@ def test_said_as_it_stands_there_no_model_is_asked(tmp_path, monkeypatch, table)
         assert (await tell(me, "呃，帮我 windows开机一下吧"))["message"] == "好了：Windows 开机。"
         assert (await tell(me, "慢的"))["message"] == "在做了：慢的。"
         assert "没有成功（代码 1）" in (await tell(me, "坏的"))["message"] and not me.brain.seen
-        for other in ("Windows 开机了吗", "跟 Claude 说 Windows 开机", "关机", "开灯"):
+        for other in ("先别，Windows 开机", "不，打开 Safari", "Windows 开机了吗", "跟 Claude 说 Windows 开机", "关机", "开灯"):
             assert (await tell(me, other))["message"] == "模型答的。"
         me.rt.voice_known = False
         assert (await tell(me, "Windows 开机"))["message"] == "模型答的。"
@@ -246,6 +253,97 @@ def test_nothing_is_a_yes_before_the_question_was_heard(tmp_path, monkeypatch, t
         out = await me.rt.submit_text("关机")
         assert out["message"] == f"要执行“{OFF}”吗？" and not (tmp_path / "ran").exists()
         me.rt.said_at = time.monotonic()
-        await me.rt.submit_text("关机")
+        await me.rt.submit_text("执行吧")
         assert (tmp_path / "ran").read_text() == "x\n"
     asyncio.run(all_())
+
+
+def test_a_yes_is_for_the_command_as_it_was_asked(tmp_path, monkeypatch, table):
+    for name, other in (("删除旧备份", "备份吧"), ("断开连接", "连吧")):
+        assert answer("command:" + name, other) is None
+        assert answer("command:" + name, name + "吧")
+    table(f"{OFF}（先问） = true")
+    me, _ = agent(tmp_path, monkeypatch, calls(OFF), "好。")
+    asyncio.run(tell(me, OFF))
+    table(f"{OFF} = echo x >> {tmp_path}/ran")
+    out = asyncio.run(tell(me, "可以"))
+    assert not (tmp_path / "ran").exists() and "变了" in out["message"]
+
+
+def test_questions_are_no_shortcut(table):
+    table("重启（直接） = restart\n音量+（直接） = up")
+    assert commands.said("重启").direct and commands.said("音量-") is None
+    for words in ("重启？", "重启?", "重启了吗", "重启要几分钟", "重启要多久", "告诉他重启", "先别重启"):
+        assert commands.said(words) is None
+
+
+@pytest.mark.parametrize("words", ["硬盘还剩多少", "看一下硬盘还剩多少空间", "能不能帮我把 Windows 打开", "可以帮我测个网速吗", "你能把 Windows 电脑开机吗"])
+def test_a_model_choice_needs_no_yes_unless_marked(tmp_path, monkeypatch, table, words):
+    table(f"查一下（直接） = echo x >> {tmp_path}/ran")
+    me, _ = agent(tmp_path, monkeypatch, calls("查一下"), "好了。")
+    asyncio.run(tell(me, words))
+    assert not me.open_question() and (tmp_path / "ran").read_text() == "x\n"
+
+
+def test_once_per_order_even_if_it_finishes_at_once(tmp_path, monkeypatch, table):
+    table(f"测试网速 = echo x >> {tmp_path}/ran")
+    me, _ = agent(tmp_path, monkeypatch, calls("测试网速"), calls("测试网速"), "好了。", calls("测试网速"), "好了。")
+    for n in (1, 2):
+        asyncio.run(tell(me, "帮我测一下网速"))
+        assert (tmp_path / "ran").read_text() == "x\n" * n
+
+
+def test_direct_output_stays_here_on_failure_and_late_success(tmp_path, monkeypatch, table):
+    from skydive_agent.agent.runtime import Runtime
+    table("查状态（直接） = echo private; exit 1\n做备份（直接） = sleep .1; echo private")
+    me, _ = agent(tmp_path, monkeypatch, "好。")
+    monkeypatch.setattr(me.rt, "_quick", lambda goal: Runtime._quick(me.rt, goal))
+    monkeypatch.setattr(commands, "AT_ONCE_S", .05)
+
+    async def all_():
+        assert "private" in (await tell(me, "查状态"))["message"]
+        await tell(me, "做备份")
+        await asyncio.gather(*me.watching)
+        await tell(me, "你好")
+    asyncio.run(all_())
+    text = "".join(t.text for t in me.brain.seen[0])
+    assert "private" not in text and "跑完了，成功" in text and "代码 1" in text
+
+
+def test_a_pause_in_a_shortcut_is_punctuation_but_a_sign_counts(table):
+    table("打开 Windows 电脑（直接） = a\n重启 Wi-Fi（直接） = b\n打开“工作”文件夹（直接） = c\n音量+（直接） = up\n音量-（直接） = down")
+    for words in ("打开，Windows 电脑。", "打开 Windows 电脑.", "打开 Windows 电脑…"):
+        assert commands.said(words).line == "a"
+    assert commands.said("重启 WiFi。").line == "b" and commands.said("打开工作文件夹").line == "c"
+    assert commands.said("音量-。").line == "down" and commands.said("音量+。").line == "up"
+    assert not commands.said("音量") and not commands.said("打开，Windows 电脑？")
+    table("开，灯（直接） = a\n开、灯（直接） = b")
+    assert not commands.said("开灯") and commands.said("开，灯").line == "a"
+    assert commands.said("开，灯。").line == "a"
+
+
+def test_three_calls_in_one_reply_and_a_retry_after_failure(tmp_path, monkeypatch, table):
+    table("灯调亮一格 = up\n连上 = connect")
+    ran = []
+
+    async def run(one):
+        ran.append(one.line)
+        return int(one.line == "connect" and ran.count("connect") == 1), ""
+    monkeypatch.setattr(commands, "run", run)
+    up, connect = calls("灯调亮一格"), calls("连上")
+    me, _ = agent(tmp_path, monkeypatch, up * 3, up, "好了。", connect, connect, connect, "连上了。")
+
+    async def both():
+        await tell(me, "灯调亮三格")
+        assert ran == ["up"] * 3
+        await tell(me, "连上，不行就再试一次")
+    asyncio.run(both())
+    assert ran == ["up"] * 3 + ["connect"] * 2
+
+
+@pytest.mark.parametrize("does,said,yes", [
+    ("关掉虚拟机，腾出内存", "关吧", True), ("关掉虚拟机，腾出内存", "可以，关吧", True), ("关掉虚拟机，腾出内存", "对，关掉", True), ("关掉虚拟机，腾出内存", "关灯", None),
+    (OFF, "关吧", True), (OFF, "关机吧", True), (OFF, "开吧", None), ("删除旧备份", "删吧", True), ("删除旧备份", "备份吧", None), ("恢复备份", "备份吧", None),
+    ("断开连接", "断开吧", True), ("断开连接", "连吧", None), ("取消关机", "关机吧", None), ("取消关机", "取消", False)])
+def test_a_yes_may_name_what_is_done_but_not_what_it_is_done_to(does, said, yes):
+    assert answer("command:" + does, said) is yes

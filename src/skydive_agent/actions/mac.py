@@ -427,7 +427,7 @@ def line_of(facts: dict[str, Any]) -> str:
     if el is None or facts.get("role") not in PRESSABLE:
         return ""
     try:
-        up, own = el, (facts.get("label") or "").strip()
+        up, own = el, (facts.get("activates") or facts.get("label") or "").strip()
         for _ in range(4):
             up = attr(up, "AXParent")
             if up is None or attr(up, "AXRole") in ("AXWindow", "AXApplication", "AXWebArea", "AXToolbar", "AXMenu"):

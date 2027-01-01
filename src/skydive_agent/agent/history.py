@@ -1,6 +1,7 @@
 """What Ariel saw and did, for looking into it later: `history.txt` and the screenshots in `frames/`. Nothing of it goes to a model."""
 from __future__ import annotations
 
+import asyncio
 import os
 import re
 import threading
@@ -53,6 +54,12 @@ class HistoryStore:
         self._write(f"=== {session_id} {format_ts()} ===")
         self.prune()
 
+    async def expire(self) -> None:
+        """While the session is idle there may be no writes for days."""
+        while self.keep.text_s > 0:
+            await asyncio.sleep(_TEXT_CHECK_S)
+            await asyncio.to_thread(self._write)
+
     def _write(self, *lines: str) -> None:
         """A full disk is no reason not to do what was asked."""
         with self._text:
@@ -60,6 +67,8 @@ class HistoryStore:
                 if self.keep.text_s > 0 and time.monotonic() - self._text_checked_at > _TEXT_CHECK_S:
                     self._text_checked_at = time.monotonic()
                     self._forget(time.time() - self.keep.text_s)
+                if not lines:
+                    return
                 with self.history_path.open("a", encoding="utf-8") as fh:
                     fh.write("".join(line.rstrip("\n") + "\n" for line in lines))
             except OSError as exc:

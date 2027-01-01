@@ -5,7 +5,7 @@ import asyncio
 
 import pytest
 
-from skydive_agent.actions import guard
+from skydive_agent.actions import guard, mac
 from skydive_agent.actions.guard import orders
 from skydive_agent.agent.brain import Brain
 from skydive_agent.config import LLMConfig
@@ -74,6 +74,28 @@ def test_nothing_goes_out_before_it_is_known(tmp_path, monkeypatch, said, unders
     assert questions == [said] * asked and ("press enter" in done) == sent and any(d.startswith("type") for d in done) and me.order is None
     guard.begin("别的")
     assert not guard.may_send()
+
+
+@pytest.mark.parametrize("said,allowed", [
+    ("把这个问卷填了交上去", True), ("填一下联系表单，然后送出去", True), ("把这个申请表发出去", True), ("填好名字和邮箱，点送信", True),
+    ("把表填好并提交", True), ("请提交这份表单", True), ("submit the form", True),
+    ("把表填好并提交", False), ("跟小王说我到了", False), ("先不要提交", False), ("跟他说提交表单", False), ("先别发", False), ("提交了吗？", False),
+])
+def test_an_unfamiliar_send_button_may_be_a_form_or_a_chat(tmp_path, monkeypatch, said, allowed):
+    execute, done = chat_box(monkeypatch)
+    monkeypatch.setattr(mac, "gather", lambda *a: dict(app="com.apple.Safari", place="お問い合わせ", role="AXButton", label="送信"))
+    click = ("click", {"x": 950, "y": 900, "what": "送信"})
+    monkeypatch.setattr(guard, "activates", lambda *a: "送信")
+    replies = [[click]] if allowed else [[click], [ENTER]]  # a second try by key gets the same answer
+    me, _ = agent(tmp_path, monkeypatch, *replies, "好了。", execute=execute)
+    asked = []
+
+    async def understands(words):
+        asked.append(words)
+        return allowed
+    me.brain.told_to_send = understands
+    asyncio.run(tell(me, said))
+    assert asked == [said] and done.count("click 950 900") == int(allowed) and "press enter" not in done
 
 
 def test_where_nothing_goes_out_nobody_waits(tmp_path, monkeypatch):

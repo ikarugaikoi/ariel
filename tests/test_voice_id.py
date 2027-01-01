@@ -95,7 +95,7 @@ def turn(like, words, *, idle=True, quick_words=None):
 
     def drop():
         t.open = None
-    free = NS(open_question=lambda: t.open, drop=drop, not_ready=lambda: None, asked=None)
+    free = NS(open_question=lambda: t.open, drop=drop, not_ready=lambda: None, asked=None, offers_to_send=lambda: False)
     r = NS(is_idle=idle, free=free, call_off=lambda: free.drop(), get_ready=lambda said="": None, voice_known=True, stop_current=stop, set_soft_pause=lambda on: log.append(("pause", on)))
     s = NS(runtime=r, vad=NS(in_speech=False, onset_pending=False, backend_name="silero", reset=lambda: None), asr=NS(transcribe=quick, transcribe_final=final),
            cfg=NS(vad=NS(hangover_ms=300, speech_dbfs=-45)), emit=emit, start_task=start, at_rest=nothing)
