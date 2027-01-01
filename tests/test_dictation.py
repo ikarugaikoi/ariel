@@ -257,12 +257,30 @@ def test_the_words_grow_in_the_field_and_only_the_wrong_end_is_replaced():
     assert [b for b, _ in s.typed if b] == [len("oud 和 area")]
 
 
-def test_a_guess_does_not_rewrite_the_whole_line():
+def test_a_guess_only_adds_to_what_stands_there():
+    """What was misheard is put right once, in the pause: words that change back and forth seem to tremble."""
     async def steps(s, t):
-        s.asr = Guess("今天我们先来看一下这份日志", "金天我们先来看一下这份日志里", good="今天我们先来看一下这份日志。")
-        await follow(s, t, 2); assert s.box == "今天我们先来看一下这份日志"
+        s.asr = Guess("打开 safari", "打开 sfari", "打开 Sfari 啊不对", good="打开 Safari 啊，不对。")
+        await follow(s, t, 3); assert s.box == "打开 safari 啊不对" and not any(b for b, _ in s.typed)
         t.ended(b"x"); await asyncio.sleep(0.08)
-    assert run(steps)[0].box == "今天我们先来看一下这份日志。"
+    s, _ = run(steps)
+    assert s.box == "打开 Safari 啊，不对。" and sum(b > 0 for b, _ in s.typed) == 1
+
+
+@pytest.mark.parametrize("live,text,now", [
+    ("金天", "今天去公园", "金天去公园"), ("今天去公圆", "今天去公园散步", "今天去公圆散步"), ("That", "他说我们", "That"), ("That", "他说我们明天去", "他说我们明天去"),
+    ("问一下", "或下", "问一下"), ("好", "好", "好"), ("那个那个", "那个", "那个那个"), ("打开 Crome", "打开 Chrome 看看", "打开 Crome 看看"),
+    ("请看下", "请看这段代码然后下载", "请看下段代码然后下载")])
+def test_how_it_grows(live, text, now):
+    assert d._grown(live, text) == now
+
+
+@pytest.mark.parametrize("live,text,more", [
+    ("打开 Visual Studio Code 看日志", "打开 VS Code 看日志，再改代码", "，再改代码"), ("打开 VS Code 看日志", "打开 Visual Studio Code 看日志，再改代码", "，再改代码"),
+    ("请问他", "请问她几点能到，然后告诉他。", "几点能到，然后告诉他。"), ("今天去公圆", "今天去公园", "")])
+def test_what_comes_after_the_users_own_change_is_neither_lost_nor_doubled(live, text, more):
+    """The good recogniser may write a name much shorter than the quick one, and a misheard character may come up again."""
+    assert d._rest(live, text) == more
 
 
 def test_text_after_the_caret_stays():

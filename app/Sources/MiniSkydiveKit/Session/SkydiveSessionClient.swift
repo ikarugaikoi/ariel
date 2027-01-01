@@ -12,6 +12,7 @@ public final class SkydiveSessionClient: NSObject, URLSessionWebSocketDelegate {
     public let micCapture: MicCaptureEngine
     public let speechOutput = SpeechOutputEngine()
     private let hands: QuartzActionExecutor
+    private var veil: FieldVeil?
     private let address: URL
 
     /// One WebSocket from its opening to its end. What began while it was open answers through it and never through a later one,
@@ -63,7 +64,9 @@ public final class SkydiveSessionClient: NSObject, URLSessionWebSocketDelegate {
     }
 
     public override convenience init() {
-        self.init(hands: QuartzActionExecutor(), screen: ScreenCaptureEngine(), mic: MicCaptureEngine(), brain: MiniSkydiveConstants.brain)
+        let veil = FieldVeil()
+        self.init(hands: QuartzActionExecutor(veil: veil), screen: ScreenCaptureEngine(), mic: MicCaptureEngine(), brain: MiniSkydiveConstants.brain)
+        self.veil = veil
     }
 
     // MARK: What the user wants
@@ -112,11 +115,12 @@ public final class SkydiveSessionClient: NSObject, URLSessionWebSocketDelegate {
         speechOutput.stop()
         dictation = app
         if let app {
+            veil?.begin(app.id)
             line?.send("dictation.set", ["on": true, "app": app.id, "name": app.name])
         } else if let line {
             line.send("dictation.set", ["on": false])
         } else {
-            onEvent?(.dictation(nil))  // nobody there who would say so
+            take(.dictation(nil))  // nobody there who would say so
         }
     }
 
@@ -155,6 +159,7 @@ public final class SkydiveSessionClient: NSObject, URLSessionWebSocketDelegate {
     /// Nothing that was still being done for the old connection goes on.
     private func hangUp() {
         retry?.cancel()
+        veil?.end()
         guard let old = current.withLock({ line in defer { line = nil }; return line }) else { return }
         old.socket.cancel(with: .goingAway, reason: nil)
         hands.stop()
@@ -274,7 +279,9 @@ public final class SkydiveSessionClient: NSObject, URLSessionWebSocketDelegate {
             live = on
             micCapture.isMuted = !on
             if on { micCapture.start() }
-        case .dictation(nil): dictation = nil
+        case .dictation(nil):
+            dictation = nil
+            veil?.end()
         case .task(let task) where task.state == "stopped": hands.stop()  // what it had still going out is not wanted any more
         default: break
         }

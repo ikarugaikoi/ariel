@@ -51,6 +51,49 @@ struct HandsTests {
         #expect(sent.events.suffix(6).filter { $0.type == .keyDown }.map { $0.getIntegerValueField(.keyboardEventKeycode) } == [51, 51, 38])
     }
 
+    @Test("The veil lies there from before the first key to after the last, also when it was called off in the middle")
+    func veiled() async {
+        let sent = Sent()
+        var log: [String] = [], gone = false
+        let hands = QuartzActionExecutor(post: { sent.add($0); if gone, sent.events.count > 20 { log.append("gone") } }, obstacle: { _ in log.last == "gone" ? "front_changed" : nil },
+                                         soften: { app, back, text in log.append("\(app) \(back) \(text) \(sent.events.count)"); return { log.append("lifted \(sent.events.count)") } })
+        func write(_ action: Command.Action) async -> String? {
+            await withCheckedContinuation { done in DispatchQueue.main.async { hands.perform(Command(action, onlyIn: "codex")) { done.resume(returning: $0) } } }
+        }
+        #expect(await write(.retype(back: 0, "去")) == nil && log == ["codex 0 去 0", "lifted 2"])
+        #expect(await write(.retype(back: 2, "去")) == nil && log.suffix(2) == ["codex 2 去 2", "lifted 8"])
+        gone = true
+        #expect(await write(.retype(back: 30, "去")) == "front_changed" && log.last?.hasPrefix("lifted") == true)
+        gone = false
+        let before = log.count
+        #expect(await write(.type("去")) == nil && log.count == before)  // not for what Ariel writes herself
+    }
+
+    @Test("The new words are found where the picture has changed, and only swept in where nothing was")
+    func whereItChanged() {
+        let old = [UInt8](repeating: 48, count: 40 * 4 * 20)
+        func look(_ new: [UInt8]) -> CGRect? { old.withUnsafeBytes { a in new.withUnsafeBytes { FieldWatch.difference(a.baseAddress!, $0.baseAddress!, row: 160, wide: 30, high: 20) } } }
+        var new = old
+        #expect(look(new) == nil)
+        for (x, y) in [(12, 4), (20, 8)] { new[y * 160 + x * 4 + 1] = 200 }
+        new[4 * 160 + 35 * 4 + 1] = 200  // beside the field
+        new[6 * 160 + 2 * 4 + 1] = 51    // the same to the eye
+        #expect(look(new) == CGRect(x: 12, y: 4, width: 9, height: 5))
+        func inked(_ now: [UInt8]) -> Int { now.withUnsafeBytes { FieldWatch.inked($0.baseAddress!, row: 160, wide: 30, high: 20) } }
+        #expect(inked(old) == 0 && inked(new) == 2)
+        #expect(FieldVeil.plain("去\u{a0}公园 \n\n") == "去 公园 " && FieldVeil.plain("\n") == "")
+    }
+
+    @Test("The veil waits for the corrected words, but not when the field was sent in the middle of it", arguments: [
+        ("今天去公圆散", true), ("今天去公", true), ("今天去公园", true), ("今天去公园散步", false), ("今天去公园散步吧\u{a0}", false), ("", false), ("今天", false), ("你好", false), (nil, true),
+    ] as [(String?, Bool)])
+    func patience(now: String?, waits: Bool) { #expect(FieldVeil.stillTyping(now, "今天去公圆散步", 3, "园散步") == waits) }
+
+    @Test("Also at the beginning of a line and when everything is replaced", arguments: [
+        ("记：\n今", "记：\n今天", true), ("记：\n", "记：\n今天", true), ("记：", "记：\n今天", true), ("记：\n明天", "记：\n今天", false), ("", "今天", true), ("明", "今天", true), ("明天", "今天", false), ("别的", "今天", false),
+    ])
+    func patienceAtTheStart(now: String, was: String, waits: Bool) { #expect(FieldVeil.stillTyping(now, was, 2, "明天") == waits) }
+
     @Test("Typed text comes with no modifier and not with the A key, or fn+A gives the keyboard to the Dock")
     func typedTextIsNoShortcut() throws {
         let words = "暂时不需要，abc 😀"

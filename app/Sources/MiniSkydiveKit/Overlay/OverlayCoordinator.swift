@@ -3,7 +3,7 @@ import AppKit
 import QuartzCore
 
 /// Covers a display to its very edges and never takes the keyboard.
-private final class CoverPanel: NSPanel {
+final class CoverPanel: NSPanel {
     override func constrainFrameRect(_ frameRect: NSRect, to screen: NSScreen?) -> NSRect { frameRect }  // also over the menu bar
     override var canBecomeKey: Bool { false }
     override var canBecomeMain: Bool { false }

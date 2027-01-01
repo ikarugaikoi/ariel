@@ -24,7 +24,7 @@ On 31 December 2026 it was written anew, for Macs with Apple silicon only. What 
 - **It checks what it did.** macOS says which button was really pressed and what is really in the text box; the model gets to see that, not only a picture.
 - **It waits with its eyes open.** "Tell me when the download is done", "skip the ad as soon as you can": it watches the one window that matters, compares how it was with how it is, and acts the moment it comes.
 - **It runs your own commands.** Write down once what a command does ("turn on my Windows PC") and what is to be run; then ask for it in any words. The model can only choose from your list, it can write no command itself. Each one can be set to ask you first, or to run without the model when you say it in just the same words. In the menu: 我的命令….
-- **It dictates into Codex** (⌘D): the words appear while you speak, and what was misheard is put right.
+- **It dictates into Codex** (⌘D): the words come up softly while you speak, and what was misheard is put right when you pause.
 - **Tuned for speed with a local model:** it starts recognizing while you speak, sends short requests, and plans several steps at once.
 - **It can learn your voice** and ignore everybody else ([how](docs/voice.md)).
 

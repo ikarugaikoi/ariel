@@ -12,14 +12,17 @@ public final class QuartzActionExecutor: @unchecked Sendable {
     private var round = 0
     private let post: (CGEvent) -> Void
     private let obstacle: (Command) -> String?
+    /// Lays something over the field of this program while so many characters are taken back and others typed; what it gives back
+    /// takes that away.
+    private let soften: (String, Int, String) -> (() -> Void)?
 
-    public convenience init() {
-        self.init(post: { $0.post(tap: .cghidEventTap) }, obstacle: Self.obstacle(for:))
+    public convenience init(veil: FieldVeil? = nil) {
+        self.init(post: { $0.post(tap: .cghidEventTap) }, obstacle: Self.obstacle(for:), soften: { veil?.lay(over: $0, back: $1, text: $2) })
     }
 
     /// The tests look at the events instead of sending them out.
-    init(post: @escaping (CGEvent) -> Void, obstacle: @escaping (Command) -> String? = { _ in nil }) {
-        (self.post, self.obstacle) = (post, obstacle)
+    init(post: @escaping (CGEvent) -> Void, obstacle: @escaping (Command) -> String? = { _ in nil }, soften: @escaping (String, Int, String) -> (() -> Void)? = { _, _, _ in nil }) {
+        (self.post, self.obstacle, self.soften) = (post, obstacle, soften)
     }
 
     /// Whatever was asked for up to now, also the rest of what is half done.
@@ -90,6 +93,8 @@ public final class QuartzActionExecutor: @unchecked Sendable {
             send(wheel)
 
         case .retype(let back, let text):
+            let lift = command.onlyIn.flatMap { soften($0, back, text) }
+            defer { lift?() }
             for _ in 0..<back {
                 if let error = why() { return error }
                 key(CGKeyCode(kVK_Delete), hold: 1_500)

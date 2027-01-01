@@ -101,6 +101,8 @@ class Line:
                         print("[dictation] macOS does not show this field: only finished words go into it", flush=True)
                         await self.d.show(text)
                 if text is not None and self.d.on and not self.off and not self.blind:
+                    if not sure and self.live:
+                        text = _grown(self.live, text)
                     same = len(os.path.commonprefix([self.live, text]))
                     if sure or len(self.live) - same <= self.BACK:
                         await self._put(self.d.app, text)
@@ -146,12 +148,27 @@ def _plain(s: str) -> str:
     return s.replace("\u00a0", " ").rstrip("\n")
 
 
+def _alike(live: str, text: str) -> list[Any]:
+    """What both have in common. They are the same sounds from the same beginning: a character or two that come up again much further
+    on ("看下", "看这段代码然后下载") are something else, a longer piece is not (a name may be written much shorter or longer)."""
+    found = difflib.SequenceMatcher(None, live.lower(), text.lower(), autojunk=False).get_matching_blocks()
+    return [m for m in found if m.size > 3 or m.size and abs(m.a - m.b) <= max(4, len(live) // 4)]
+
+
+def _grown(live: str, text: str) -> str:
+    """What stands there as `live`, with what a mere guess has more. What was misheard before is put right once, in the next pause, by
+    the good recogniser: "safari", "sfari", "Safari" one after the other looked like trembling. Only a guess that has hardly
+    anything in common with it takes its place, when it knows more ("That" was the beginning of a Chinese sentence)."""
+    if sum(m.size for m in _alike(live, text)) * 3 >= len(live):
+        return live + _rest(live, text)
+    return text if len(text) > len(live) else live
+
+
 def _rest(live: str, text: str) -> str:
     """What of `text` was said after the words that stand there as `live`, although some of them turned out differently."""
     at = 0
-    for m in difflib.SequenceMatcher(None, live, text, autojunk=False).get_matching_blocks():
-        if m.size:
-            at = m.b + m.size + (len(live) - m.a - m.size)
+    for m in _alike(live, text):
+        at = m.b + m.size + (len(live) - m.a - m.size)
     return text[min(max(at, 0), len(text)):] if at else text[len(live):]
 
 
