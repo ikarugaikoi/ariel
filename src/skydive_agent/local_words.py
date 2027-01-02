@@ -59,7 +59,7 @@ def fix_transcript(text: str, *, quick: bool = True) -> str:
     known = words()
     for pattern, right in [*known.fixes, *(known.quick_only if quick else [])]:
         text = pattern.sub(right, text)
-    return text
+    return _RUN.sub(lambda m: _whole(m[0]), text)
 
 
 def hotwords() -> list[str]:
@@ -116,7 +116,8 @@ def app_named(name: str) -> str | None:
     key = name.strip().lower()
     if key in ("浏览器", "网页浏览器", "browser"):
         return _browser()
-    return _apps().get(words().aliases.get(key, _NICKNAMES.get(key, key)).lower())
+    real = words().aliases.get(key, _NICKNAMES.get(key, key)).lower()
+    return _apps().get(real) or _spaceless.get(_tight(real))
 
 
 # "回 …" and "返回 …" are not among them: 回邮件 is to answer one, 返回设置 is a page inside an app.
@@ -124,6 +125,40 @@ _OPEN = re.compile(
     r"^(?:嗯|呃|啊|哦|那个|在?后台|在?后面|请|麻烦你?|帮我|给我|你|再|先|现在|[,，、。\s])*(?:打开|开启|启动|切换到|切换回|切到|切回|切去|回到|跳到|跳回|换到|换回|open|switch to|go back to|back to|launch)(?:一下)?\s*(?:那个|这个)?\s*"
     r"(.+?)\s*(?:这个)?(?:应用程序|应用|软件|程序|app)?(?:的?(?:那边|这边|那里|这里|窗口|界面)|的)?(?:去)?(?:一下|吧|啊|呗)?[\s。.!！,，]*$", re.I)
 _installed: dict[str, str] = {}
+_spaceless: dict[str, str] = {}  # the same without spaces: "Sound Source" is SoundSource
+_spelled: dict[str, str] = {}    # of the names in Latin letters, how they are written
+_RUN = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]+(?: [A-Za-z]+)+(?![A-Za-z0-9])")
+
+
+def _tight(name: str) -> str:
+    return re.sub(r"\s+", "", name).lower()
+
+
+def _whole(run: str) -> str:
+    """A name that was heard in pieces: "X Code", "E B Mac", "Open Code". An app only where it is written like a name, with capitals:
+    "any desk" is two words. What the user says often, in any case."""
+    parts, often, out, i = run.split(" "), {_tight(w): w for w in hotwords()}, [], 0
+    _apps()
+    while i < len(parts):
+        for n in range(min(4, len(parts) - i), 1, -1):
+            piece = parts[i:i + n]
+            key = "".join(piece).lower()
+            if name := often.get(key) or (_spelled.get(key) if all(p != p.lower() for p in piece) else None):
+                out.append(name)
+                i += n
+                break
+        else:
+            out.append(parts[i])
+            i += 1
+    return " ".join(out)
+
+
+def _in_english(app: Path) -> set[str]:
+    """FindMy.app is written "Find My"."""
+    from Foundation import NSDictionary
+    table = NSDictionary.dictionaryWithContentsOfFile_(str(app / "Contents/Resources/InfoPlist.loctable")) or {}
+    found = (NSDictionary.dictionaryWithContentsOfFile_(str(app / "Contents/Info.plist")) or {}, table.get("en") or {})
+    return {str(d[k]).strip() for d in found for k in ("CFBundleDisplayName", "CFBundleName") if d.get(k)}
 
 
 def _other_names(app: Path) -> list[str]:
@@ -149,11 +184,15 @@ def _apps() -> dict[str, str]:
         for root in ("/Applications", "/Applications/Utilities", "/System/Applications", "/System/Applications/Utilities", str(Path.home() / "Applications")):
             for item in sorted(Path(root).glob("*.app")):
                 _installed.setdefault(item.stem.lower(), item.stem)
+                if re.fullmatch(r"[A-Za-z ]{4,}", item.stem):
+                    _spelled.setdefault(_tight(item.stem), next((n for n in _in_english(item) if " " in n and _tight(n) == _tight(item.stem)), item.stem))
                 for name in (str(fm.displayNameAtPath_(str(item))).removesuffix(".app"), *_other_names(item)):
                     _installed.setdefault(name.lower(), item.stem)
         for name in ("Finder", *_other_names(Path("/System/Library/CoreServices/Finder.app"))):
             _installed.setdefault(name.lower(), "Finder")
         _installed.setdefault("safari", "Safari")
+        for name, real in _installed.items():
+            _spaceless.setdefault(_tight(name), real)
     return _installed
 
 

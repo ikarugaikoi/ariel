@@ -138,3 +138,27 @@ def test_a_whole_sentence_is_a_whole_sentence(words):
 @pytest.mark.parametrize("words", ["把任务移到", "把表格转换为", "帮我改成", "我觉得这个就是"])
 def test_half_an_order(words):
     assert endpoint.incomplete(words)
+
+
+@pytest.fixture
+def some_apps(monkeypatch):
+    from skydive_agent import local_words as w
+    files = {"Xcode": "Xcode", "SoundSource": "SoundSource", "RStudio": "RStudio", "EBMac": "EBMac", "AnyDesk": "AnyDesk", "LM Studio": "LM Studio", "FindMy": "Find My"}
+    monkeypatch.setattr(w, "_installed", {f.lower(): f for f in files})
+    monkeypatch.setattr(w, "_spaceless", {w._tight(f): f for f in files})
+    monkeypatch.setattr(w, "_spelled", {w._tight(f): shown for f, shown in files.items()})
+    monkeypatch.setattr(w, "hotwords", lambda: ["GitHub", "Claude Code", "OpenCode"])
+
+
+@pytest.mark.parametrize("heard,written", [
+    ("这个 X Code 也认不出来。", "这个 Xcode 也认不出来。"), ("切到 Sound Source.", "切到 SoundSource."), ("E B Mac 和 R Studio", "EBMac 和 RStudio"), ("L M Studio", "LM Studio"),
+    ("我装好 open code了", "我装好 OpenCode了"), ("推到 Git Hub 上", "推到 GitHub 上"), ("用 Claude code 写", "用 Claude Code 写"),
+    ("any desk will do", "any desk will do"), ("Find my phone", "Find my phone"), ("打开 Find My", "打开 Find My"), ("X 和 Code", "X 和 Code"), ("the X, Code", "the X, Code"), ("max Code", "max Code"),
+])
+def test_a_name_heard_in_pieces_is_written_as_one(some_apps, heard, written):
+    """"Xcode" was always heard as "X Code", and no app goes by that name."""
+    assert fix_transcript(heard, quick=False) == written
+
+
+def test_an_app_opens_however_its_name_is_spaced(some_apps):
+    assert [match_open_app(f"打开 {n}") for n in ("X Code。", "x code", "Sound Source", "LMStudio", "find my", "Any Desk", "X")] == ["Xcode", "Xcode", "SoundSource", "LM Studio", "FindMy", "AnyDesk", None]

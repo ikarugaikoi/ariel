@@ -19,7 +19,7 @@ import httpx
 import numpy as np
 
 from ..config import LOOPBACK, ASRConfig
-from ..local_words import fix_transcript
+from ..local_words import _apps, fix_transcript
 from . import models
 from .final_asr import FinalASR, choose
 
@@ -140,6 +140,7 @@ class ASR:
         local = Local(self.cfg, profile) if profile and profile != self.local.profile else self.local
         if profile or self._way is self.local:
             await asyncio.to_thread(local.load)
+        await asyncio.to_thread(_apps)  # their names are needed with the first words; reading them takes 0.2 s
         python, model = (Path(p).expanduser() for p in (self.cfg.final_python or "-", self.cfg.final_model or "-"))
         if self._final is None and self.cfg.final_model:
             if python.is_file() and model.is_dir():
