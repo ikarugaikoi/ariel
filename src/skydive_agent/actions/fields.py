@@ -5,7 +5,7 @@ import re
 import time
 import unicodedata
 from difflib import SequenceMatcher
-from typing import Any
+from typing import Any, Callable
 
 from . import mac, scope, screens
 
@@ -65,22 +65,70 @@ def where_caret(el: Any, value: str | None) -> str:
     return f"光标在“{before[-6:]}”和“{after[:6]}”中间" if before else "光标在这些字的最前面"
 
 
-def before_caret(app: str) -> str | None:
-    """The text in front of the caret in the field of `app` (bundle id) that has the keyboard; None when macOS cannot say, or
-    something is marked. A panel can have the keyboard while another program is in front: then macOS names the field of that
-    other program, and the app itself has to be asked."""
+def _pids(app: str) -> list[int]:
+    from AppKit import NSRunningApplication
+    return [a.processIdentifier() for a in NSRunningApplication.runningApplicationsWithBundleIdentifier_(app)]
+
+
+def _around_caret(app: str) -> tuple[str, str, str] | None:
+    """Of the field of `app` (bundle id) that has the keyboard; None when macOS cannot say. A panel can have the keyboard while
+    another program is in front: then macOS names the field of that other program, and the app itself has to be asked."""
     try:
-        from AppKit import NSRunningApplication
-        from ApplicationServices import AXUIElementCreateApplication, AXUIElementCreateSystemWide, AXUIElementGetPid
-        pids = [a.processIdentifier() for a in NSRunningApplication.runningApplicationsWithBundleIdentifier_(app)]
-        el = mac.attr(AXUIElementCreateSystemWide(), "AXFocusedUIElement")
+        from ApplicationServices import AXUIElementCreateApplication, AXUIElementCreateSystemWide, AXUIElementGetPid, AXUIElementSetMessagingTimeout
+        pids, desk = _pids(app), AXUIElementCreateSystemWide()
+        AXUIElementSetMessagingTimeout(desk, 0.4)  # for every question of this process: the words wait for the answer
+        el = mac.attr(desk, "AXFocusedUIElement")
         if el is None or AXUIElementGetPid(el, None)[1] not in pids:
             el = next((e for p in pids if (e := mac.attr(AXUIElementCreateApplication(p), "AXFocusedUIElement")) is not None), None)
         value = mac.attr(el, "AXValue") if el is not None else None
-        parts = _parts(value, span) if isinstance(value, str) and (span := mac.span_of(el)) is not None else None
+        return _parts(value, span) if isinstance(value, str) and (span := mac.span_of(el)) is not None else None
     except Exception:
         return None
+
+
+def before_caret(app: str) -> str | None:
+    """The text in front of the caret; None also when something is marked."""
+    parts = _around_caret(app)
     return parts[0] if parts and not parts[1] else None
+
+
+def over_a_marked_text(app: str) -> bool:
+    """Something is marked there: what is typed now would take its place."""
+    parts = _around_caret(app)
+    return bool(parts and parts[1])
+
+
+def wake(app: str, wanted: Callable[[], bool], patience: float = 3.0) -> bool:
+    """A program may not say what stands in its fields before it is asked to, and the word it listens to can change with any update.
+    So none is taken for granted: what counts is that the field can be read afterwards. Chromium takes two seconds. False: it
+    cannot be read, whatever the program is asked. True also when nobody wants to know any more."""
+    if _around_caret(app) is not None:
+        return True
+    for every in (False, True):
+        took = {pid: mac.wake(pid, again=True, every=every) for pid in _pids(app)}
+        deadline = time.monotonic() + patience
+        while wanted() and time.monotonic() < deadline:
+            if _around_caret(app) is not None:
+                print(f"[dictation] the field can be read now ({'every word' if every else 'its own word'})", flush=True)
+                return True
+            time.sleep(.1)
+            took |= {pid: mac.wake(pid, again=True) for pid, ok in took.items() if not ok}  # it may only just be starting
+        if every:
+            for pid in _pids(app):
+                mac.let_sleep(pid)
+        if not wanted():
+            return True
+    print("[dictation] the field cannot be read, whatever it is asked", flush=True)
+    return False
+
+
+def rouse(app: str) -> None:
+    """The user has gone into a program they dictate into: it is asked now, so that the first words need not wait for it. A program
+    that is just starting does not take the word yet."""
+    for _ in range(5):
+        if _around_caret(app) is not None or all([mac.wake(pid, again=True) for pid in _pids(app)]):
+            return
+        time.sleep(1)
 
 
 def places(value: str, words: str) -> list[tuple[int, int]]:

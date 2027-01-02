@@ -65,6 +65,8 @@ class Line:
     """The words of one piece as they stand in the field, before they are final."""
     BACK = 10  # a guess may take back so many characters; more is left to the good recogniser, or the text would flicker
 
+    LATE_S = 0.25
+
     def __init__(self, talk: "Dictation"):
         self.d = talk
         self.live = ""            # typed for this piece, stands right before the caret
@@ -95,28 +97,29 @@ class Line:
             async with self.d.hand:
                 text, sure, self.next = self.next, self.sure, None
                 if text and self.d.on and not self.live and not self.off:
-                    there = None if self.blind else await asyncio.to_thread(fields.before_caret, self.d.app)
-                    self.blind, self.base = there is None, (there or "").replace("\u00a0", " ")[-20:]
-                    if self.blind:
+                    there = await asyncio.to_thread(fields.before_caret, self.d.app)
+                    if there is None and not self.blind:  # asked again with the next guess: the program may just be waking up
                         print("[dictation] macOS does not show this field: only finished words go into it", flush=True)
-                        await self.d.show(text)
-                if text is not None and self.d.on and not self.off and not self.blind:
+                    self.blind, self.base = there is None, (there or "").replace("\u00a0", " ")[-20:]
+                if text is not None and self.d.on and not self.d.closing and not self.off and not self.blind:
                     if not sure and self.live:
                         text = _grown(self.live, text)
                     same = len(os.path.commonprefix([self.live, text]))
                     if sure or len(self.live) - same <= self.BACK:
                         await self._put(self.d.app, text)
 
-    async def final(self, app: str, text: str) -> bool:
-        """The words as they stay."""
+    async def final(self, app: str, text: str, round_: int) -> bool:
+        """The words as they stay. Called off meanwhile (`round_`): `_close` takes away what stands there, so it must still be known."""
         self.next = None
         async with self.d.hand:
-            ok = await self._put(app, text)
+            ok = round_ != self.d.round or await self._put(app, text, last=True)
+            if round_ != self.d.round:
+                return True
             self.fresh()
             self.clear_at = time.time()
             return ok
 
-    async def _put(self, app: str, text: str) -> bool:
+    async def _put(self, app: str, text: str, last: bool = False) -> bool:
         live, round_ = self.live, self.d.round
         same = len(os.path.commonprefix([live, text]))
         back, more = len(live) - same, text[same:]
@@ -124,24 +127,50 @@ class Line:
             return True
         if live and not self.off:
             touched = hands.last_press() > self.clear_at
-            mine = any(ord(c) > 0xFFFF for c in live[same:]) is False
-            if mine and (touched or back):
-                there = await asyncio.to_thread(fields.before_caret, app)
-                mine = there is not None and _plain(there).endswith(_plain(self.base + live))
+            stands: str | None = "changed"
+            if not any(ord(c) > 0xFFFF for c in live[same:]):  # also when something is only added: a key pressed in the very moment of the last words goes unnoticed
+                stands = await self._stands(app, _plain(self.base + live), 0 if touched else self.LATE_S, self.LATE_S * (4 * last or 1) if text else 0)
             if round_ != self.d.round:
                 return True  # called off meanwhile; `_close` takes away what stands there
-            if not mine:
+            if stands in (None, "marked") and not last:
+                return True  # macOS cannot say just now, or not the place for it: this guess is left out, the next one asks again
+            if stands != "as left":
                 self.off = True
-                print("[dictation] the field is not as it was left, nothing is taken back", flush=True)
+                print(f"[dictation] the field is not as it was left, nothing is taken back ({'a key or click of the user' if touched else 'nobody touched it'})", flush=True)
         if self.off and live:
             back, more = 0, _rest(live, text)  # only what comes after the words that stand there
             if not re.search(r"\w", more):  # sent with Enter in the middle of it: no lone full stop into the empty field
                 return True
+            marked = await asyncio.to_thread(fields.over_a_marked_text, app)
+            if round_ != self.d.round:
+                return True
+            if marked:  # a text of the user's: the words would take its place
+                print("[dictation] the user has marked a text, the rest is not written over it", flush=True)
+                if last:
+                    await self.d.s.emit("say", text=f"你选中了一段字，我怕盖掉它，这几个字没写进去：{more.strip()}")
+                return True
         if error := await self.d.s.command({"do": "retype", "back": back, "text": more, "only_in": app}, 20.0):
             print(f"[dictation] NOT written: {error}", flush=True)
             return False
+        hands.typed()
         self.live = live[:len(live) - back] + more
         return True
+
+    async def _stands(self, app: str, words: str, patience: float, for_an_answer: float) -> str | None:
+        """Do these words stand before the caret, "as left"? Or is it "changed", or a text "marked"? Right after they were typed, a
+        program may still say what it held before, or name a caret that does not fit its text yet: that is no answer (None), and the
+        last words wait longer for one, since with them the correction would be lost. To take a draft away nobody waits: the next
+        dictation begins only after it."""
+        began = time.monotonic()
+        while True:
+            there = await asyncio.to_thread(fields.before_caret, app)
+            if there is not None and _plain(there).endswith(words):
+                return "as left"
+            if there is None and await asyncio.to_thread(fields.over_a_marked_text, app):
+                return "marked"
+            if time.monotonic() - began >= (patience if there is not None else for_an_answer):
+                return None if there is None else "changed"
+            await asyncio.sleep(0.03)
 
 
 def _plain(s: str) -> str:
@@ -178,7 +207,7 @@ class Dictation:
         self.wanted = False                 # what the key asked for last; `app` follows when what was going on has ended
         self.app = self.name = self.before = ""
         self.pieces: list[Piece] = []
-        self.draft = self.shown = ""
+        self.draft = ""
         self.speaking = False
         self.heard = self.agreed = ""       # the last guess, and what the last two had in common
         self.heard_at = 0.0
@@ -190,6 +219,8 @@ class Dictation:
         self.wait: asyncio.Task | None = None
         self.guess: asyncio.Task | None = None
         self.watch: asyncio.Task | None = None
+        self.waking: asyncio.Task | None = None
+        self.deaf: set[str] = set()         # programs whose fields cannot be read, and the user knows
         self.jobs: set[asyncio.Task] = set()
         self.ahead: tuple[list[Piece], asyncio.Task] | None = None  # the finished words for just these pieces, on their way
 
@@ -254,6 +285,8 @@ class Dictation:
             print(f"[dictation] on, into {name}", flush=True)
             await self.s.emit("dictation.state", on=True, name=name)
             self.watch = self._job(self._forgotten())
+            if self.waking is None or self.waking.done():
+                self.waking = self._job(self._wake(app, name))
 
     def end(self, write: bool = True, why: str = "key"):
         """`write`: what was said up to now still goes into the field, also the word being said while the key is pressed."""
@@ -281,11 +314,17 @@ class Dictation:
         async with self.lock:
             await self._put(app, name, pieces, round_)
             if self.line.live:  # called off: the guess that stands there was never finished
-                await self.line.final(app, "")
+                await self.line.final(app, "", self.round)
             print(f"[dictation] off ({why})", flush=True)
-            await self.show("")
             await self.s.emit("dictation.state", on=False, name=name)
             await self.s.at_rest()
+
+    async def _wake(self, app: str, name: str):
+        """Words can only grow in a field that can be read: without that, one Delete too many could take the user's own."""
+        if await asyncio.to_thread(fields.wake, app, lambda: self.app == app) or app in self.deaf or self.app != app:
+            return
+        self.deaf.add(app)  # said once
+        await self.s.emit("say", text=f"我读不到 {name} 的输入框，字要等你停下来才写进去。先点一下那个框试试。")
 
     async def _forgotten(self):
         while self.on:
@@ -394,11 +433,6 @@ class Dictation:
             print(f"[dictation] put right: {text.strip()[:60]!r} -> {better.strip()[:60]!r}", flush=True)
         return better or text
 
-    async def show(self, text: str, final: bool = False):
-        if text != self.shown or final:
-            self.shown = "" if final else text
-            await self.s.emit("live.transcript", role="user", text=text, final=final)
-
     async def _put(self, app: str, name: str, pieces: list[Piece], round_: int) -> bool:
         """Into the field. Not through the checks for requests: the user points at the field and speaks the words. The app looks
         once more whether it is still the same program in front, and types."""
@@ -413,8 +447,10 @@ class Dictation:
         if round_ != self.round:
             return True  # called off meanwhile; `_close` takes the guess away
         if not text:
-            return await self.line.final(app, "")  # it was only a noise: the guess goes again
-        ok = await self.line.final(app, text)
+            return await self.line.final(app, "", round_)  # it was only a noise: the guess goes again
+        ok = await self.line.final(app, text, round_)
+        if round_ != self.round:
+            return True
         print(f"[dictation] {sum(len(p.pcm) for p in pieces) / 32000:.1f}s, {len(text)} characters, {'written' if ok else 'NOT written'}", flush=True)
         if ok:
             self.before = (self.before + text)[-40:]
@@ -423,12 +459,8 @@ class Dictation:
         return ok
 
     async def _guess(self, text: str, sure: bool = False):
-        """While it is being said: into the field, and beside the ball only when the field is the user's now."""
+        """While it is being said: into the field. Never beside the ball, the user looks at the field."""
         if self.closing or not self.on:
             return
-        text = tidy(text, self.before).rstrip("。.")  # the end is not known yet
-        if self.line.off or self.line.blind:
-            self.line.next = None
-            return await self.show(text)
-        await self.show("")
-        self.line.guess(text, sure)
+        if not self.line.off:
+            self.line.guess(tidy(text, self.before).rstrip("。."), sure)  # the end is not known yet

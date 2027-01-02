@@ -13,15 +13,15 @@ public final class QuartzActionExecutor: @unchecked Sendable {
     private let post: (CGEvent) -> Void
     private let obstacle: (Command) -> String?
     /// Lays something over the field of this program while so many characters are taken back and others typed; what it gives back
-    /// takes that away.
-    private let soften: (String, Int, String) -> (() -> Void)?
+    /// takes that away, and is told whether it all went well.
+    private let soften: (String, Int, String) -> ((Bool) -> Void)?
 
     public convenience init(veil: FieldVeil? = nil) {
         self.init(post: { $0.post(tap: .cghidEventTap) }, obstacle: Self.obstacle(for:), soften: { veil?.lay(over: $0, back: $1, text: $2) })
     }
 
     /// The tests look at the events instead of sending them out.
-    init(post: @escaping (CGEvent) -> Void, obstacle: @escaping (Command) -> String? = { _ in nil }, soften: @escaping (String, Int, String) -> (() -> Void)? = { _, _, _ in nil }) {
+    init(post: @escaping (CGEvent) -> Void, obstacle: @escaping (Command) -> String? = { _ in nil }, soften: @escaping (String, Int, String) -> ((Bool) -> Void)? = { _, _, _ in nil }) {
         (self.post, self.obstacle, self.soften) = (post, obstacle, soften)
     }
 
@@ -94,14 +94,17 @@ public final class QuartzActionExecutor: @unchecked Sendable {
 
         case .retype(let back, let text):
             let lift = command.onlyIn.flatMap { soften($0, back, text) }
-            defer { lift?() }
+            var whole = false
+            defer { lift?(whole) }
             for _ in 0..<back {
                 if let error = why() { return error }
                 key(CGKeyCode(kVK_Delete), hold: 1_500)
                 usleep(1_500)
             }
             if back > 0 { usleep(8_000) }
-            return type(text, unless: why)
+            let error = type(text, unless: why)
+            whole = error == nil
+            return error
 
         case .type(let text):
             return type(text, unless: why)
@@ -163,7 +166,8 @@ public final class QuartzActionExecutor: @unchecked Sendable {
     private func key(_ code: CGKeyCode, _ flags: CGEventFlags = [], hold: UInt32) {
         guard let down = CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true),
               let up = CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: false) else { return }
-        (down.flags, up.flags) = (flags, flags)
+        let all = flags.union(Chord.marks(of: code))
+        (down.flags, up.flags) = (all, all)
         send(down)
         usleep(hold)
         send(up)
@@ -199,6 +203,17 @@ struct Chord: Equatable {
     }
 
     init(code: CGKeyCode, flags: CGEventFlags = []) { (self.code, self.flags) = (code, flags) }
+
+    /// What a real keyboard says with these keys, whatever else is held. macOS has its own shortcuts written down with it: ⌃→ is
+    /// ⌃ + fn + →, and without the fn nothing happened. Not taken from the event itself, which also has the keys the user holds.
+    static func marks(of code: CGKeyCode) -> CGEventFlags {
+        switch Int(code) {
+        case kVK_LeftArrow, kVK_RightArrow, kVK_UpArrow, kVK_DownArrow: [.maskSecondaryFn, .maskNumericPad]
+        case kVK_Home, kVK_End, kVK_PageUp, kVK_PageDown, kVK_ForwardDelete, kVK_F1, kVK_F2, kVK_F3, kVK_F4, kVK_F5, kVK_F6, kVK_F7, kVK_F8, kVK_F9, kVK_F10,
+             kVK_F11, kVK_F12, kVK_F13, kVK_F14, kVK_F15, kVK_F16, kVK_F17, kVK_F18, kVK_F19, kVK_F20: .maskSecondaryFn
+        default: []
+        }
+    }
 
     private static let held: [String: CGEventFlags] = [
         "cmd": .maskCommand, "command": .maskCommand, "meta": .maskCommand, "super": .maskCommand, "ctrl": .maskControl, "control": .maskControl,

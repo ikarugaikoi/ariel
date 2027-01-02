@@ -210,6 +210,7 @@ final class MiniSkydiveViewModel: ObservableObject {
         hotkeys.onToggleDrawMode = here { $0.overlay.toggleDrawing() }
         hotkeys.onDictationKey = here { $0.otherApps.keyPressed() }
         hotkeys.onDictate = { [weak self] id, name in MainActor.assumeIsolated { self?.toggleDictation(id: id, name: name) } }
+        hotkeys.onDictationNear = { [weak self] app in MainActor.assumeIsolated { self?.session.expectDictation(in: app) } }
         hotkeys.onKeyboardMoved = here { me in
             guard me.dictatingInto != nil, let app = me.dictationApp, let now = KeyboardOwner.current(), now != app, now != Bundle.main.bundleIdentifier else { return }
             me.endDictation()

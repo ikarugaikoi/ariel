@@ -16,7 +16,7 @@ def _nothing_of_the_real_mac(request, monkeypatch):
     from skydive_agent.actions import commands, fields, guard, hands, mac, media, screens
     monkeypatch.setattr(commands, "FILE", commands.FILE.with_name("no commands in a test"))
     plain = {"app": "com.example.app", "owner": "com.example.app", "label": "Named", "role": "AXGroup", "place": "Example"}
-    for name, instead in {"gather": lambda verb, points: dict(plain), "typing_goes_to_us": lambda: False, "front_pid": lambda: None, "running_apps": lambda: [], "user_acted_at": lambda: 0.0,
+    for name, instead in {"gather": lambda verb, points: dict(plain), "typing_goes_to_us": lambda: False, "front_pid": lambda: None, "running_apps": lambda: [], "user_acted_at": lambda: 0.0, "clicked_at": lambda: 0.0,
                           "mouse_busy": lambda quiet: False, "turning": lambda quiet: False, "pointer_position": lambda: (0.0, 0.0), "return_pointer": lambda pos: None,
                           "let_go": lambda: None, "tap_modifier": lambda keys: None, "click_with": lambda point, key: None}.items():
         REAL.setdefault(name, getattr(mac, name))
@@ -25,6 +25,8 @@ def _nothing_of_the_real_mac(request, monkeypatch):
     monkeypatch.setattr(screens, "displays", lambda: {1: (0, 0, 1920, 1080)})
     monkeypatch.setattr(screens, "bounds", lambda frame: (0.0, 0.0, 1000.0, 1000.0))
     monkeypatch.setattr(fields, "before_caret", lambda app: None)
+    REAL.setdefault("wake_field", fields.wake)
+    monkeypatch.setattr(fields, "wake", lambda app, wanted: True)
     monkeypatch.setattr(hands, "watch", lambda on_escape=None: False)
     monkeypatch.setattr(hands, "_pressed_at", 0.0)
     monkeypatch.setattr(guard, "fence", "")

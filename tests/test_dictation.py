@@ -1,5 +1,6 @@
 """Dictation: the words go into the field as spoken. No microphone, no model, nothing typed."""
 import asyncio
+import time
 from types import SimpleNamespace as NS
 
 import pytest
@@ -68,11 +69,14 @@ def run(steps, ok=True, voice=None):
 
 
 NOW = []
+LAST_PRESS = d.hands.last_press
 
 
 @pytest.fixture(autouse=True)
 def quick(monkeypatch):
     monkeypatch.setattr(d, "QUIET_S", 0.03)
+    monkeypatch.setattr(d.Line, "LATE_S", 0.1)
+    monkeypatch.setattr(d.fields, "over_a_marked_text", lambda app: False)
     monkeypatch.setattr(d.fields, "before_caret", lambda app: None if NOW[-1].hidden else NOW[-1].box[:NOW[-1].caret])
     monkeypatch.setattr(d.hands, "last_press", lambda: NOW[-1].pressed if NOW else 0.0)
 
@@ -367,10 +371,147 @@ def test_not_half_an_english_word():
 def test_a_field_macos_does_not_show_gets_only_finished_words():
     async def steps(s, t):
         s.hidden = True; s.asr = Guess("让 Cloud", "让 Cloud 写", good="让 Claude 写。"); await follow(s, t, 2)
-        assert s.box == "" and ("live.transcript", {"role": "user", "text": "让 Cloud 写", "final": False}) in s.out  # beside the ball instead
+        assert s.box == ""
         t.ended(b"x"); await asyncio.sleep(0.08)
     s, _ = run(steps)
-    assert s.typed == [(0, "让 Claude 写。")]
+    assert s.typed == [(0, "让 Claude 写。")] and not any(k == "live.transcript" for k, _ in s.out)  # nor beside the ball
+
+
+def test_a_field_that_wakes_up_takes_the_words_from_then_on():
+    """ChatGPT had been opened anew and said nothing of its field: for half an hour no word appeared before the end."""
+    async def steps(s, t):
+        s.hidden = True; s.asr = Guess("让 Cloud", "让 Cloud 写", "让 Cloud 写一封信", good="让 Claude 写一封信。"); await follow(s, t, 2)
+        assert s.box == ""
+        s.hidden = False; await follow(s, t, 1)
+        assert s.box == "让 Cloud 写一封信"
+        t.ended(b"x"); await asyncio.sleep(0.08)
+    assert run(steps)[0].box == "让 Claude 写一封信。"
+
+
+def test_the_field_is_woken_when_the_dictation_begins(monkeypatch):
+    """And when nothing helps, the user hears why the words come late, once."""
+    woken = []
+    monkeypatch.setattr(d.fields, "wake", lambda app, wanted: woken.append(app) or False)
+    async def steps(s, t):
+        t.key(False, "", "", nothing); await asyncio.sleep(0.02)
+        t.key(True, "com.openai.codex", "Codex", nothing); await asyncio.sleep(0.02)
+    s, _ = run(steps)
+    assert woken == ["com.openai.codex"] * 2 and len(s.said()) == 1 and "读不到 Codex" in s.said()[0]
+
+
+def test_a_field_that_answers_late_is_asked_again(monkeypatch):
+    """Right after typing, the editor may still name the words as they were: the correction was given up for that."""
+    late = []
+    def before(app):
+        late.append(1)
+        return NOW[-1].box[:-1] if len(late) in (2, 3) else NOW[-1].box
+    async def steps(s, t):
+        monkeypatch.setattr(d.fields, "before_caret", before)
+        s.asr = Guess("让 Cloud 写", good="让 Claude 写。"); await follow(s, t, 1)
+        t.ended(b"x"); await asyncio.sleep(0.25)
+    assert run(steps)[0].box == "让 Claude 写。" and len(late) >= 4
+
+
+def test_the_letters_of_the_dictation_are_no_hand_of_the_users(monkeypatch):
+    """macOS gives one time for everybody's keys. Ariel's own words passed for the user's, and a field that was a little late
+    was given up at once: the correction was lost and the words stood beside the ball."""
+    from skydive_agent.actions import hands
+    late, real = [], Session.command
+    async def command(s, item, timeout=0):
+        s.pressed = time.time()  # what macOS says after it
+        return await real(s, item, timeout)
+    def before(app):
+        late.append(1)
+        return NOW[-1].box[:-1] if len(late) in (2, 3) else NOW[-1].box
+    monkeypatch.setattr(Session, "command", command)
+    for name, what in (("_tap", None), ("_over_at", 0.0), ("_typed_at", 0.0), ("_pressed_at", 0.0), ("last_press", LAST_PRESS)):
+        monkeypatch.setattr(hands, name, what)
+    monkeypatch.setattr(hands.mac, "user_acted_at", lambda: NOW[-1].pressed)
+    monkeypatch.setattr(hands.mac, "clicked_at", lambda: 0.0)
+    async def steps(s, t):
+        monkeypatch.setattr(d.fields, "before_caret", before)
+        s.asr = Guess("让 Cloud 写", good="让 Claude 写。"); await follow(s, t, 1)
+        t.ended(b"x"); await asyncio.sleep(0.25)
+    assert run(steps)[0].box == "让 Claude 写。" and len(late) >= 4
+
+
+def test_a_text_the_user_has_marked_is_not_written_over(monkeypatch):
+    """They mark the next paragraph while the last words are still on their way."""
+    monkeypatch.setattr(d.fields, "over_a_marked_text", lambda app: NOW[-1].hidden)
+    async def steps(s, t):
+        s.asr = Guess("让他", good="让他明天来。"); await follow(s, t, 1); s.hidden = True
+        t.ended(b"x"); await asyncio.sleep(0.4)
+    s, t = run(steps)
+    assert s.box == "让他" and t.on and len(s.said()) == 1 and "明天来" in s.said()[0]
+
+
+def test_a_field_that_cannot_say_just_now_costs_no_correction(monkeypatch):
+    """It changes between two questions: then the caret lies behind the end of the text."""
+    asked = []
+    def before(app):
+        asked.append(1)
+        return None if len(asked) in (2, 3) else NOW[-1].box
+    async def steps(s, t):
+        monkeypatch.setattr(d.fields, "before_caret", before)
+        s.asr = Guess("让 Cloud", "让 Cloud 写", good="让 Claude 写。"); await follow(s, t, 2)
+        t.ended(b"x"); await asyncio.sleep(0.25)
+    assert run(steps)[0].box == "让 Claude 写。"
+
+
+@pytest.mark.parametrize("when", ["the last words wait for a guess", "the field is read"])
+def test_called_off_while_the_last_words_go_in(monkeypatch, when):
+    slow = Session.command
+    async def steps(s, t):
+        s.box, s.caret = "以前的。", 4
+        s.asr = Guess("让他", "让他明天", good="让他明天来。"); await follow(s, t, 1); await asyncio.sleep(0.02)
+        async def command(item, timeout=0): await asyncio.sleep(0.1); return await slow(s, item, timeout)
+        if when == "the field is read":
+            monkeypatch.setattr(d.fields, "before_caret", lambda app: (time.sleep(0.05), NOW[-1].box)[1])
+        else:
+            s.command = command
+        await follow(s, t, 1); t.ended(b"x"); await asyncio.sleep(0.06 if when == "the field is read" else 0.08)
+        t.end(write=False); await asyncio.sleep(0.5)
+    s, t = run(steps)
+    assert s.box == "以前的。" and not t.on
+
+
+def test_called_off_while_it_is_asked_what_is_marked(monkeypatch):
+    """After the user's own change only the rest is added: not any more when they call it off in that moment."""
+    async def steps(s, t):
+        s.asr = Guess("让他", good="让他明天来。"); await follow(s, t, 1); await asyncio.sleep(0.02)
+        s.box, s.caret, s.pressed = "让他！", 3, time.time()
+        def asked(app): t.end(write=False); return False
+        monkeypatch.setattr(d.fields, "over_a_marked_text", asked)
+        t.ended(b"x"); await asyncio.sleep(0.3)
+    s, t = run(steps)
+    assert s.box == "让他！" and not t.on
+
+
+def test_called_off_in_a_field_that_cannot_be_read_it_is_over_at_once():
+    """Until then the key would only end it once more, and the next dictation never began."""
+    async def steps(s, t):
+        s.asr = Guess("让他", good="让他明天来。"); await follow(s, t, 1); await asyncio.sleep(0.02)
+        s.hidden = True; t.end(write=False); await asyncio.sleep(0.06)
+        assert [x["on"] for k, x in s.out if k == "dictation.state"] == [True, False]
+    run(steps)
+
+
+def test_the_last_correction_waits_for_a_field_that_cannot_say(monkeypatch):
+    async def steps(s, t):
+        s.asr = Guess("明天去", good="后天去。"); await follow(s, t, 1); await asyncio.sleep(0.02)
+        s.hidden = True; t.ended(b"x"); await asyncio.sleep(0.25); s.hidden = False; await asyncio.sleep(0.4)
+    assert run(steps)[0].box == "后天去。"
+
+
+def test_sent_while_the_last_words_were_going_in():
+    """Then no key of the user's is known: what stands in the field says it."""
+    async def steps(s, t):
+        s.asr = Guess("让他", "让他明天来", good="让他明天来。"); await follow(s, t, 1)
+        s.box, s.caret = "", 0; await follow(s, t, 1); await asyncio.sleep(0.15)
+        assert t.line.off and s.box == "明天来"  # only what was said after it, and nothing is taken back there
+        t.ended(b"x"); await asyncio.sleep(0.1)
+    s, _ = run(steps)
+    assert s.box == "明天来" and not any(back for back, _ in s.typed)
 
 
 def test_sent_in_the_middle_of_it_leaves_no_lone_full_stop():

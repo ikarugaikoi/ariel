@@ -1,8 +1,8 @@
 """One connection of the app (`/v1/session`): its microphone and its pictures come in, what Ariel does and says goes out.
 
     app -> brain   pictures and sound (binary: ">BdI" kind, time, number; then JPEG or 24 kHz mono PCM16), and
-                   session.create  live.start  live.stop  control.set  input.text.append  dictation.set  media.frame.meta
-                   media.frame.result  computer.command.results  computer.input.nack  tts.state  mic.state
+                   session.create  live.start  live.stop  control.set  input.text.append  dictation.set  dictation.near
+                   media.frame.meta  media.frame.result  computer.command.results  computer.input.nack  tts.state  mic.state
     brain -> app   session.created  live.state  live.activity  live.transcript  say  focus.release  dictation.state  error
                    computer.label.updated  computer.commands  cursor.move  media.frame.request  display.target.updated
                    task.updated  tts.speak  tts.stop  asr.selected
@@ -22,7 +22,7 @@ import numpy as np
 from PIL import Image
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
-from ..actions import hands, mac, scope, screens
+from ..actions import fields, hands, mac, scope, screens
 from ..agent.frames import Eyes, fit
 from ..agent.history import HistoryStore, Keep
 from ..agent.runtime import SUPERSEDED, Runtime
@@ -420,6 +420,9 @@ class AppSession:
     async def _dictation_key(self, d: dict[str, Any]) -> None:
         self.dictation.key(d.get("on") is True, str(d.get("app") or ""), str(d.get("name") or ""), self._make_room)
 
+    async def _dictation_near(self, d: dict[str, Any]) -> None:
+        self._later(asyncio.to_thread(fields.rouse, str(d.get("app") or "")))
+
     async def _results(self, d: dict[str, Any]) -> None:
         for r in d.get("results") or ():
             done = self._commands.get(r.get("cmd_id")) if isinstance(r, dict) else None
@@ -431,7 +434,7 @@ class AppSession:
         await self.stop(f"nack:{kind}", pause=kind == "escape")
 
     _HANDLERS = {"session.create": _create, "control.set": _set_control, "media.frame.meta": _frame_meta, "media.frame.result": _frame_result, "input.text.append": _typed,
-                 "live.start": _live, "live.stop": _mute, "tts.state": _tts_state, "dictation.set": _dictation_key, "computer.command.results": _results,
+                 "live.start": _live, "live.stop": _mute, "tts.state": _tts_state, "dictation.set": _dictation_key, "dictation.near": _dictation_near, "computer.command.results": _results,
                  "computer.input.nack": _nack, "mic.state": _mic_state}
 
     async def run(self) -> None:

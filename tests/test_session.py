@@ -274,6 +274,16 @@ def test_escape_in_the_middle_of_a_sentence_calls_all_of_it_off(tmp_path, monkey
     assert play(App(tmp_path, monkeypatch, "看过了。"), script).got("task.updated")[0]["title"] == "看看这个"
 
 
+def test_a_program_is_woken_before_anybody_dictates_into_it(tmp_path, monkeypatch):
+    """the first words into a ChatGPT that had just been opened came two seconds late."""
+    woken = []
+    monkeypatch.setattr(api.fields, "rouse", woken.append)
+    async def script(a, s):
+        a.tell("dictation.near", app="com.openai.codex")
+        await until(lambda: woken == ["com.openai.codex"])
+    play(App(tmp_path, monkeypatch), script)
+
+
 @pytest.mark.parametrize("how", ["key", "another program", "escape"])
 def test_the_rest_of_a_dictated_sentence_is_no_request(tmp_path, monkeypatch, how):
     """Another program came to the front in the middle of "…把这个文件夹删掉": the rest was carried out."""

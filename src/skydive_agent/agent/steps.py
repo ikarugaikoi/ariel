@@ -163,7 +163,7 @@ class Steps:
         if not target or self.rt.look_at is None or not await self.rt.look_at(target):
             return Failed("那边没有屏幕，或者没切过去。"), False
         self.rt.history.log_actions(step, f"look_at_screen {way}", [])
-        return f"现在看的是{way}那块屏幕。" + (f"另外，{rest}。" if (rest := await asyncio.to_thread(screens.others)) else ""), True
+        return f"你现在看的是{way}那块屏幕，用户眼前什么都没变。" + (f"另外，{rest}。" if (rest := await asyncio.to_thread(screens.others)) else ""), True
 
     async def _volume(self, step: int, a: dict[str, Any], seen: Turn) -> Did:
         if guard.fence:

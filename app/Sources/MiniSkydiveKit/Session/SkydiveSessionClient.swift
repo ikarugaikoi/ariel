@@ -1,4 +1,5 @@
 // Modified for Ariel in 2026; the original is MiniSkydive (MiG-NJU), Apache-2.0. See NOTICE.
+import AppKit
 import CoreGraphics
 import Foundation
 import os
@@ -111,6 +112,9 @@ public final class SkydiveSessionClient: NSObject, URLSessionWebSocketDelegate {
     }
 
     /// Words go into the text field of `app` as they are spoken, or no longer (nil).
+    /// So that its fields can be read when the first word comes: a program that was just opened takes two seconds for it.
+    public func expectDictation(in app: String) { line?.send("dictation.near", ["app": app]) }
+
     public func setDictation(into app: (id: String, name: String)?) {
         speechOutput.stop()
         dictation = app
@@ -299,6 +303,7 @@ public final class SkydiveSessionClient: NSObject, URLSessionWebSocketDelegate {
             take(.dictation(nil))  // also when it was ended while there was no connection: the brain says nothing about one it never knew
         }
         setLive(live)
+        for app in GlobalHotkeyMonitor.dictatesInto where !NSRunningApplication.runningApplications(withBundleIdentifier: app).isEmpty { expectDictation(in: app) }
     }
 
     private func act(_ item: [String: Any], for line: Line) {

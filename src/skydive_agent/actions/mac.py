@@ -8,6 +8,7 @@ import re
 import time
 import unicodedata
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 from . import scope, screens
@@ -152,23 +153,45 @@ def typing_goes_to_us() -> bool:
 
 
 _CHROMIUM = re.compile(r"chrom|edgemac|brave|vivaldi|opera|thebrowser|thorium|whale|yandex", re.I)
-_woken: set[int] = set()
+_woken: dict[int, tuple[float, bool | None]] = {}  # when each was asked last, and whether it has taken the word (None: not known yet)
 
 
-def wake(pid: int) -> None:
+def _browser(pid: int) -> bool:
+    """Built on Chromium itself, whatever its name: the ChatGPT app is. Electron brings the same helper in a framework of its own."""
+    from AppKit import NSRunningApplication
+    running = NSRunningApplication.runningApplicationWithProcessIdentifier_(pid)
+    place = running.bundleURL() if running else None
+    inside = Path(str(place.path()), "Contents/Frameworks").glob("*.framework/Versions/Current/Helpers/*crashpad_handler") if place else ()
+    return bool(_CHROMIUM.search(bundle(pid) or "")) or any("Electron Framework" not in str(p) for p in inside)
+
+
+def wake(pid: int, again: bool = False, every: bool = False) -> bool:
     """Electron and Chromium apps publish nothing of what is in their windows until asked, once. Electron knows one word for it,
-    the browsers another: in Chrome no field was ever found, and nothing could be typed."""
-    if not pid or pid in _woken:
-        return
-    _woken.add(pid)
+    the browsers another: in Chrome no field was ever found, and nothing could be typed. `every`: with each word there is.
+    False: it has not taken the word, or nobody knows yet."""
+    if not pid or pid in _woken and not again:
+        return bool(pid)
+    now, (at, took) = time.monotonic(), _woken.get(pid, (float("-inf"), False))
+    if not every and now - at < (1 if took is False else 3):
+        return bool(took)  # it is at it: Chromium begins its two seconds anew with every request
+    _woken[pid] = now, None
     from ApplicationServices import AXUIElementCreateApplication, AXUIElementSetAttributeValue, AXUIElementSetMessagingTimeout
     app = AXUIElementCreateApplication(pid)
     AXUIElementSetMessagingTimeout(app, 0.6)
     asked = AXUIElementSetAttributeValue(app, "AXManualAccessibility", True) == 0
-    if _CHROMIUM.search(bundle(pid) or ""):
+    if every or _browser(pid):
         asked = AXUIElementSetAttributeValue(app, "AXEnhancedUserInterface", True) == 0 or asked
+    _woken[pid] = now, asked
     if asked:
         time.sleep(0.5)
+    return asked
+
+
+def let_sleep(pid: int) -> None:
+    """The word of the browsers did not help: taken back, since other programs move their windows differently with it."""
+    if not _browser(pid):
+        from ApplicationServices import AXUIElementCreateApplication, AXUIElementSetAttributeValue
+        AXUIElementSetAttributeValue(AXUIElementCreateApplication(pid), "AXEnhancedUserInterface", False)
 
 
 # ---------------------------------------------------------------- what is in front
@@ -551,14 +574,25 @@ def turned_into(x: float, y: float, frame: Any, was: str, what: str) -> str:
 
 # ---------------------------------------------------------------- the pointer and the keys
 
-def user_acted_at() -> float:
-    """When the last mouse button or key was pressed on this Mac (0 = unknown). Only the time; not what, and not where."""
+def _last(*kinds: int) -> float:
     try:
         import Quartz
-        kinds = (Quartz.kCGEventLeftMouseDown, Quartz.kCGEventRightMouseDown, Quartz.kCGEventOtherMouseDown, Quartz.kCGEventKeyDown, 29, 31)  # and two swipes
         return time.time() - min(Quartz.CGEventSourceSecondsSinceLastEventType(Quartz.kCGEventSourceStateHIDSystemState, k) for k in kinds)
     except Exception:
         return 0.0
+
+
+_CLICKS = (1, 3, 25, 29, 31)  # left, right and other button down, and two swipes
+
+
+def clicked_at() -> float:
+    """When the last mouse button was pressed on this Mac (0 = unknown)."""
+    return _last(*_CLICKS)
+
+
+def user_acted_at() -> float:
+    """When the last mouse button or key was pressed on this Mac (0 = unknown). Only the time; not what, and not where."""
+    return _last(*_CLICKS, 10)
 
 
 def mouse_busy(quiet_s: float) -> bool:

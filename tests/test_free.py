@@ -585,7 +585,7 @@ def test_eyes_go_to_another_screen(tmp_path, monkeypatch):
     asyncio.run(tell(me, "看看右边那块屏幕上是什么"))
     told = [r for t in me.turns if t.role == "tool" for _, r in t.results]
     assert went == [3] and "右边的屏幕：Safari、LINE" in me.turns[0].text and "下面的屏幕：没有窗口" in me.turns[0].text
-    assert "现在看的是右边" in told[0] and "没有屏幕" in told[1]
+    assert "现在看的是右边" in told[0] and "用户眼前什么都没变" in told[0] and "没有屏幕" in told[1]
 
 
 @pytest.mark.parametrize("said,kinds", [("先别发，改完再发", {"send"}), ("发给他，算了，别发", set()), ("告诉我他写了什么", set()), ("不要关机", set()), ("关机", {"leave"}), ("他回了吗", set()), ("Don't send this", set()),

@@ -66,7 +66,7 @@ TOOLS = [
     _tool("open_url", "在浏览器里打开网址", {"url": {"type": "string"}}),
     _tool("play_video", "让正在用的视频或音乐播放或暂停。直接告诉 macOS，比点播放键可靠", {"playing": {"type": "boolean"}}),
     _tool("volume", "调这台 Mac 的音量，直接告诉 macOS。三个里给一个", may={"to": {"type": "number", "description": "调到多少，0 到 100"}, "by": {"type": "number", "description": "大一点小一点：比如 12 或 -12"}, "mute": {"type": "boolean", "description": "静音或取消静音"}}),
-    _tool("look_at_screen", "接了几块屏幕时，转去看另一块；之后的截图和坐标都是那一块的", {"which": {"type": "string", "enum": ["左边", "右边", "上面", "下面"]}}),
+    _tool("look_at_screen", "接了几块屏幕时，你自己转去看另一块；之后的截图和坐标都是那一块的。只是你在看，用户眼前什么都不变。他叫你切换桌面，说的不是这个，是 ctrl+left、ctrl+right 换的那种", {"which": {"type": "string", "enum": ["左边", "右边", "上面", "下面"]}}),
     _tool("wait", "等一会儿再看屏幕。知道自己在等什么，就用 until 说出来：会一直盯着屏幕，一出现马上回来，比估个秒数快得多，也不会等过头（等页面打开、等按钮能点、等颜色或字变了、等某件事跑完）。出现以后要立刻点的，把位置也一起给上，它一出现就点下去，不用再看一遍。要先点一下才会开始变的，那一下 click 和它一次一起给出来，中间就不会漏看",
           {"seconds": {"type": "number", "description": "等几秒；有 until 时是最多等几秒，给够，比如 30"}},
           {"until": {"type": "string", "description": "在等屏幕变成什么样子，写看得见的。还没见过的字别猜。比如“下载按钮亮了”"}, **_POINT, "what": {"type": "string", "description": "给了 x、y 时：到时候点的是什么"}}),

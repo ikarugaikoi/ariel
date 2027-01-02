@@ -22,6 +22,7 @@ _pressed_at = 0.0                        # the user's last click or key
 _acted_at = 0.0                          # Ariel's first step of this request; 0 = none yet
 _left: tuple[float, float] | None = None  # where the pointer was when Ariel's last step was over
 _over_at = 0.0                           # when that was
+_typed_at = 0.0                          # when a dictation's last words went in
 _on_escape: Callable[[], None] = lambda: None
 _tap: Any = None                         # None: this process may not listen, so only the time of the last click or key is known
 
@@ -39,10 +40,14 @@ def pressed() -> None:
 
 def last_press() -> float:
     """When the user last clicked or typed. Without the listener macOS gives one time for everybody's: what came after Ariel's
-    last step was over cannot be Ariel's."""
+    last step was over cannot be Ariel's. And a dictation only types, so a click is always the user's."""
     global _pressed_at
-    if _tap is None and (at := mac.user_acted_at()) > _over_at + 0.05:
-        _pressed_at = max(_pressed_at, at)
+    if _tap is None:
+        at = mac.user_acted_at()
+        if at <= _typed_at + 0.05:
+            at = mac.clicked_at()
+        if at > _over_at + 0.05:
+            _pressed_at = max(_pressed_at, at)
     return _pressed_at
 
 
@@ -59,6 +64,13 @@ def starting() -> None:
 def over() -> None:
     global _left, _over_at
     _left, _over_at = mac.pointer_position(), time.time()
+
+
+def typed() -> None:
+    """A dictation's words went in just now. They are no step of Ariel's, but without the listener their keys would pass for the
+    user's: every correction was given up as soon as the field was a little late."""
+    global _typed_at
+    _typed_at = time.time()
 
 
 def taken() -> bool:

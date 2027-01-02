@@ -9,6 +9,7 @@ import SwiftUI
 final class MiniSkydiveAppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private let vm = MiniSkydiveViewModel()
     private var statusItem: NSStatusItem?
+    private let statusMenu = NSMenu()
     private var ball: BallPanelController?
     private var settingsWindow: NSWindow?
     private var historyWindow: NSWindow?
@@ -147,7 +148,7 @@ final class MiniSkydiveAppDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
         item.button?.image = icon ?? NSImage(systemSymbolName: "waveform.circle.fill", accessibilityDescription: "Ariel")
         item.button?.setAccessibilityLabel("Ariel")
 
-        let menu = NSMenu()
+        let menu = statusMenu
         menu.delegate = self
         @discardableResult func add(_ title: String, _ action: Selector?, key: String = "", tag: Int = 0, to menu: NSMenu = menu) -> NSMenuItem {
             let new = NSMenuItem(title: title, action: action, keyEquivalent: key)
@@ -169,8 +170,21 @@ final class MiniSkydiveAppDelegate: NSObject, NSApplicationDelegate, NSMenuDeleg
         add("任务历史…", #selector(menuOpenHistory))
         menu.addItem(.separator())
         add("退出 Ariel", #selector(menuQuit), key: "q")
-        item.menu = menu
+        // Not item.menu: with several displays macOS 27 sometimes opens it at the far end of the menu bar.
+        item.button?.target = self
+        item.button?.action = #selector(statusClicked)
+        item.button?.sendAction(on: [.leftMouseDown, .rightMouseDown])
         statusItem = item
+    }
+
+    @objc private func statusClicked(_ button: NSStatusBarButton) {
+        let byKey = NSApp.currentEvent?.type == .keyDown  // then the pointer says nothing
+        let mouse = byKey ? .zero : NSEvent.mouseLocation, screen = NSScreen.screens.first { NSMouseInRect(mouse, $0.frame, false) }
+        let place = button.window.map { $0.convertToScreen(button.convert(button.bounds, to: nil)) } ?? .zero
+        let at = MenuPlace.below(button: place, mouse: mouse, screen: byKey ? nil : screen.map { ($0.frame, $0.visibleFrame) }, bar: NSStatusBar.system.thickness)
+        button.highlight(true)
+        statusMenu.popUp(positioning: nil, at: at, in: nil)
+        button.highlight(false)
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {

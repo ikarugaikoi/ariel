@@ -3,11 +3,21 @@ import ApplicationServices
 import ScreenCaptureKit
 import VideoToolbox
 
-/// Dictated words come up softly: the field as it was lies over itself as a picture while they are typed underneath, and then goes
-/// from left to right, as if a hand passed over the new words. What was misheard is replaced behind the same picture, but that goes
+/// Dictated words come up softly: the field as it was lies over itself as a picture while they are typed underneath. Then they are
+/// there faintly, with the caret behind them, and grow strong from left to right, as if a hand passed over them. What was misheard is replaced behind the same picture, but that goes
 /// at once: old and new letters half seen through each other, a few points apart, look like trembling. It is only for the eye:
 /// whenever there is no picture at hand the words change as they did before.
 public final class FieldVeil: @unchecked Sendable {
+    /// How much of the ground lies over new words at first, and how many points a second the hand goes, for letters of 21 points.
+    /// A word or two come up briskly, a long piece is stroked. Out of nothing, the caret would stand in an empty place before they come.
+    static func manner(letters: Double) -> (cover: Float, pace: Double) {
+        let long = min(1, max(0, (letters - 4) / 6))
+        return (Float(0.45 + 0.2 * long), 700 - 235 * long)
+    }
+
+    /// At the right end of what has changed stands the caret. It is never covered: always there, always behind the last word.
+    private static let caret = 2.0
+
     private let field: (String) -> CGRect?
     private let words: (String) -> String?
     private let lock = NSLock()
@@ -72,8 +82,8 @@ public final class FieldVeil: @unchecked Sendable {
     }
 
     /// Lays the picture over the field of `app` and gives back what takes it away again. Not on the main thread.
-    /// So many characters are about to be taken back and `text` typed.
-    func lay(over app: String, back: Int, text: String) -> (() -> Void)? {
+    /// So many characters are about to be taken back and `text` typed. What it gives back wants to know whether they were.
+    func lay(over app: String, back: Int, text: String) -> ((Bool) -> Void)? {
         let (eye, now) = lock.withLock { (watch, round) }
         guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion, let rect = field(app)?.integral else { return nil }
         guard let eye, let before = eye.now, let image = eye.picture(of: rect, in: before) else {  // it has moved or grown out of what is watched
@@ -86,14 +96,24 @@ public final class FieldVeil: @unchecked Sendable {
         let there = CGRect(x: rect.minX - eye.desk.minX, y: eye.desk.maxY - rect.maxY, width: rect.width, height: rect.height)
         guard DispatchQueue.main.sync(execute: { show(image, on: eye.display, at: there, in: layer) }) else { return nil }
         usleep(17_000)  // one frame, or the words would change before it lies there
-        return {
+        return { done in
+            guard done else { return DispatchQueue.main.async { self.take(away: layer, nil, nil) } }
             let changed = CACurrentMediaTime()
             DispatchQueue.global(qos: .userInteractive).async {
                 // An editor in a web page is still busy with the keys when the last one has been sent, and its picture may stand still
                 // for a moment in between: taken away too early, one sees the caret run back through the text and forth again.
                 if let was {
                     let latest = changed + (was.count > back ? 1.5 : 0.6)  // empty may also mean that it was sent
-                    while Self.stillTyping(self.words(app), was, back, text), CACurrentMediaTime() < latest, self.lock.withLock({ self.turn }) == mine { usleep(20_000) }
+                    var answered = changed
+                    while CACurrentMediaTime() < latest, self.lock.withLock({ self.turn }) == mine {
+                        if let now = self.words(app) {
+                            guard Self.stillTyping(now, was, back, text) else { break }
+                            answered = CACurrentMediaTime()
+                        } else if CACurrentMediaTime() > answered + 0.2 {  // no field any more: it was sent, and has gone
+                            return DispatchQueue.main.async { self.take(away: layer, nil, nil) }
+                        }
+                        usleep(20_000)
+                    }
                 }
                 let part = eye.changed(since: changed, from: before, in: rect, rest: adding ? 0.03 : was == nil ? 0.15 : 0.05)
                 let ground = adding ? part.flatMap { eye.ground($0, of: rect, in: before) } : nil
@@ -140,25 +160,37 @@ public final class FieldVeil: @unchecked Sendable {
             pictures.removeSubrange(...place)
             return
         }
+        // The edge that passes is wide, or it would be a line that runs; points, points a second, for letters of 21 points.
+        let size = min(1.2, max(0.5, part.height / 25)), wide = max(1, part.width - Self.caret)
+        let (cover, pace) = Self.manner(letters: wide / (21 * size)), soft = 145 * size
+        let lies = CGRect(x: layer.frame.minX + part.minX, y: layer.frame.maxY - part.maxY, width: wide, height: part.height)
         CATransaction.begin()
         CATransaction.setDisableActions(true)
-        // The edge that passes is wide, or it would be a line that runs; points, points a second, for letters of 21 points.
-        let size = min(1.2, max(0.5, part.height / 25)), soft = 140 * size, pace = 330 * size
+        defer { CATransaction.commit() }
+        // Words typed in quick succession may be seen as one piece by both: one cover is enough for them.
+        let passing = pictures.filter { $0.contents == nil }
+        if passing.contains(where: { Self.within(lies, $0.frame) }) { return gone(layer) }
+        passing.filter { Self.within($0.frame, lies) }.forEach(gone)
         (layer.contents, layer.backgroundColor) = (nil, ground)  // the picture would show the caret where it was
-        layer.frame = CGRect(x: layer.frame.minX + part.minX, y: layer.frame.maxY - part.maxY, width: part.width, height: part.height)
-        let mask = CAGradientLayer(), steps = (0...8).map { Double($0) / 8 }, edge = soft / part.width
+        layer.opacity = cover
+        layer.frame = lies
+        let mask = CAGradientLayer(), steps = (0...8).map { Double($0) / 8 }, edge = soft / wide
         mask.frame = layer.bounds
         (mask.startPoint, mask.endPoint) = (CGPoint(x: 0, y: 0.5), CGPoint(x: 1, y: 0.5))
         mask.colors = steps.map { CGColor(gray: 0, alpha: $0 * $0 * (3 - 2 * $0)) }
         mask.locations = steps.map { NSNumber(value: 1 + $0 * edge) }
         layer.mask = mask
         CATransaction.setCompletionBlock { self.gone(layer) }
-        let passing = CABasicAnimation(keyPath: "locations")
-        passing.fromValue = steps.map { NSNumber(value: ($0 - 1) * edge) }
-        passing.toValue = mask.locations
-        passing.duration = min(0.9, (part.width + soft) / pace)
-        mask.add(passing, forKey: "pass")
-        CATransaction.commit()
+        let hand = CABasicAnimation(keyPath: "locations")
+        hand.fromValue = steps.map { NSNumber(value: ($0 - 1) * edge) }
+        hand.toValue = mask.locations
+        hand.duration = (wide + soft) / (pace * size)
+        mask.add(hand, forKey: "pass")
+    }
+
+    /// Over the same line or lines, and not reaching out to the left or the right.
+    static func within(_ a: CGRect, _ b: CGRect) -> Bool {
+        abs(a.minY - b.minY) < 5 && abs(a.maxY - b.maxY) < 5 && a.minX >= b.minX - 1 && a.maxX <= b.maxX + 1
     }
 
     private func gone(_ layer: CALayer) {
@@ -190,9 +222,8 @@ public final class FieldVeil: @unchecked Sendable {
 
     /// So many characters of what `was` there are being taken back, or `text` is being typed in their place. Anything else: it is
     /// done, the field has been sent, or it is the user's own now.
-    static func stillTyping(_ now: String?, _ was: String, _ back: Int, _ text: String) -> Bool {
-        guard let now = now.map(plain) else { return true }
-        let kept = String(was.dropLast(back)), goal = plain(kept + text)
+    static func stillTyping(_ now: String, _ was: String, _ back: Int, _ text: String) -> Bool {
+        let now = plain(now), kept = String(was.dropLast(back)), goal = plain(kept + text)
         return now.count >= plain(kept).count && !now.hasPrefix(goal) && (was.hasPrefix(now) || goal.hasPrefix(now))
     }
 
@@ -215,6 +246,7 @@ public final class FieldVeil: @unchecked Sendable {
 
 /// Sees a field and a little around it, without anything of Ariel's own, and has the newest picture at hand.
 final class FieldWatch: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked Sendable {
+    static let margin = 3.0  // points above and below what has changed
     let display: CGDirectDisplayID, desk: CGRect
     private let region: CGRect, scale: CGFloat
     private var stream: SCStream?
@@ -285,8 +317,9 @@ final class FieldWatch: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked S
         guard row == CVPixelBufferGetBytesPerRow(new), (left + wide) * 4 <= row, top + high <= CVPixelBufferGetHeight(old) else { return nil }
         let start = top * row + left * 4
         guard let part = Self.difference(a + start, b + start, row: row, wide: wide, high: high) else { return nil }
-        // Nothing more on the left: there stands the last letter.
-        return CGRect(x: part.minX / scale, y: part.minY / scale - 3, width: part.width / scale + 3, height: part.height / scale + 7)
+        // Nothing more on the left: there stands the last letter; nor on the right, where the caret is.
+        let more = Self.margin
+        return CGRect(x: part.minX / scale, y: part.minY / scale - more, width: part.width / scale, height: part.height / scale + 2 * more + 1)
             .intersection(CGRect(origin: .zero, size: rect.size))
     }
 
@@ -298,7 +331,7 @@ final class FieldWatch: NSObject, SCStreamOutput, SCStreamDelegate, @unchecked S
         defer { CVPixelBufferUnlockBaseAddress(pixels, .readOnly) }
         guard let base = CVPixelBufferGetBaseAddress(pixels) else { return nil }
         let row = CVPixelBufferGetBytesPerRow(pixels), from = Int((rect.minY - region.minY + part.minY) * scale) * row + Int((rect.minX - region.minX + part.minX) * scale) * 4
-        let wide = Int(part.width * scale)
+        let wide = Int(min(part.width + Self.margin, rect.width - part.minX) * scale)  // a little beyond the caret, for the colour
         guard Self.inked(base + from, row: row, wide: wide, high: Int(part.height * scale)) <= Int(5 * scale) else { return nil }
         let at = (base + from + max(0, wide - 1) * 4).assumingMemoryBound(to: UInt8.self), space = CVImageBufferGetColorSpace(pixels)?.takeUnretainedValue()
         return CGColor(colorSpace: space ?? CGColorSpaceCreateDeviceRGB(), components: [CGFloat(at[2]) / 255, CGFloat(at[1]) / 255, CGFloat(at[0]) / 255, 1])

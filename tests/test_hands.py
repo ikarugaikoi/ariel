@@ -197,3 +197,33 @@ def test_without_the_listener_the_time_tells(monkeypatch):
     assert hands.taken()
     hands.begin()
     assert not hands.taken() and hands.pressed_since(101.0) and not hands.pressed_since(102.5)
+
+
+def test_a_click_is_never_taken_for_the_letters_of_a_dictation(monkeypatch):
+    now = time.time()
+    for name, what in (("_tap", None), ("_over_at", 0.0), ("_typed_at", 0.0), ("_pressed_at", 0.0)):
+        monkeypatch.setattr(hands, name, what)
+    monkeypatch.setattr(mac, "user_acted_at", lambda: now)
+    monkeypatch.setattr(mac, "clicked_at", lambda: now - 5)
+    hands.typed()
+    assert hands.last_press() == now - 5  # the last key was a letter of Ariel's
+    monkeypatch.setattr(mac, "clicked_at", lambda: now - 0.01)
+    assert hands.last_press() == now - 0.01
+
+
+def test_a_program_that_is_waking_up_is_not_asked_again(monkeypatch):
+    import ApplicationServices as ax
+    asked = []
+    monkeypatch.setattr(ax, "AXUIElementSetAttributeValue", lambda app, name, on: asked.append(name) or 0)
+    monkeypatch.setattr(mac, "_browser", lambda pid: True)
+    monkeypatch.setattr(mac, "_woken", {})
+    monkeypatch.setattr(mac.time, "sleep", lambda s: None)
+    assert mac.wake(1, again=True) and mac.wake(1, again=True) and mac.wake(1)
+    assert asked == ["AXManualAccessibility", "AXEnhancedUserInterface"]
+    mac._woken[1] = mac._woken[1][0] - 10, True
+    assert mac.wake(1, again=True) and len(asked) == 4
+    monkeypatch.setattr(ax, "AXUIElementSetAttributeValue", lambda app, name, on: asked.append(name) or -25204)  # just starting: it does not answer
+    assert not mac.wake(2, again=True) and not mac.wake(2, again=True) and len(asked) == 6
+    mac._woken[2] = mac._woken[2][0] - 1.5, False
+    monkeypatch.setattr(ax, "AXUIElementSetAttributeValue", lambda app, name, on: asked.append(name) or 0)
+    assert mac.wake(2, again=True) and len(asked) == 8  # a second later, not three

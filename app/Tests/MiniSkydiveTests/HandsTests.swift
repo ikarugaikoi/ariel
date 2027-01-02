@@ -56,14 +56,14 @@ struct HandsTests {
         let sent = Sent()
         var log: [String] = [], gone = false
         let hands = QuartzActionExecutor(post: { sent.add($0); if gone, sent.events.count > 20 { log.append("gone") } }, obstacle: { _ in log.last == "gone" ? "front_changed" : nil },
-                                         soften: { app, back, text in log.append("\(app) \(back) \(text) \(sent.events.count)"); return { log.append("lifted \(sent.events.count)") } })
+                                         soften: { app, back, text in log.append("\(app) \(back) \(text) \(sent.events.count)"); return { log.append("lifted \(sent.events.count) \($0)") } })
         func write(_ action: Command.Action) async -> String? {
             await withCheckedContinuation { done in DispatchQueue.main.async { hands.perform(Command(action, onlyIn: "codex")) { done.resume(returning: $0) } } }
         }
-        #expect(await write(.retype(back: 0, "去")) == nil && log == ["codex 0 去 0", "lifted 2"])
-        #expect(await write(.retype(back: 2, "去")) == nil && log.suffix(2) == ["codex 2 去 2", "lifted 8"])
+        #expect(await write(.retype(back: 0, "去")) == nil && log == ["codex 0 去 0", "lifted 2 true"])
+        #expect(await write(.retype(back: 2, "去")) == nil && log.suffix(2) == ["codex 2 去 2", "lifted 8 true"])
         gone = true
-        #expect(await write(.retype(back: 30, "去")) == "front_changed" && log.last?.hasPrefix("lifted") == true)
+        #expect(await write(.retype(back: 30, "去")) == "front_changed" && log.last?.hasPrefix("lifted") == true && log.last?.hasSuffix("false") == true)
         gone = false
         let before = log.count
         #expect(await write(.type("去")) == nil && log.count == before)  // not for what Ariel writes herself
@@ -85,14 +85,30 @@ struct HandsTests {
     }
 
     @Test("The veil waits for the corrected words, but not when the field was sent in the middle of it", arguments: [
-        ("今天去公圆散", true), ("今天去公", true), ("今天去公园", true), ("今天去公园散步", false), ("今天去公园散步吧\u{a0}", false), ("", false), ("今天", false), ("你好", false), (nil, true),
-    ] as [(String?, Bool)])
-    func patience(now: String?, waits: Bool) { #expect(FieldVeil.stillTyping(now, "今天去公圆散步", 3, "园散步") == waits) }
+        ("今天去公圆散", true), ("今天去公", true), ("今天去公园", true), ("今天去公园散步", false), ("今天去公园散步吧\u{a0}", false), ("", false), ("今天", false), ("你好", false),
+    ])
+    func patience(now: String, waits: Bool) { #expect(FieldVeil.stillTyping(now, "今天去公圆散步", 3, "园散步") == waits) }
 
     @Test("Also at the beginning of a line and when everything is replaced", arguments: [
         ("记：\n今", "记：\n今天", true), ("记：\n", "记：\n今天", true), ("记：", "记：\n今天", true), ("记：\n明天", "记：\n今天", false), ("", "今天", true), ("明", "今天", true), ("明天", "今天", false), ("别的", "今天", false),
     ])
     func patienceAtTheStart(now: String, was: String, waits: Bool) { #expect(FieldVeil.stillTyping(now, was, 2, "明天") == waits) }
+
+    @Test("A word comes up briskly, a long piece is stroked, and in between there is no jump")
+    func manner() {
+        let (word, piece) = (FieldVeil.manner(letters: 2), FieldVeil.manner(letters: 14))
+        #expect(word.cover == 0.45 && word.pace == 700 && piece.cover == 0.65 && piece.pace == 465)
+        let covers = (1...16).map { FieldVeil.manner(letters: Double($0)).cover }
+        #expect(zip(covers, covers.dropFirst()).allSatisfy { $0 <= $1 && $1 - $0 < 0.05 })
+    }
+
+    @Test("Two covers for the same words are one too many; the next word and the line below have their own")
+    func oneCover() {
+        let piece = CGRect(x: 10, y: 50, width: 170, height: 31)
+        #expect(FieldVeil.within(piece, piece) && FieldVeil.within(CGRect(x: 52, y: 51, width: 128, height: 30), piece))
+        #expect(!FieldVeil.within(CGRect(x: 182, y: 50, width: 40, height: 31), piece) && !FieldVeil.within(CGRect(x: 10, y: 24, width: 40, height: 31), piece))
+        #expect(!FieldVeil.within(CGRect(x: 60, y: 24, width: 40, height: 31), CGRect(x: 10, y: 24, width: 700, height: 57)))  // one that goes over two lines
+    }
 
     @Test("Typed text comes with no modifier and not with the A key, or fn+A gives the keyboard to the Dock")
     func typedTextIsNoShortcut() throws {
@@ -156,6 +172,28 @@ struct HandsTests {
         // On this keyboard the letters and digits are where they always were.
         let before: [(String, CGKeyCode)] = [("a", 0), ("s", 1), ("d", 2), ("c", 8), ("v", 9), ("z", 6), ("w", 13), ("q", 12), ("f", 3), ("n", 45), ("m", 46), ("1", 18), ("5", 23), ("0", 29), (",", 43), (".", 47), ("/", 44)]
         for (name, code) in before { #expect(Chord([name]) == Chord(code: code), "\(name)") }
+    }
+
+    @Test("An arrow says what a real one says: macOS knows ⌃→ only as ⌃ + fn + →")
+    @MainActor func arrows() async {
+        let sent = Sent()
+        #expect(await perform(.press(["ctrl", "right"]), sent) == nil)
+        #expect(sent.events.count == 2 && sent.events.allSatisfy { $0.flags.isSuperset(of: [.maskControl, .maskSecondaryFn, .maskNumericPad]) })
+        let letter = Sent()
+        #expect(await perform(.press(["cmd", "a"]), letter) == nil)  // fn + A would go to the Dock
+        #expect(letter.events.allSatisfy { !$0.flags.contains(.maskSecondaryFn) })
+        #expect(Chord.marks(of: 105) == .maskSecondaryFn && Chord.marks(of: 36) == [] && Chord.marks(of: 49) == [])
+    }
+
+    @Test("The menu opens under the icon that was clicked, whatever macOS says of its place")
+    func menuPlace() {
+        let main = (frame: CGRect(x: 0, y: 0, width: 1920, height: 1080), visible: CGRect(x: 0, y: 70, width: 1920, height: 980))
+        func at(_ button: CGRect, _ x: CGFloat, _ y: CGFloat, _ screen: (frame: CGRect, visible: CGRect)?) -> CGPoint { MenuPlace.below(button: button, mouse: CGPoint(x: x, y: y), screen: screen, bar: 24) }
+        let here = CGRect(x: 1200, y: 1050, width: 30, height: 30), elsewhere = CGRect(x: 2500, y: 1328, width: 30, height: 30)
+        #expect(at(here, 1210, 1065, main) == CGPoint(x: 1200, y: 1048))
+        #expect(at(elsewhere, 1210, 1065, main) == CGPoint(x: 1200, y: 1048))  // told of the one on the other display
+        #expect(at(elsewhere, 1210, 1080, (main.frame, main.frame)) == CGPoint(x: 1200, y: 1054))  // in full screen, at the very edge
+        #expect(at(here, 600, 400, main) == CGPoint(x: 1200, y: 1048) && at(here, 600, 400, nil) == CGPoint(x: 1200, y: 1048))  // pressed without the mouse
     }
 
     @Test("Where a sign is depends on the keyboard")

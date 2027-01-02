@@ -29,7 +29,7 @@ enum BallPreviews {
             ("在等你说话", true, false, { _, _ in }),
             ("你在跟 Claude 说", true, false, { vm, _ in vm.microphoneTakenBy = "Claude" }),
             ("在听", true, false, { vm, _ in vm.isSpeaking = true; vm.micLevel = 0.5; vm.bubble = LiveBubble(text: "在搜索框里输入，卡芙卡", isTranscript: true, isFinal: false) }),
-            ("听写中", true, false, { vm, _ in vm.dictatingInto = "Codex"; vm.bubble = LiveBubble(text: "先看一下日志，再决定要不要改", isTranscript: true, isFinal: false) }),
+            ("听写中", true, false, { vm, _ in vm.dictatingInto = "Codex"; vm.isSpeaking = true; vm.micLevel = 0.5 }),
             ("操作中", true, false, { vm, _ in vm.working = true }),
             ("问你", true, false, { vm, _ in vm.bubble = LiveBubble(text: "要我按「发送按钮」吗？", asksForOK: true) }),
             ("鼠标移上去", true, false, { _, s in s.expanded = true }),

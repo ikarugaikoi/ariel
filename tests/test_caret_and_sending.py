@@ -7,7 +7,7 @@ import pytest
 from skydive_agent.actions import fields, guard, hands, mac, scope, screens
 from skydive_agent.agent import frames, free, steps
 from skydive_agent.agent.free import FreeAgent
-from tests.fakes import agent, ok, tell
+from tests.fakes import REAL, agent, ok, tell
 from tests.test_free import chat_box
 
 W = "为什么刚刚会出现这种情况？"
@@ -39,6 +39,47 @@ def ax(monkeypatch):
 
 
 # ---------------------------------------------------------------- the caret
+
+@pytest.mark.parametrize("listens,asked", [("always", []), ("its own word", [False]), ("another", [False, True]), ("never", [False, True])])
+def test_a_field_that_says_nothing_is_asked_until_it_can_be_read(monkeypatch, listens, asked):
+    """after an update ChatGPT was asked with the word of Electron, which it did not know, and nobody looked whether it had helped."""
+    tried, back = [], []
+    monkeypatch.setattr(mac, "wake", lambda pid, again=False, every=False: tried.append(every) or True)
+    monkeypatch.setattr(mac, "let_sleep", back.append)
+    monkeypatch.setattr(fields, "_pids", lambda app: [7])
+    monkeypatch.setattr(fields, "_around_caret", lambda app: ("", "", "") if listens == "always" or listens == "its own word" and tried or listens == "another" and True in tried else None)
+    assert REAL["wake_field"]("com.openai.codex", lambda: True, patience=.02) == (listens != "never")
+    assert tried == asked and back == ([7] if listens == "never" else [])  # what did not help does not stay
+
+
+def test_nobody_goes_on_asking_when_the_dictation_is_over(monkeypatch):
+    tried = []
+    monkeypatch.setattr(mac, "wake", lambda pid, again=False, every=False: tried.append(every) or True)
+    monkeypatch.setattr(fields, "_pids", lambda app: [7])
+    monkeypatch.setattr(fields, "_around_caret", lambda app: None)
+    assert REAL["wake_field"]("com.openai.codex", lambda: False) and tried == [False]
+
+
+def test_a_program_that_is_still_starting_is_asked_again(monkeypatch):
+    answers, slept = [False, False, True], []
+    monkeypatch.setattr(fields, "_pids", lambda app: [7])
+    monkeypatch.setattr(fields, "_around_caret", lambda app: None)
+    monkeypatch.setattr(mac, "wake", lambda pid, again=False, every=False: answers.pop(0))
+    monkeypatch.setattr(fields.time, "sleep", slept.append)
+    fields.rouse("com.openai.codex")
+    assert not answers and slept == [1, 1]
+
+
+def test_a_browser_is_known_by_what_is_in_it(monkeypatch, tmp_path):
+    import AppKit
+    app = SimpleNamespace(bundleURL=lambda: SimpleNamespace(path=lambda: str(tmp_path)), bundleIdentifier=lambda: "com.openai.codex")
+    monkeypatch.setattr(AppKit, "NSRunningApplication", SimpleNamespace(runningApplicationWithProcessIdentifier_=lambda pid: app))
+    assert not mac._browser(7)
+    helper = lambda name: (tmp_path / f"Contents/Frameworks/{name} Framework.framework/Versions/Current/Helpers/browser_crashpad_handler")  # noqa: E731
+    for name, browser in (("Electron", False), ("Codex", True)):
+        helper(name).parent.mkdir(parents=True); helper(name).touch()
+        assert mac._browser(7) == browser
+
 
 @pytest.mark.parametrize("text,a,goal", [
     (W, {"after": "为什么"}, 3), (W, {"before": "出现"}, 6), (W, {"after": "刚", "nth": 2}, 5), (W, {"after": "刚", "nth": -1}, 5), (W, {"to": "start"}, 0), (W, {"to": "end"}, len(W)),

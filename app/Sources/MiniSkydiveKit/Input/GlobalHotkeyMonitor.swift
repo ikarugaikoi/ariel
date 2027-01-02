@@ -14,6 +14,8 @@ public final class GlobalHotkeyMonitor {
     public var onDictate: ((String, String) -> Void)?
     /// The keyboard may belong to another program now.
     public var onKeyboardMoved: (() -> Void)?
+    /// The user has gone into a program of `dictatesInto` (bundle id).
+    public var onDictationNear: ((String) -> Void)?
 
     /// Everywhere else ⌘D keeps its meaning (duplicate, bookmark, Claude's own dictation), so it is taken only while one of these
     /// is in front.
@@ -50,6 +52,7 @@ public final class GlobalHotkeyMonitor {
             let app = (note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication)?.bundleIdentifier
             self?.takeDictationKey(front: app)
             self?.onKeyboardMoved?()
+            if let app, Self.dictatesInto.contains(app) { self?.onDictationNear?(app) }
         }
         let ears = CompanionEars()
         ears.onMoved = { [weak self] in self?.onKeyboardMoved?() }

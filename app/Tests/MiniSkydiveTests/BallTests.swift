@@ -157,6 +157,8 @@ import Testing
         vm.toggleLive()
         #expect(await brain.hears("live.stop") != nil && !vm.liveEnabled)
         #expect(await soon { vm.connection == .connected })
+        vm.hotkeys.onDictationNear?("com.example.app")  // the user goes into it: its fields are woken before the key
+        #expect(await soon { brain.all("dictation.near").contains { $0["app"] as? String == "com.example.app" } })
         vm.toggleDictation(id: "com.example.app", name: "Example")
         #expect(await brain.hears("dictation.set")?["app"] as? String == "com.example.app" && vm.liveEnabled)
         brain.say("dictation.state", ["on": true, "name": "Example"])
